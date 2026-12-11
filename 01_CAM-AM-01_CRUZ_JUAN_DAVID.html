@@ -392,6 +392,14 @@
     width: 12px; height: 12px; border-radius: 50%; background: #00897b;
     border: 2.5px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.45);
   }
+  .recenter-pill {
+    position: absolute; left: 10px; bottom: 112px; z-index: 966;
+    display: none; align-items: center; gap: 5px;
+    background: #fff; color: #1967d2; border: 1.5px solid #1a73e8;
+    border-radius: 22px; padding: 7px 13px; font-size: 12px; font-weight: 800;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.28); cursor: pointer;
+  }
+  .recenter-pill.show { display: inline-flex; }
   @media (max-width: 420px) {
     .leaflet-popup-content { width: 278px !important; }
   }
@@ -467,7 +475,7 @@
           <div class="nav-hud-main" id="navHudMain">Navegando...</div>
           <div class="nav-hud-sub" id="navHudSub"></div>
         </div>
-        <button type="button" class="nav-hud-exit" onclick="stopInPageNavigation()">✕ Salir</button>
+        <button type="button" class="nav-hud-exit" onclick="stopInPageNavigation()" title="Volver al mapa sin perder esta ruta">⏸ Mapa</button>
       </div>
       <div class="gmaps-search-pill">
         <button class="gmaps-menu-btn" onclick="toggleSidebar()" title="Lista de ruta (4)">☰</button>
@@ -499,8 +507,9 @@
       <div style="margin-top:5px;padding-top:4px;border-top:1px solid #eee;font-size:10px;color:#5f6368">👆 Toca un pin para ver los datos, navegar en el mapa o marcar <b>OK (✓)</b>.</div>
     </div>
     <div class="offline-toast" id="offlineToast"></div>
+    <button type="button" class="recenter-pill" id="recenterPill" onclick="recenterNavigation()">⌖ Re-centrar</button>
     <button class="compass-fab" id="compassFab" onclick="cycleCompassMode()" title="Gira con 2 dedos · Toca para Auto-giro / Norte"><span class="compass-arrow" id="compassArrow"><svg width="20" height="20" viewBox="0 0 24 24"><polygon points="12,2 16,12 12,10 8,12" fill="#d93025"/><polygon points="12,22 16,12 12,14 8,12" fill="#9aa0a6"/></svg></span></button>
-    <button class="gps-fab" id="gpsFab" onclick="toggleMyLocation()" title="Centrar GPS / Apagar para ahorrar batería">📍</button>
+    <button class="gps-fab" id="gpsFab" onclick="recenterNavigation()" title="Centrar en mi ubicación (estilo Google Maps)"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.94 3A8.99 8.99 0 0 0 13 3.06V1h-2v2.06A8.99 8.99 0 0 0 3.06 11H1v2h2.06A8.99 8.99 0 0 0 11 20.94V23h2v-2.06A8.99 8.99 0 0 0 20.94 13H23v-2h-2.06zM12 19a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg></button>
     <div class="gmaps-sheet" id="gmapsSheet"></div>
   </main>
 </div>
@@ -657,12 +666,89 @@ function createPinIcon(o, showNum, isDone, isSelected) {
   });
 }
 function addBaseLayers(map) {
-  const gStreets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 21, attribution: 'Google Maps' });
-  const gHybrid = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', { maxZoom: 21, attribution: 'Google Satélite' });
-  const gTerrain = L.tileLayer('https://mt1.google.com/vt/lyrs=p&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: 'Google Terreno' });
-  const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: 'OpenStreetMap' });
+  const opts = { maxZoom: 21, updateWhenIdle: true, updateWhenZooming: false, keepBuffer: 2 };
+  const gStreets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { ...opts, attribution: 'Google Maps' });
+  const gHybrid = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', { ...opts, attribution: 'Google Satélite' });
+  const gTerrain = L.tileLayer('https://mt1.google.com/vt/lyrs=p&x={x}&y={y}&z={z}', { ...opts, maxZoom: 20, attribution: 'Google Terreno' });
+  const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { ...opts, maxZoom: 19, attribution: 'OpenStreetMap' });
   gStreets.addTo(map);
   L.control.layers({ '🗺️ Google Calles': gStreets, '🛰️ Google Satélite': gHybrid, '⛰️ Google Terreno': gTerrain, '🌐 OpenStreetMap': osm }, null, { position: 'topright' }).addTo(map);
+}
+function debounceFn(fn, ms) {
+  let tm = null;
+  return function(...args) {
+    clearTimeout(tm);
+    tm = setTimeout(() => fn.apply(this, args), ms || 120);
+  };
+}
+function initAppHistory(map) {
+  const stack = [];
+  let ignoreNextPop = false;
+  let guardPushed = false;
+  let lastRootWarnAt = 0;
+  const takeSnap = () => ({
+    center: map.getCenter(),
+    zoom: map.getZoom(),
+    bearing: (typeof map.getBearing === 'function') ? (map.getBearing() || 0) : 0,
+  });
+  const applySnap = (s) => {
+    if (!s || !s.center) return;
+    map.setView(s.center, s.zoom, { animate: false });
+    if (typeof map.setBearing === 'function') map.setBearing(s.bearing || 0);
+  };
+  const ensureRootGuard = () => {
+    if (guardPushed || window.location.protocol === 'about:') return;
+    guardPushed = true;
+    try { history.pushState({ scrTag: 'rootGuard' }, ''); } catch (e) { guardPushed = false; }
+  };
+  window.addEventListener('pointerdown', ensureRootGuard, { once: true, passive: true });
+  window.addEventListener('popstate', () => {
+    if (ignoreNextPop) { ignoreNextPop = false; return; }
+    if (stack.length) {
+      const top = stack.pop();
+      if (top && typeof top.onBack === 'function') top.onBack(top.snap, true);
+      return;
+    }
+    if (guardPushed && (Date.now() - lastRootWarnAt > 2600)) {
+      lastRootWarnAt = Date.now();
+      try { history.pushState({ scrTag: 'rootGuard' }, ''); } catch (e) {}
+      if (typeof showOfflineToast === 'function') {
+        showOfflineToast('⬅️ Sigues en el mapa. Toca Atrás otra vez para salir.', 2400);
+      }
+    }
+  });
+  return {
+    takeSnap,
+    applySnap,
+    ensureRootGuard,
+    push(tag, onBack, customSnap) {
+      ensureRootGuard();
+      const top = stack[stack.length - 1];
+      if (top && top.tag === tag) return;
+      stack.push({ tag, snap: customSnap || takeSnap(), onBack });
+      try { history.pushState({ scrTag: tag, depth: stack.length }, ''); } catch (e) {}
+    },
+    popFromUi(tag) {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].tag === tag) {
+          const entry = stack.splice(i, 1)[0];
+          if (window.location.protocol !== 'about:' && history.state && history.state.scrTag && history.state.scrTag !== 'rootGuard') {
+            ignoreNextPop = true;
+            setTimeout(() => { ignoreNextPop = false; }, 160);
+            try { history.back(); } catch (e) { ignoreNextPop = false; }
+          }
+          return entry ? entry.snap : null;
+        }
+      }
+      return null;
+    },
+    peekSnap(tag) {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].tag === tag) return stack[i].snap;
+      }
+      return null;
+    }
+  };
 }
 function initRotateAndCompass(map, startAuto) {
   const btn = document.getElementById('compassFab');
@@ -692,12 +778,12 @@ function initRotateAndCompass(map, startAuto) {
   const smoothRotateToHeading = (headingDeg) => {
     if (!autoRotate || typeof map.setBearing !== 'function' || typeof headingDeg !== 'number' || !isFinite(headingDeg)) return;
     const now = Date.now();
-    if (smoothInited && now - lastRotateAt < 55) return;
+    if (smoothInited && now - lastRotateAt < 120) return;
     const target = ((360 - headingDeg) % 360 + 360) % 360;
     const cur = ((map.getBearing() || 0) % 360 + 360) % 360;
     const diff = ((target - cur + 540) % 360) - 180;
-    if (smoothInited && Math.abs(diff) < 0.8) return;
-    const next = smoothInited ? ((cur + diff * 0.30 + 360) % 360) : target;
+    if (smoothInited && Math.abs(diff) < 2.5) return;
+    const next = smoothInited ? ((cur + diff * 0.35 + 360) % 360) : target;
     smoothInited = true;
     lastRotateAt = now;
     map.setBearing(next);
@@ -840,16 +926,25 @@ function initRotateAndCompass(map, startAuto) {
 }
 
 function initLiveGps(map, autoStart, opts) {
-  let watchId = null, userMarker = null, accCircle = null, followMe = false, gpsWanted = false;
+  let watchId = null, userMarker = null, accCircle = null, followMe = false, gpsWanted = false, everFocused = false, userDraggedOffCenter = false;
   let lastHeading = null, lastFix = null;
   const fab = document.getElementById('gpsFab');
   const sbBtn = document.getElementById('btnGpsSb');
+  const recenterEl = document.getElementById('recenterPill');
+  const syncRecenter = () => {
+    if (!window._isNavigatingActive && !gpsWanted) userDraggedOffCenter = false;
+    if (!recenterEl) return;
+    const showRec = userDraggedOffCenter && (!!window._isNavigatingActive || (gpsWanted && everFocused));
+    recenterEl.classList.toggle('show', showRec);
+  };
+  window.syncRecenterPill = syncRecenter;
   const setUi = (on) => {
     if (fab) {
       fab.classList.toggle('tracking', on);
-      fab.title = on ? 'Centrar en mi ubicación (toca otra vez cuando ya sigue para apagar GPS)' : 'Activar GPS (toca de nuevo para apagar)';
+      fab.title = on ? 'Centrar en mi ubicación (estilo Google Maps)' : 'Activar y centrar GPS';
     }
     if (sbBtn) sbBtn.textContent = on ? '🔋 Apagar GPS (Ahorrar Batería)' : '📍 Encender Mi Ubicación GPS';
+    syncRecenter();
   };
   const updateCone = () => {
     const cone = document.getElementById('gpsCone');
@@ -879,6 +974,17 @@ function initLiveGps(map, autoStart, opts) {
       watchId = null;
     }
   };
+  const centerMapOnUser = (ll) => {
+    const z = map.getZoom();
+    if (z < 16) {
+      map.setView(ll, 17, { animate: false });
+      return;
+    }
+    const c = map.getCenter();
+    if (haversineMeters(c.lat, c.lng, ll[0], ll[1]) >= 6) {
+      map.setView(ll, Math.max(z, 17), { animate: false });
+    }
+  };
   const startWatch = (silentErr) => {
     if (!navigator.geolocation || watchId !== null) return;
     const dotIcon = L.divIcon({
@@ -904,14 +1010,14 @@ function initLiveGps(map, autoStart, opts) {
           accCircle.setLatLng(ll).setRadius(acc);
         }
         updateCone();
-        if (followMe) map.setView(ll, Math.max(map.getZoom(), 17));
+        if (followMe) centerMapOnUser(ll);
         if (opts && typeof opts.onFix === 'function') {
           opts.onFix(pos.coords.latitude, pos.coords.longitude, acc, pos.coords.heading, pos.coords.speed);
         }
       },
       (err) => {
         gpsWanted = false; stopWatchOnly(); followMe = false; setUi(false);
-        if (!silentErr) alert('Activa el GPS del celular y permite ubicación en Chrome para ver tu posición.');
+        if (!silentErr) showOfflineToast('📍 Activa el GPS del celular y permite ubicación en Chrome para verte en vivo.', 3400);
       },
       { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
     );
@@ -920,11 +1026,34 @@ function initLiveGps(map, autoStart, opts) {
     if (!navigator.geolocation) return false;
     gpsWanted = true;
     followMe = true;
+    everFocused = true;
+    userDraggedOffCenter = false;
     setUi(true);
     if (window.setAutoRotate) window.setAutoRotate(true, true);
-    if (userMarker) map.setView(userMarker.getLatLng(), Math.max(map.getZoom(), 17));
+    if (userMarker) map.setView(userMarker.getLatLng(), Math.max(map.getZoom(), 17), { animate: false });
     startWatch(true);
     return true;
+  };
+  window.recenterNavigation = function() {
+    if (!navigator.geolocation) { showOfflineToast('Tu navegador no soporta ubicación GPS.', 3000); return; }
+    gpsWanted = true;
+    followMe = true;
+    everFocused = true;
+    userDraggedOffCenter = false;
+    setUi(true);
+    if (window.setAutoRotate) window.setAutoRotate(true, true);
+    if (userMarker) {
+      map.setView(userMarker.getLatLng(), Math.max(map.getZoom(), 17), { animate: false });
+      showOfflineToast('⌖ Navegación centrada con giro automático.', 2000);
+    } else if (opts && typeof opts.getNavFallbackLatLng === 'function' && opts.getNavFallbackLatLng()) {
+      const fb = opts.getNavFallbackLatLng();
+      map.setView(fb, Math.max(map.getZoom(), 17), { animate: false });
+      startWatch(true);
+      showOfflineToast('📍 Buscando tu GPS · Centrado en destino actual.', 2400);
+    } else {
+      startWatch(false);
+      showOfflineToast('📍 Centrando tu ubicación GPS...', 2000);
+    }
   };
   // Auto-pause GPS whenever phone screen locks or technician switches apps (saves battery!)
   document.addEventListener('visibilitychange', () => {
@@ -934,32 +1063,28 @@ function initLiveGps(map, autoStart, opts) {
       startWatch(true);
     }
   });
-  map.on('dragstart', () => { followMe = false; });
-  window.toggleMyLocation = function(forceOff) {
-    if (!navigator.geolocation) { alert('Tu navegador no soporta ubicación GPS.'); return; }
-    if (gpsWanted) {
-      if (!forceOff && !followMe && userMarker) {
-        followMe = true;
-        map.setView(userMarker.getLatLng(), Math.max(map.getZoom(), 17));
-        if (window.setAutoRotate) window.setAutoRotate(true, true);
-        showOfflineToast('📍 Siguiendo tu ubicación con giro automático (toca de nuevo para apagar GPS).', 2800);
-        return;
-      }
-      // Turn GPS completely OFF to save battery
+  map.on('dragstart', () => {
+    followMe = false;
+    if (window._isNavigatingActive || (gpsWanted && everFocused)) {
+      userDraggedOffCenter = true;
+      syncRecenter();
+    }
+  });
+  window.toggleMyLocation = function(explicitOff) {
+    if (!navigator.geolocation) { showOfflineToast('Tu navegador no soporta ubicación GPS.', 3000); return; }
+    if (explicitOff && gpsWanted) {
       gpsWanted = false;
       followMe = false;
+      everFocused = false;
+      userDraggedOffCenter = false;
       stopWatchOnly();
       if (userMarker) { map.removeLayer(userMarker); userMarker = null; }
       if (accCircle) { map.removeLayer(accCircle); accCircle = null; }
       setUi(false);
-      showOfflineToast('🔋 GPS apagado para ahorrar batería. Puedes seguir usando el mapa sin GPS.');
+      showOfflineToast('🔋 GPS apagado para ahorrar batería.');
       return;
     }
-    gpsWanted = true;
-    followMe = true;
-    setUi(true);
-    if (window.setAutoRotate) window.setAutoRotate(true, true);
-    startWatch(false);
+    window.recenterNavigation();
   };
   if (autoStart && navigator.geolocation) {
     gpsWanted = true;
@@ -974,11 +1099,12 @@ function initTopSearch(onFilter, onEnter) {
   const sbInp = document.getElementById('searchBox');
   const clrBtn = document.getElementById('topSearchClr');
   const syncClr = (v) => { if (clrBtn) clrBtn.classList.toggle('show', !!(v && v.trim())); };
+  const debFilter = debounceFn(() => { if (onFilter) onFilter(); }, 120);
   if (topInp) {
     topInp.addEventListener('input', () => {
       if (sbInp && sbInp.value !== topInp.value) sbInp.value = topInp.value;
       syncClr(topInp.value);
-      if (onFilter) onFilter();
+      debFilter();
     });
     topInp.addEventListener('keydown', (ev) => {
       if (ev.key === 'Enter' && onEnter) onEnter(topInp.value);
@@ -1103,10 +1229,10 @@ async function saveMapOffline(orders) {
         } catch (e2) {}
       }
     }
-    // 2. Cache street map tiles covering the technician's route
+    // 2. Cache street map tiles covering the technician's route gently without freezing UI
     const tiles = collectOfflineTileUrls(orders);
     let done = 0;
-    const batch = 8;
+    const batch = 4;
     for (let i = 0; i < tiles.length; i += batch) {
       const slice = tiles.slice(i, i + batch);
       await Promise.all(slice.map(async (u) => {
@@ -1120,7 +1246,8 @@ async function saveMapOffline(orders) {
         done++;
       }));
       const pct = Math.min(100, Math.round((done / Math.max(1, tiles.length)) * 100));
-      if (btn) btn.textContent = `⏳ Guardando ${pct}%`;
+      if (btn) btn.textContent = `⏳ ${pct}%`;
+      await new Promise(r => setTimeout(r, 30));
     }
     localStorage.setItem('deltec_girardot_offline_ok_' + window.location.pathname, '1');
     if (btn) {
@@ -1171,12 +1298,14 @@ function initMobileSheet(cfg) {
     const cmpEl = document.getElementById('compassFab');
     const legEl = document.getElementById('legendBox');
     const tstEl = document.getElementById('offlineToast');
+    const recEl = document.getElementById('recenterPill');
     const h = (mode === 'closed') ? 0 : (sheet.offsetHeight || (mode === 'peek' ? 98 : 370));
     const b = (mode === 'closed' ? 24 : (h + 12));
     if (gpsEl) gpsEl.style.bottom = b + 'px';
     if (cmpEl) cmpEl.style.bottom = (b + 50) + 'px';
     if (legEl) legEl.style.bottom = b + 'px';
     if (tstEl) tstEl.style.bottom = b + 'px';
+    if (recEl) recEl.style.bottom = b + 'px';
   };
 
   const setMode = (newMode) => {
@@ -1186,7 +1315,49 @@ function initMobileSheet(cfg) {
     requestAnimationFrame(syncFabsToSheet);
   };
 
+  const renderNavPeek = (navO, isPaused) => {
+    const nom = navO.nombre ? (' · ' + navO.nombre) : '';
+    const tipoShort = (navO.tipo_tdc || '').toUpperCase().includes('RECONEX') ? 'Reconexión' : 'Corte';
+    const titlePrefix = isPaused ? '⏸️ Guardada' : '🧭 En ruta';
+    const titleCol = isPaused ? '#1967d2' : '#0f9d58';
+    const subHint = isPaused
+      ? 'No se perdió · Toca ▶ Retomar para seguir'
+      : 'Toca ⌖ para centrar · Atrás no pierde la ruta';
+    const midBtn = isPaused
+      ? `<button class="gms-mini-pill primary" onclick="window._gmsCtrl.navigateOrder(${navO.paso})" title="Retomar navegación en curso">▶ Retomar</button>`
+      : `<button class="gms-mini-pill" onclick="window._gmsCtrl.openOrder(${navO.paso})" title="Ver ficha completa">▲ Ficha</button>`;
+    const exitBtn = isPaused
+      ? `<button class="gms-mini-pill" onclick="if(typeof clearSavedNavigation==='function')clearSavedNavigation()" title="Quitar navegación guardada">✕</button>`
+      : `<button class="gms-mini-pill" onclick="stopInPageNavigation()" title="Ver mapa sin perder la ruta">🗺️</button>`;
+    sheet.innerHTML = `
+      <div class="gms-handle-bar" onclick="window._gmsCtrl.openOrder(${navO.paso})"><div class="gms-handle-pill"></div></div>
+      <div class="gms-peek-box" style="background:#f8fbff">
+        <div class="gms-peek-r1" onclick="window._gmsCtrl.openOrder(${navO.paso})" style="cursor:pointer">
+          <div class="gms-peek-title" style="color:${titleCol}">${titlePrefix} · #${navO.paso} · ${escHtml(navO.cliente)}${escHtml(nom)}</div>
+          <div class="gms-peek-deuda">${fmtCop(navO.deuda)}</div>
+        </div>
+        <div class="gms-peek-r2" onclick="window._gmsCtrl.openOrder(${navO.paso})" style="cursor:pointer">
+          <b>${tipoShort}</b> · 📍 ${escHtml(navO.direccion)}${navO.barrio ? (' · ' + escHtml(navO.barrio)) : ''} · Med: <b>${escHtml(navO.medidor)}</b>
+        </div>
+        <div class="gms-peek-r3">
+          <div class="gms-peek-hist">${subHint}</div>
+          <div class="gms-peek-btns">
+            ${midBtn}
+            ${exitBtn}
+            <button class="gms-mini-pill ok" onclick="window._gmsCtrl.markOrder(${navO.paso}, true)" title="Marcar visitada OK">✓ OK</button>
+          </div>
+        </div>
+      </div>`;
+    requestAnimationFrame(syncFabsToSheet);
+  };
+
   const renderPeek = (nextOrder, allOrders, doneMap) => {
+    const activeNav = cfg.getActiveNavOrder ? cfg.getActiveNavOrder() : null;
+    if (activeNav) {
+      const paused = cfg.isNavPaused ? !!cfg.isNavPaused() : false;
+      renderNavPeek(activeNav, paused);
+      return;
+    }
     if (!nextOrder) {
       const nDone = allOrders ? allOrders.filter(x => isDoneVal((doneMap || {})[x.paso])).length : 0;
       const tot = allOrders ? allOrders.length : 0;
@@ -1209,7 +1380,7 @@ function initMobileSheet(cfg) {
     const nom = nextOrder.nombre ? (' · ' + nextOrder.nombre) : '';
     const tipoShort = (nextOrder.tipo_tdc || '').toUpperCase().includes('RECONEX') ? 'Reconexión' : 'Corte';
     const navQuickBtn = cfg.onNavigateOrder
-      ? `<button class="gms-mini-pill primary" onclick="window._gmsCtrl.navigateOrder(${nextOrder.paso})" title="Navegar dentro de la página">▶ Ir</button>`
+      ? `<button class="gms-mini-pill primary" onclick="window._gmsCtrl.navigateOrder(${nextOrder.paso})" title="Iniciar navegación tipo Google Maps">▶ Iniciar</button>`
       : '';
     sheet.innerHTML = `
       <div class="gms-handle-bar" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})"><div class="gms-handle-pill"></div></div>
@@ -1244,7 +1415,7 @@ function initMobileSheet(cfg) {
     const prevO = idx > 0 ? cfg.orders[idx - 1] : null;
     const nextO = (idx >= 0 && idx < cfg.orders.length - 1) ? cfg.orders[idx + 1] : null;
     const navPill = cfg.onNavigateOrder
-      ? `<button class="gms-act-pill nav" onclick="window._gmsCtrl.navigateOrder(${o.paso})">▶ Navegar aquí</button>`
+      ? `<button class="gms-act-pill nav" onclick="window._gmsCtrl.navigateOrder(${o.paso})">▶ Iniciar</button>`
       : '';
     const donePill = cfg.allowDone
       ? `<button class="gms-act-pill done ${isDone ? 'is-done' : ''}" onclick="window._gmsCtrl.markOrder(${o.paso}, ${!isDone}, true)">${isDone ? ('✓ Visitada' + (doneAt ? ' ' + doneAt : ' OK')) : '✅ Marcar OK'}</button>`
@@ -1410,29 +1581,39 @@ function initMobileSheet(cfg) {
       }
       if (val) showOfflineToast('✅ Paso #' + paso + ' marcado visitado OK (' + fmtTimeHHMM() + ').', 2200);
     },
-    expandList() {
+    expandList(fromPop) {
       setMode('list');
       renderList();
+      if (!fromPop && cfg.onModeOpen) cfg.onModeOpen('list');
     },
     setListFilter(f) {
       listFilter = f;
       renderList();
     },
-    collapseToPeek() {
+    collapseToPeek(fromPop) {
+      const prevMode = mode;
       activeOrder = null;
       if (cfg.onClearSelection) cfg.onClearSelection();
       if (cfg.allowDone) {
         setMode('peek');
         this.refreshPeek();
       } else {
-        this.closeSheet();
+        this.closeSheet(fromPop);
+        return;
+      }
+      if (!fromPop && cfg.onModeClose && (prevMode === 'half' || prevMode === 'list')) {
+        cfg.onModeClose(prevMode);
       }
     },
-    closeSheet() {
+    closeSheet(fromPop) {
+      const prevMode = mode;
       activeOrder = null;
       if (cfg.onClearSelection) cfg.onClearSelection();
       setMode('closed');
       sheet.innerHTML = '';
+      if (!fromPop && cfg.onModeClose && (prevMode === 'half' || prevMode === 'list')) {
+        cfg.onModeClose(prevMode);
+      }
     },
     refreshPeek() {
       if (!cfg.allowDone || mode !== 'peek') return;
@@ -1455,11 +1636,13 @@ function initMobileSheet(cfg) {
 
 const STORAGE_KEY = 'deltec_done_2026-12-11_' + DATA.meta.id;
 const TRAIL_KEY = 'deltec_trail_2026-12-11_' + DATA.meta.id;
+const NAV_KEY = 'deltec_nav_2026-12-11_' + DATA.meta.id;
+const VIEW_KEY = 'deltec_view_2026-12-11_' + DATA.meta.id;
 let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
 let trailPts = JSON.parse(localStorage.getItem(TRAIL_KEY) || '[]');
-const map = L.map('map', { zoomControl: false, rotate: true, touchRotate: true, shiftKeyRotate: true, rotateControl: false }).setView([4.30857, -74.80276], 13);
+const map = L.map('map', { preferCanvas: true, zoomControl: false, rotate: true, touchRotate: true, shiftKeyRotate: true, rotateControl: false }).setView([4.30857, -74.80276], 13);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
-addBaseLayers(map);
+const appHistory = initAppHistory(map);
 initRotateAndCompass(map, true);
 
 const corteLayer = L.layerGroup().addTo(map);
@@ -1470,23 +1653,35 @@ const navRouteLayer = L.layerGroup().addTo(map);
 const markerByPaso = {};
 let selectedPaso = null;
 let labelMode = 'codes';
-let activeNavOrder = null, lastOsrmFetchMs = 0, lastOsrmFrom = null;
+let activeNavOrder = null, activeNavPaused = false, lastOsrmFetchMs = 0, lastOsrmFrom = null;
+let trailPoly = null, trailStartMarker = null, lastTrailSaveMs = 0, lastViewSaveMs = 0;
+
+function saveTrailNow() {
+  try { localStorage.setItem(TRAIL_KEY, JSON.stringify(trailPts)); } catch (e) {}
+}
 
 function redrawTrailLayer() {
-  trailLayer.clearLayers();
   const kmEl = document.getElementById('trailKmLbl');
   if (kmEl) kmEl.textContent = calcTrailKm(trailPts).toFixed(1) + ' km';
-  if (!trailPts.length) return;
-  const latlngs = trailPts.map(pt => [pt[0], pt[1]]);
-  if (latlngs.length >= 2) {
-    L.polyline(latlngs, { color: '#00897b', weight: 4.5, opacity: 0.9, dashArray: '5, 7', lineCap: 'round' })
-      .bindTooltip('👣 Recorrido hoy: ' + calcTrailKm(trailPts).toFixed(1) + ' km (' + trailPts.length + ' pts)')
-      .addTo(trailLayer);
+  if (!trailPts.length) {
+    trailLayer.clearLayers();
+    trailPoly = null; trailStartMarker = null;
+    return;
   }
-  const startPt = trailPts[0];
-  L.marker([startPt[0], startPt[1]], {
-    icon: L.divIcon({ className: '', html: '<div class="trail-start-dot"></div>', iconSize: [12, 12], iconAnchor: [6, 6] })
-  }).bindTooltip('🟢 Inicio recorrido ' + (startPt[2] || '')).addTo(trailLayer);
+  const latlngs = trailPts.map(pt => [pt[0], pt[1]]);
+  if (!trailPoly) {
+    trailPoly = L.polyline(latlngs, { color: '#00897b', weight: 4.5, opacity: 0.9, dashArray: '5, 7', lineCap: 'round' })
+      .bindTooltip('👣 Recorrido hoy: ' + calcTrailKm(trailPts).toFixed(1) + ' km')
+      .addTo(trailLayer);
+  } else {
+    trailPoly.setLatLngs(latlngs);
+  }
+  if (!trailStartMarker) {
+    const startPt = trailPts[0];
+    trailStartMarker = L.marker([startPt[0], startPt[1]], {
+      icon: L.divIcon({ className: '', html: '<div class="trail-start-dot"></div>', iconSize: [12, 12], iconAnchor: [6, 6] })
+    }).bindTooltip('🟢 Inicio recorrido ' + (startPt[2] || '')).addTo(trailLayer);
+  }
 }
 
 function recordTrailPoint(lat, lon, acc) {
@@ -1496,8 +1691,18 @@ function recordTrailPoint(lat, lon, acc) {
   if (last && haversineMeters(last[0], last[1], lat, lon) < 20) return;
   trailPts.push([Number(lat.toFixed(6)), Number(lon.toFixed(6)), fmtTimeHHMM()]);
   if (trailPts.length > 1500) trailPts = trailPts.slice(-1500);
-  try { localStorage.setItem(TRAIL_KEY, JSON.stringify(trailPts)); } catch (e) {}
-  redrawTrailLayer();
+  if (trailPoly) {
+    trailPoly.addLatLng([lat, lon]);
+    const kmEl = document.getElementById('trailKmLbl');
+    if (kmEl) kmEl.textContent = calcTrailKm(trailPts).toFixed(1) + ' km';
+  } else {
+    redrawTrailLayer();
+  }
+  const now = Date.now();
+  if (now - lastTrailSaveMs >= 4000) {
+    lastTrailSaveMs = now;
+    saveTrailNow();
+  }
 }
 
 function updateNavDirectionOnly() {
@@ -1512,6 +1717,18 @@ function updateNavDirectionOnly() {
   if (distEl) distEl.textContent = formatDist(d);
 }
 map.on('rotate', updateNavDirectionOnly);
+map.on('moveend', () => {
+  const now = Date.now();
+  if (now - lastViewSaveMs < 600) return;
+  lastViewSaveMs = now;
+  try {
+    const c = map.getCenter();
+    localStorage.setItem(VIEW_KEY, JSON.stringify({
+      lat: Number(c.lat.toFixed(6)), lng: Number(c.lng.toFixed(6)),
+      z: map.getZoom(), b: (typeof map.getBearing === 'function') ? Math.round(map.getBearing() || 0) : 0
+    }));
+  } catch (e) {}
+});
 
 async function refreshInPageNavRoute(fromLat, fromLon, forceFetch) {
   if (!activeNavOrder) return;
@@ -1541,7 +1758,7 @@ async function refreshInPageNavRoute(fromLat, fromLon, forceFetch) {
     const url = `https://router.project-osrm.org/route/v1/driving/${fromLon},${fromLat};${destLon},${destLat}?overview=full&geometries=geojson&steps=true`;
     const resp = await fetch(url, { signal: ctrl.signal });
     clearTimeout(tm);
-    if (!resp.ok || !activeNavOrder || activeNavOrder.paso !== DATA.orders.find(x => x.paso === activeNavOrder.paso)?.paso) return;
+    if (!resp.ok || !activeNavOrder) return;
     const js = await resp.json();
     if (js && js.routes && js.routes[0] && js.routes[0].geometry && Array.isArray(js.routes[0].geometry.coordinates)) {
       const routeCoords = js.routes[0].geometry.coordinates.map(pt => [pt[1], pt[0]]);
@@ -1561,17 +1778,27 @@ async function refreshInPageNavRoute(fromLat, fromLon, forceFetch) {
   } catch (e) {}
 }
 
-window.startInPageNavigation = function(paso) {
+window.startInPageNavigation = function(paso, fromResume) {
   const m = markerByPaso[paso];
   if (!m) return;
+  const navSnap = appHistory.takeSnap();
   activeNavOrder = m._order;
+  activeNavPaused = false;
+  window._isNavigatingActive = true;
+  try { localStorage.setItem(NAV_KEY, JSON.stringify({ paso, active: true, at: fmtTimeHHMM() })); } catch (e) {}
   setSelectedPaso(paso);
   if (window.innerWidth <= 720) {
     document.getElementById('sidebar').classList.add('collapsed');
-    if (window._gmsCtrl) window._gmsCtrl.collapseToPeek();
+    if (window._gmsCtrl) window._gmsCtrl.collapseToPeek(true);
     else if (m.closePopup) m.closePopup();
   } else {
     if (m.closePopup) m.closePopup();
+  }
+  if (!fromResume) {
+    appHistory.push('nav', (snap) => {
+      stopInPageNavigation(true);
+      appHistory.applySnap(snap);
+    }, navSnap);
   }
   const hud = document.getElementById('navHud');
   const topWrap = document.getElementById('gmapsTopWrap');
@@ -1581,36 +1808,65 @@ window.startInPageNavigation = function(paso) {
   if (subEl) subEl.textContent = activeNavOrder.direccion + (activeNavOrder.barrio ? (' · ' + activeNavOrder.barrio) : '');
   if (hud) hud.classList.add('open');
   if (topWrap) topWrap.classList.add('navigating');
+  if (window._gmsCtrl) window._gmsCtrl.refreshPeek();
 
   if (window.ensureGpsFollowAndRotate) window.ensureGpsFollowAndRotate();
   const curGps = window.getLastGpsLatLng ? window.getLastGpsLatLng() : null;
   if (curGps) {
-    map.setView(curGps, Math.max(map.getZoom(), 17));
+    map.setView(curGps, Math.max(map.getZoom(), 17), { animate: false });
     refreshInPageNavRoute(curGps[0], curGps[1], true);
   } else {
     navRouteLayer.clearLayers();
-    map.setView([activeNavOrder.disp_lat, activeNavOrder.disp_lon], 17);
+    map.setView([activeNavOrder.disp_lat, activeNavOrder.disp_lon], 17, { animate: false });
     updateNavDirectionOnly();
-    showOfflineToast('📍 Buscando tu GPS para trazar ruta en vivo hacia Paso #' + paso + '...', 3000);
+    showOfflineToast(fromResume ? ('🧭 Navegación reanudada hacia #' + paso) : ('📍 Navegación iniciada hacia Paso #' + paso + '...'), 2800);
+  }
+  if (window.syncRecenterPill) window.syncRecenterPill();
+};
+
+window.stopInPageNavigation = function(fromPop) {
+  if (activeNavOrder) {
+    activeNavPaused = true;
+    try { localStorage.setItem(NAV_KEY, JSON.stringify({ paso: activeNavOrder.paso, active: false, at: fmtTimeHHMM() })); } catch (e) {}
+  }
+  window._isNavigatingActive = false;
+  const hud = document.getElementById('navHud');
+  const topWrap = document.getElementById('gmapsTopWrap');
+  if (hud) hud.classList.remove('open');
+  if (topWrap) topWrap.classList.remove('navigating');
+  if (window.syncRecenterPill) window.syncRecenterPill();
+  if (window._gmsCtrl) window._gmsCtrl.refreshPeek();
+  if (!fromPop) {
+    const snap = appHistory.popFromUi('nav');
+    if (snap) appHistory.applySnap(snap);
+  }
+  if (activeNavOrder) {
+    showOfflineToast('⏸️ Navegación #' + activeNavOrder.paso + ' guardada. Toca ▶ Retomar cuando quieras seguir.', 2600);
   }
 };
 
-window.stopInPageNavigation = function() {
+window.clearSavedNavigation = function() {
   activeNavOrder = null;
+  activeNavPaused = false;
+  window._isNavigatingActive = false;
   lastOsrmFrom = null;
+  try { localStorage.removeItem(NAV_KEY); } catch (e) {}
   navRouteLayer.clearLayers();
   const hud = document.getElementById('navHud');
   const topWrap = document.getElementById('gmapsTopWrap');
   if (hud) hud.classList.remove('open');
   if (topWrap) topWrap.classList.remove('navigating');
+  appHistory.popFromUi('nav');
+  if (window.syncRecenterPill) window.syncRecenterPill();
+  if (window._gmsCtrl) window._gmsCtrl.refreshPeek();
 };
 
 function showFullRouteOverview() {
-  stopInPageNavigation();
+  if (activeNavOrder && !activeNavPaused) stopInPageNavigation();
   const lr = document.getElementById('lyRoute'); if (lr && !lr.checked) lr.checked = true;
   const lt = document.getElementById('lyTrail'); if (lt && !lt.checked) lt.checked = true;
   const lh = document.getElementById('lyHideDone'); if (lh && lh.checked) lh.checked = false;
-  if (window._gmsCtrl) window._gmsCtrl.collapseToPeek();
+  if (window._gmsCtrl) window._gmsCtrl.collapseToPeek(true);
   syncLayers();
   fitRoute();
   const nDone = DATA.orders.filter(o => isDoneVal(doneMap[o.paso])).length;
@@ -1623,7 +1879,10 @@ function handleLiveGpsFix(lat, lon, acc, heading, speed) {
   if (activeNavOrder) refreshInPageNavRoute(lat, lon, false);
 }
 
-initLiveGps(map, true, { onFix: handleLiveGpsFix });
+initLiveGps(map, true, {
+  onFix: handleLiveGpsFix,
+  getNavFallbackLatLng: () => activeNavOrder ? [activeNavOrder.disp_lat, activeNavOrder.disp_lon] : null
+});
 initOfflineSupport();
 redrawTrailLayer();
 
@@ -1697,8 +1956,13 @@ function toggleLegend() {
   const hidden = lb.classList.toggle('hidden');
   if (btn) btn.classList.toggle('active', !hidden);
 }
-function toggleSidebar() {
-  document.getElementById('sidebar').classList.toggle('collapsed');
+function toggleSidebar(fromPop) {
+  const sb = document.getElementById('sidebar');
+  const nowCollapsed = sb.classList.toggle('collapsed');
+  if (!fromPop && window.innerWidth <= 720) {
+    if (!nowCollapsed) appHistory.push('sidebar', () => sb.classList.add('collapsed'));
+    else appHistory.popFromUi('sidebar');
+  }
 }
 
 function updateDoneCounter() {
@@ -1805,9 +2069,18 @@ function focusOrder(paso) {
   if (!m) return;
   if (window.innerWidth <= 720) {
     document.getElementById('sidebar').classList.add('collapsed');
+    const preSnap = appHistory.takeSnap();
     setSelectedPaso(paso);
     panMarkerForSheet(map, m._order.disp_lat, m._order.disp_lon, 17);
-    if (window._gmsCtrl) window._gmsCtrl.showOrder(m._order);
+    if (window._gmsCtrl) {
+      if (window._gmsCtrl.getMode() !== 'half') {
+        appHistory.push('detail', (snap) => {
+          window._gmsCtrl.collapseToPeek(true);
+          appHistory.applySnap(snap);
+        }, preSnap);
+      }
+      window._gmsCtrl.showOrder(m._order);
+    }
   } else {
     map.setView([m._order.disp_lat, m._order.disp_lon], 17, { animate: false });
     m.openPopup();
@@ -1830,7 +2103,7 @@ function toggleDone(paso, val) {
     m.setPopupContent(buildPopupHtml(m._order, true, dv));
   }
   if (activeNavOrder && activeNavOrder.paso === paso && val) {
-    stopInPageNavigation();
+    clearSavedNavigation();
   }
   syncLayers();
 }
@@ -1843,8 +2116,15 @@ function fitRoute() {
   map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [20, 98], paddingBottomRight: [20, padB], maxZoom: 16 });
 }
 
-function openDataTable() { document.getElementById('tableModal').classList.add('open'); renderDataTable(); }
-function closeDataTable() { document.getElementById('tableModal').classList.remove('open'); }
+function openDataTable() {
+  document.getElementById('tableModal').classList.add('open');
+  renderDataTable();
+  appHistory.push('table', () => closeDataTable(true));
+}
+function closeDataTable(fromPop) {
+  document.getElementById('tableModal').classList.remove('open');
+  if (!fromPop) appHistory.popFromUi('table');
+}
 function renderDataTable() {
   const q = document.getElementById('tblSearch').value.trim().toLowerCase();
   const tbody = document.getElementById('tblBody');
@@ -1867,7 +2147,7 @@ function renderDataTable() {
   });
 }
 
-document.getElementById('searchBox').addEventListener('input', syncLayers);
+document.getElementById('searchBox').addEventListener('input', debounceFn(syncLayers, 120));
 initTopSearch(syncLayers, focusFirstSearchMatch);
 const _indSheetCtrl = initMobileSheet({
   map,
@@ -1876,12 +2156,24 @@ const _indSheetCtrl = initMobileSheet({
   isDone: (p) => isDoneVal(doneMap[p]),
   getDoneVal: (p) => doneMap[p],
   getDoneMap: () => doneMap,
+  getActiveNavOrder: () => activeNavOrder,
+  isNavPaused: () => activeNavPaused,
   onFocusOrder: (_, p) => focusOrder(p),
   onNavigateOrder: (p) => startInPageNavigation(p),
   onFullRoute: () => showFullRouteOverview(),
   getTrailInfo: () => ({ km: calcTrailKm(trailPts), count: trailPts.length }),
   onToggleDone: (p, v) => toggleDone(p, v),
   onClearSelection: () => setSelectedPaso(null),
+  onModeOpen: (m) => {
+    appHistory.push(m, (snap) => {
+      _indSheetCtrl.collapseToPeek(true);
+      appHistory.applySnap(snap);
+    });
+  },
+  onModeClose: (m) => {
+    const snap = appHistory.popFromUi(m);
+    if (snap) appHistory.applySnap(snap);
+  },
 });
 map.on('click', () => {
   if (window.innerWidth <= 720 && _indSheetCtrl && _indSheetCtrl.getMode() === 'half') {
@@ -1896,5 +2188,28 @@ if (window.innerWidth <= 720) {
 }
 syncLayers();
 setLabelMode('codes');
-fitRoute();
+let _restoredView = false;
+try {
+  const sv = JSON.parse(localStorage.getItem(VIEW_KEY) || 'null');
+  if (sv && typeof sv.lat === 'number' && typeof sv.lng === 'number' && typeof sv.z === 'number') {
+    map.setView([sv.lat, sv.lng], sv.z, { animate: false });
+    if (typeof sv.b === 'number' && typeof map.setBearing === 'function') map.setBearing(sv.b);
+    _restoredView = true;
+  }
+} catch (e) {}
+if (!_restoredView) fitRoute();
+addBaseLayers(map);
+try {
+  const sNav = JSON.parse(localStorage.getItem(NAV_KEY) || 'null');
+  if (sNav && sNav.paso && !isDoneVal(doneMap[sNav.paso]) && markerByPaso[sNav.paso]) {
+    if (sNav.active !== false) {
+      setTimeout(() => startInPageNavigation(sNav.paso, true), 120);
+    } else {
+      activeNavOrder = markerByPaso[sNav.paso]._order;
+      activeNavPaused = true;
+      setSelectedPaso(sNav.paso);
+      if (_indSheetCtrl) _indSheetCtrl.refreshPeek();
+    }
+  }
+} catch (e) {}
 </script></body></html>
