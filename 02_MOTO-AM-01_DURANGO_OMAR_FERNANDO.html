@@ -3,6 +3,7 @@
 <title>MOTO-AM-01 · DURANGO OMAR FERNANDO · 2026-12-11</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-rotate@0.2.8/dist/leaflet-rotate.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; width: 100%; font-family: 'Roboto', 'Segoe UI', Arial, sans-serif; background: #f1f3f4; color: #202124; overflow: hidden; }
@@ -109,14 +110,23 @@
   .offline-btn { background: #fff8e1 !important; color: #b06000 !important; border-color: #f9ab00 !important; }
   .offline-btn.saved { background: #e6f4ea !important; color: #137333 !important; border-color: #34a853 !important; }
   .offline-toast {
-    position: absolute; bottom: 16px; right: 56px; z-index: 980; max-width: 265px;
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 980;
+    width: max-content; max-width: calc(100vw - 116px); text-align: center;
     background: #137333; color: #fff; font-size: 11px; font-weight: 600;
-    padding: 8px 11px; border-radius: 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    padding: 8px 12px; border-radius: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.3);
     display: none; line-height: 1.35;
   }
   .offline-toast.show { display: block; }
-  /* Live GPS Blue Pulsing Dot (Google Maps style) */
+  /* Live GPS Blue Pulsing Dot + Directional Cone (Google Maps style) */
+  .gps-wrap { position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .gps-cone {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(from -28deg at 50% 50%, rgba(26,115,232,0.42) 0deg, rgba(26,115,232,0.16) 56deg, transparent 58deg, transparent 360deg);
+    opacity: 0; transition: transform 0.12s linear, opacity 0.2s;
+  }
+  .gps-cone.active { opacity: 1; }
   .gps-dot {
+    position: relative; z-index: 2;
     width: 16px; height: 16px; border-radius: 50%; background: #1a73e8;
     border: 3px solid #fff; box-shadow: 0 0 0 4px rgba(26,115,232,0.32), 0 2px 6px rgba(0,0,0,0.4);
     animation: gpsPulse 2s infinite;
@@ -127,19 +137,38 @@
     100% { box-shadow: 0 0 0 3px rgba(26,115,232,0), 0 2px 6px rgba(0,0,0,0.35); }
   }
   .gps-fab {
-    position: absolute; bottom: 86px; right: 10px; z-index: 950;
+    position: absolute; bottom: 98px; right: 10px; z-index: 950;
     width: 40px; height: 40px; border-radius: 50%; background: #fff;
     border: 1px solid #dadce0; box-shadow: 0 2px 8px rgba(0,0,0,0.28);
     font-size: 18px; display: flex; align-items: center; justify-content: center;
     cursor: pointer; color: #1a73e8;
   }
   .gps-fab.tracking { background: #1a73e8; color: #fff; border-color: #1a73e8; }
+  .compass-fab {
+    position: absolute; bottom: 146px; right: 10px; z-index: 950;
+    width: 40px; height: 40px; border-radius: 50%; background: #fff;
+    border: 1px solid #dadce0; box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0; touch-action: none;
+  }
+  .compass-fab.auto { background: #e8f0fe; border-color: #1a73e8; box-shadow: 0 0 0 2px rgba(26,115,232,0.35), 0 2px 8px rgba(0,0,0,0.28); }
+  .compass-arrow { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; transition: transform 0.1s linear; }
   .map-info-tip {
     background: rgba(255,255,255,0.95); border: 1px solid #1a73e8; border-radius: 5px;
     padding: 2px 6px; font-size: 10px; font-weight: 700; color: #202124; box-shadow: 0 1px 4px rgba(0,0,0,0.25);
     line-height: 1.25; white-space: nowrap;
   }
   .map-info-tip .tip-d { color: #c62828; }
+  .map-code-tip {
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    padding: 0 2px !important; font-size: 11px; font-weight: 800; color: #174ea6;
+    text-shadow: -1.5px -1.5px 0 #fff, 1.5px -1.5px 0 #fff, -1.5px 1.5px 0 #fff, 1.5px 1.5px 0 #fff, 0 0 4px #fff;
+    white-space: nowrap; pointer-events: none;
+  }
+  .map-code-tip.warn { color: #b06000; }
+  .map-code-tip.recox { color: #137333; }
+  .leaflet-tooltip.map-code-tip::before { display: none !important; }
+  .leaflet-popup-close-button { color: #fff !important; font-size: 18px !important; top: 6px !important; right: 6px !important; text-shadow: 0 1px 2px rgba(0,0,0,0.45); }
 
   /* My Maps Popup */
   .leaflet-popup-content-wrapper { border-radius: 10px; padding: 0; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.28); }
@@ -181,7 +210,9 @@
     .sidebar { position: absolute; height: 100%; width: 325px; }
     .sb-header { position: relative; padding-right: 40px; }
     .sb-close-mob { display: inline-block; }
-    .toggle-sb-btn { padding: 5px 8px; font-size: 11px; }
+    .map-top-bar { flex-wrap: nowrap; overflow-x: auto; max-width: calc(100% - 62px); scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 2px; }
+    .map-top-bar::-webkit-scrollbar { display: none; }
+    .toggle-sb-btn { padding: 6px 10px; font-size: 11px; border-radius: 18px; white-space: nowrap; flex-shrink: 0; }
     .legend-box { bottom: 10px; left: 8px; padding: 6px 9px; font-size: 10.2px; max-width: 222px; }
   }
   @media (max-width: 420px) {
@@ -232,14 +263,15 @@
         <label class="layer-chk"><input type="checkbox" id="lyRecox" checked onchange="syncLayers()"/><span class="dot" style="background:#188038"></span>Reconexión<span class="cnt-pill">2</span></label>
         <label class="layer-chk"><input type="checkbox" id="lyAlertsOnly" onchange="syncLayers()"/><span class="dot" style="background:#f57f17"></span>Solo Alertas<span class="cnt-pill">16</span></label>
         <label class="layer-chk"><input type="checkbox" id="lyRoute" checked onchange="syncLayers()"/><span class="dot" style="background:#1a73e8"></span>Ruta Paso→N</label>
-        <label class="layer-chk" style="grid-column:span 2;"><input type="checkbox" id="lyLabels" onchange="toggleLabels(this.checked)"/>🏷️ Mostrar Etiquetas en Mapa (Cli · Medidor · Deuda)</label>
+        <label class="layer-chk" style="grid-column:span 2;"><input type="checkbox" id="lyLabels" checked onchange="toggleLabels(this.checked)"/>🏷️ Códigos Cliente en Mapa (estilo Google Maps)</label>
         <label class="layer-chk" style="grid-column:span 2;"><input type="checkbox" id="lyHideDone" onchange="syncLayers()"/>👁️ Ocultar órdenes ya ejecutadas (✓)</label>
       </div>
     </div>
 
     <div class="sb-controls">
-      <input type="text" id="searchBox" class="search-input" placeholder="🔍 Buscar cliente, medidor, dirección, visita anterior..."/>
-      <button class="btn-gmaps" id="btnGpsSb" style="width:100%;padding:7px 10px;background:#1a73e8" onclick="toggleMyLocation()">📍 Activar Mi Ubicación GPS (En Vivo)</button>
+      <input type="text" id="searchBox" class="search-input" placeholder="🔍 Buscar titular, cliente, medidor, dirección, visita..."/>
+      <button class="btn-gmaps" id="btnGpsSb" style="width:100%;padding:7px 10px;background:#1a73e8" onclick="toggleMyLocation(true)">📍 Activar Mi Ubicación GPS (En Vivo)</button>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center"><span style="font-size:10px;font-weight:700;color:#137333">Google Maps:</span><a class="mini-btn" style="color:#137333;background:#e6f4ea;border-color:#a8dab5" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.3098394,-74.8078901&amp;destination=4.31244783,-74.804037&amp;waypoints=4.293631,-74.819185|4.30336267,-74.808453|4.30150733,-74.810979|4.29428883,-74.821146|4.30636517,-74.805275|4.30667833,-74.804549|4.3099665,-74.805699|4.31099833,-74.80382" target="_blank" rel="noopener">🧭 Tramo 1→10</a><a class="mini-btn" style="color:#137333;background:#e6f4ea;border-color:#a8dab5" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.31244783,-74.804037&amp;destination=4.30774683,-74.801897&amp;waypoints=4.31194633,-74.802917|4.3114885,-74.801395|4.31064617,-74.801645|4.30902517,-74.802509|4.30903017,-74.802658|4.30936509,-74.80351742|4.30934638,-74.80353858|4.30804267,-74.803099" target="_blank" rel="noopener">🧭 Tramo 10→19</a><a class="mini-btn" style="color:#137333;background:#e6f4ea;border-color:#a8dab5" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.30774683,-74.801897&amp;destination=4.30918617,-74.798187&amp;waypoints=4.30752567,-74.801803|4.30895267,-74.799739|4.308701,-74.799259|4.30913583,-74.799159|4.3093045,-74.798767|4.30977183,-74.798618|4.30970233,-74.79833|4.30937867,-74.798431" target="_blank" rel="noopener">🧭 Tramo 19→28</a><a class="mini-btn" style="color:#137333;background:#e6f4ea;border-color:#a8dab5" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.30918617,-74.798187&amp;destination=4.3092703,-74.797684&amp;waypoints=4.30927033,-74.797684" target="_blank" rel="noopener">🧭 Tramo 28→30</a></div>
       <div class="btn-row">
         <button class="btn-sec" onclick="fitRoute()">🎯 Ver Ruta</button>
         <button class="btn-sec blue" onclick="openDataTable()">📊 Ver Tabla</button>
@@ -251,12 +283,12 @@
   </aside>
   <main class="map-wrap">
     <div class="map-top-bar">
-      <button class="toggle-sb-btn" onclick="toggleSidebar()">☰ Capas y Ruta (30)</button>
-      <button class="toggle-sb-btn offline-btn" id="btnOffline" onclick="saveMapOffline(DATA.orders)">💾 Guardar sin datos</button>
+      <button class="toggle-sb-btn" onclick="toggleSidebar()">☰ Ruta (30)</button>
       <button class="toggle-sb-btn done-pill-top" id="doneTopPill" onclick="toggleSidebar()" title="Órdenes ejecutadas / visitadas">✅ 0/30</button>
-      <button class="toggle-sb-btn" id="btnTopLabels" onclick="toggleLabelsTop()">🏷️ Etiquetas</button>
+      <button class="toggle-sb-btn active" id="btnTopLabels" onclick="toggleLabelsTop()">🏷️ Códigos</button>
       <button class="toggle-sb-btn" onclick="openDataTable()">📊 Tabla</button>
-      <button class="toggle-sb-btn active" id="btnLegend" onclick="toggleLegend()">📌 Convenciones</button>
+      <button class="toggle-sb-btn offline-btn" id="btnOffline" onclick="saveMapOffline(DATA.orders)">💾 Sin datos</button>
+      <button class="toggle-sb-btn active" id="btnLegend" onclick="toggleLegend()">📌 Leyenda</button>
     </div>
     <div class="legend-box" id="legendBox">
       <div class="legend-hdr">
@@ -272,6 +304,7 @@
       <div style="margin-top:5px;padding-top:4px;border-top:1px solid #eee;font-size:10px;color:#5f6368">👆 Toca un pin para ver los datos y marcarlo <b>Ejecutada OK (✓)</b>.</div>
     </div>
     <div class="offline-toast" id="offlineToast"></div>
+    <button class="compass-fab" id="compassFab" onclick="cycleCompassMode()" title="Gira con 2 dedos · Toca para Brújula / Norte"><span class="compass-arrow" id="compassArrow"><svg width="20" height="20" viewBox="0 0 24 24"><polygon points="12,2 16,12 12,10 8,12" fill="#d93025"/><polygon points="12,22 16,12 12,14 8,12" fill="#9aa0a6"/></svg></span></button>
     <button class="gps-fab" id="gpsFab" onclick="toggleMyLocation()" title="Activar/Apagar GPS (ahorro batería)">📍</button>
     <div id="map"></div>
   </main>
@@ -290,7 +323,7 @@
     </div>
     <div class="modal-body">
       <table class="data-tbl">
-        <thead><tr><th>Paso</th><th>N° Cliente</th><th>Medidor</th><th>Deuda</th><th>Tipo TdC</th><th>Resultado Visita Anterior</th><th>Dirección</th><th>Barrio / Mpio</th><th>GPS</th></tr></thead>
+        <thead><tr><th>Paso</th><th>N° Cliente</th><th>Titular</th><th>Medidor</th><th>Deuda</th><th>Tipo TdC</th><th>Resultado Visita Anterior</th><th>Dirección</th><th>GPS</th></tr></thead>
         <tbody id="tblBody"></tbody>
       </table>
     </div>
@@ -298,7 +331,7 @@
 </div>
 
 <script>
-const DATA = {"meta": {"id": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "ordenes": 30, "cortes": 28, "recox": 2, "alertas": 16, "novedades_gps_cnt": 0, "novedades_gps_txt": "Sin novedad GPS", "deuda": 36961744, "municipios": "GIRARDOT", "color": "#1976D2", "kml_file": "02_MOTO-AM-01_DURANGO_OMAR_FERNANDO.kml", "kml_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_Girardot\\Programacion_2026-12-11\\kml_mymaps\\02_MOTO-AM-01_DURANGO_OMAR_FERNANDO.kml", "html_file": "02_MOTO-AM-01_DURANGO_OMAR_FERNANDO.html", "html_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_Girardot\\Programacion_2026-12-11\\mapas_chrome\\02_MOTO-AM-01_DURANGO_OMAR_FERNANDO.html", "route_chunks": [{"label": "Tramo 1→10", "url": "https://www.google.com/maps/dir/?api=1&origin=4.3098394,-74.8078901&destination=4.31244783,-74.804037&waypoints=4.293631,-74.819185|4.30336267,-74.808453|4.30150733,-74.810979|4.29428883,-74.821146|4.30636517,-74.805275|4.30667833,-74.804549|4.3099665,-74.805699|4.31099833,-74.80382"}, {"label": "Tramo 10→19", "url": "https://www.google.com/maps/dir/?api=1&origin=4.31244783,-74.804037&destination=4.30774683,-74.801897&waypoints=4.31194633,-74.802917|4.3114885,-74.801395|4.31064617,-74.801645|4.30902517,-74.802509|4.30903017,-74.802658|4.30936509,-74.80351742|4.30934638,-74.80353858|4.30804267,-74.803099"}, {"label": "Tramo 19→28", "url": "https://www.google.com/maps/dir/?api=1&origin=4.30774683,-74.801897&destination=4.30918617,-74.798187&waypoints=4.30752567,-74.801803|4.30895267,-74.799739|4.308701,-74.799259|4.30913583,-74.799159|4.3093045,-74.798767|4.30977183,-74.798618|4.30970233,-74.79833|4.30937867,-74.798431"}, {"label": "Tramo 28→30", "url": "https://www.google.com/maps/dir/?api=1&origin=4.30918617,-74.798187&destination=4.3092703,-74.797684&waypoints=4.30927033,-74.797684"}], "primary_gmaps_link": "https://www.google.com/maps/dir/?api=1&origin=4.3098394,-74.8078901&destination=4.31244783,-74.804037&waypoints=4.293631,-74.819185|4.30336267,-74.808453|4.30150733,-74.810979|4.29428883,-74.821146|4.30636517,-74.805275|4.30667833,-74.804549|4.3099665,-74.805699|4.31099833,-74.80382", "whatsapp_msg": "📍 *PROGRAMACIÓN SCR - 2026-12-11*\n👷 *Cuadrilla:* MOTO-AM-01 - DURANGO OMAR FERNANDO (Moto)\n📋 *Órdenes:* 30 | 💰 *Deuda:* $36.961.744\n🏘️ *Sector:* GIRARDOT\n\n🗺️ *Abre tu mapa con órdenes marcadas, ruta y convenciones:*\nhttps://fabi07calderon-lang.github.io/mapas-scr-girardot/02_MOTO-AM-01_DURANGO_OMAR_FERNANDO.html\n_(Toca 💾 Guardar sin datos antes de salir para usarlo sin internet y ahorrar batería; 📍 enciende/apaga tu GPS y cada pin permite marcar ✓ Ejecutada OK)_"}, "orders": [{"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 1, "codigo_tdc": "1035306464", "tdc_externo": "333734242", "cliente": "300150316", "cuenta": "SIN CUENTA EN MAESTRO", "medidor": "23923309", "tipo_tdc": "Reconexión", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 2 CO-Reconexion Masiva", "municipio": "GIRARDOT", "barrio": "VIVISOL", "direccion": "URB. SANTA ISABEL I ETAPA LT 10 MZ 3", "ciclo": "14", "grupo": "333", "deuda": 0, "visita_anterior": "420 [10/12] > 411 [13/11] > 411 [28/10] > 411 [05/10]", "tipificacion": "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3098394, "lon": -74.8078901, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3098394, "disp_lon": -74.8078901, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3098394,-74.8078901", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": true, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 2, "codigo_tdc": "1035306365", "tdc_externo": "333734166", "cliente": "4083281", "cuenta": "5083281", "medidor": "70112098", "tipo_tdc": "Reconexión", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 2 CO-Reconexion Masiva", "municipio": "GIRARDOT", "barrio": "LA  ESPERANZA", "direccion": "KR 20 NO 4 - 25", "ciclo": "13", "grupo": "331", "deuda": 0, "visita_anterior": "411 [10/12] > 666 [24/11] > 666 [23/11] > 411 [23/11]", "tipificacion": "SUSPENSIÓN EQUIVOCADA PREVIA (666 - SIN COBRO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.293631, "lon": -74.819185, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.293631, "disp_lon": -74.819185, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.293631,-74.819185", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": true, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 3, "codigo_tdc": "1035300449", "tdc_externo": "333726126", "cliente": "4084996", "cuenta": "5084996", "medidor": "19600667", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 5 CO- Recorte Masivo", "municipio": "GIRARDOT", "barrio": "GAITAN", "direccion": "KR 19 NO 22 - 36 AP 2", "ciclo": "14", "grupo": "331", "deuda": 6276195, "visita_anterior": "411 [18/11] > 411 [30/10] > 411 [14/09] > 411 [25/08]", "tipificacion": "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30336267, "lon": -74.808453, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30336267, "disp_lon": -74.808453, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30336267,-74.808453", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 4, "codigo_tdc": "1035300768", "tdc_externo": "333726140", "cliente": "4226109", "cuenta": "5226109", "medidor": "18338181", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 5 CO- Recorte Masivo", "municipio": "GIRARDOT", "barrio": "ESTACION", "direccion": "KR 20 NO 18 - 14", "ciclo": "14", "grupo": "331", "deuda": 17430383, "visita_anterior": "411 [18/11] > 411 [22/10]", "tipificacion": "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30150733, "lon": -74.810979, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30150733, "disp_lon": -74.810979, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30150733,-74.810979", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 5, "codigo_tdc": "1035315335", "tdc_externo": "333735715", "cliente": "4082175", "cuenta": "5082175", "medidor": "209617", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "LA  ESPERANZA", "direccion": "DIR MZ 21 C 68 ESPERANZA", "ciclo": "13", "grupo": "331", "deuda": 644286, "visita_anterior": "443 [20/11] > 418 [23/10] > 418 [01/10] > 418 [16/09]", "tipificacion": "NO HAY QUIEN ATIENDA (443)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.29428883, "lon": -74.821146, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.29428883, "disp_lon": -74.821146, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.29428883,-74.821146", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 6, "codigo_tdc": "1035300762", "tdc_externo": "333724839", "cliente": "4102397", "cuenta": "5102397", "medidor": "411826", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "MIRAFLORES", "direccion": "CL 33 NO 12 - 37", "ciclo": "14", "grupo": "334", "deuda": 187259, "visita_anterior": "460 [14/07] > 411 [10/07]", "tipificacion": "SERVICIO RECONECTADO POR EMPRESA (460)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30636517, "lon": -74.805275, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30636517, "disp_lon": -74.805275, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30636517,-74.805275", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 7, "codigo_tdc": "1035300524", "tdc_externo": "333726125", "cliente": "4100104", "cuenta": "5100104", "medidor": "290880", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 5 CO- Recorte Masivo", "municipio": "GIRARDOT", "barrio": "MIRAFLORES", "direccion": "CL 33 NO 11 - 10", "ciclo": "14", "grupo": "334", "deuda": 442992, "visita_anterior": "411 [14/11] > 411 [28/10] > 411 [07/10] > 462 [12/06]", "tipificacion": "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30667833, "lon": -74.804549, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30667833, "disp_lon": -74.804549, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30667833,-74.804549", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 8, "codigo_tdc": "1035267274", "tdc_externo": "333690308", "cliente": "4392532", "cuenta": "5289045", "medidor": "19036298", "tipo_tdc": "Corte", "estado_tdc": "Pre-asignado", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA ISABEL", "direccion": "MP GIRARDOT MZ 2 CA 4 BR SANTA ISABEL APT 201 P 2", "ciclo": "14", "grupo": "333", "deuda": 8457504, "visita_anterior": "418 [24/11] > 418 [05/11] > 418 [13/05] > 418 [04/05]", "tipificacion": "418-4: ACOMETIDA COMPARTIDA (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3099665, "lon": -74.805699, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3099665, "disp_lon": -74.805699, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3099665,-74.805699", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 9, "codigo_tdc": "1035315373", "tdc_externo": "333736607", "cliente": "4060580", "cuenta": "5060580", "medidor": "210115", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "MIRAFLORES", "direccion": "MZ C CS 10 URB. TOLEDO", "ciclo": "14", "grupo": "334", "deuda": 62513, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.31099833, "lon": -74.80382, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31099833, "disp_lon": -74.80382, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31099833,-74.80382", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 10, "codigo_tdc": "1035292237", "tdc_externo": "333724872", "cliente": "4505928", "cuenta": "5308190", "medidor": "8319012", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "JUAN PABLO", "direccion": "MZ B CA 4 P2 BR JUAN PABLO II", "ciclo": "14", "grupo": "334", "deuda": 144815, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.31244783, "lon": -74.804037, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31244783, "disp_lon": -74.804037, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31244783,-74.804037", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 11, "codigo_tdc": "1035300788", "tdc_externo": "333724855", "cliente": "4191928", "cuenta": "5191928", "medidor": "177048", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "DIAMANTE", "direccion": "MZN 1 CASA 23 EL DIAMANTE", "ciclo": "14", "grupo": "334", "deuda": 152316, "visita_anterior": "461 [06/08] > 411 [06/08] > 462 [10/07] > 411 [10/07]", "tipificacion": "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.31194633, "lon": -74.802917, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31194633, "disp_lon": -74.802917, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31194633,-74.802917", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 12, "codigo_tdc": "1035292312", "tdc_externo": "333725490", "cliente": "211485452", "cuenta": "7164191", "medidor": "18000360", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ROSA BLANCA", "direccion": "KR 12 NO 12 - 103 MZ A CA 3", "ciclo": "15", "grupo": "331", "deuda": 128543, "visita_anterior": "418 [10/11] > 418 [09/10] > 418 [09/09] > 418 [08/07]", "tipificacion": "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3114885, "lon": -74.801395, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3114885, "disp_lon": -74.801395, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3114885,-74.801395", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 13, "codigo_tdc": "1035315357", "tdc_externo": "333742425", "cliente": "4100208", "cuenta": "5100208", "medidor": "6018170", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ROSA BLANCA", "direccion": "MP GIRARDOT MZ M LT 8 BARRIO ROSABLA", "ciclo": "15", "grupo": "331", "deuda": 63223, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.31064617, "lon": -74.801645, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31064617, "disp_lon": -74.801645, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31064617,-74.801645", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 14, "codigo_tdc": "1035315435", "tdc_externo": "333742446", "cliente": "4225672", "cuenta": "5225672", "medidor": "71048168", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ROSA BLANCA", "direccion": "CL 31 NO 10 - 75", "ciclo": "15", "grupo": "331", "deuda": 58083, "visita_anterior": "111 [10/11] > 418 [08/07]", "tipificacion": "PAGO TARDÍO HABITUAL (111)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30902517, "lon": -74.802509, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30902517, "disp_lon": -74.802509, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30902517,-74.802509", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 15, "codigo_tdc": "1035292346", "tdc_externo": "333725507", "cliente": "4217555", "cuenta": "5217555", "medidor": "2841417", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ROSA BLANCA", "direccion": "CL 31 NO 10 - 75", "ciclo": "15", "grupo": "331", "deuda": 121610, "visita_anterior": "418 [10/11] > 750 [07/10] > 460 [25/06] > 411 [22/06]", "tipificacion": "418: NO HAY ACCESO", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30903017, "lon": -74.802658, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30903017, "disp_lon": -74.802658, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30903017,-74.802658", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 16, "codigo_tdc": "1035315793", "tdc_externo": "333743347", "cliente": "233448972", "cuenta": "7495730", "medidor": "20321677", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ROSA BLANCA", "direccion": "KR 11 NO 30 - 73 AP 603", "ciclo": "15", "grupo": "331", "deuda": 36163, "visita_anterior": "418 [16/10]", "tipificacion": "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30936509, "lon": -74.80351742, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30936509, "disp_lon": -74.80351742, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30936509,-74.80351742", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 17, "codigo_tdc": "1035315780", "tdc_externo": "333743346", "cliente": "233445838", "cuenta": "7495531", "medidor": "20321496", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ROSA BLANCA", "direccion": "KR 11 NO 30 - 73 AP 601", "ciclo": "15", "grupo": "331", "deuda": 36650, "visita_anterior": "433 [09/09]", "tipificacion": "PAGO TARDÍO HABITUAL (433)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30934638, "lon": -74.80353858, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30934638, "disp_lon": -74.80353858, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30934638,-74.80353858", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 18, "codigo_tdc": "1035315708", "tdc_externo": "333743331", "cliente": "4102610", "cuenta": "5102610", "medidor": "14022156", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ROSA BLANCA", "direccion": "KR 10 NO 30 - 90", "ciclo": "15", "grupo": "331", "deuda": 39621, "visita_anterior": "462 [10/08] > 411 [10/08] > 462 [08/07] > 411 [08/07]", "tipificacion": "CLIENTE AUTORECONECTADO (462 - FRAUDE) (3x)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30804267, "lon": -74.803099, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30804267, "disp_lon": -74.803099, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30804267,-74.803099", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 19, "codigo_tdc": "1035292309", "tdc_externo": "333725487", "cliente": "4423946", "cuenta": "5294555", "medidor": "120411873", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "MIRAFLORES", "direccion": "MP GIRARDOT MZ A CA 6 VILLA CAROLINA", "ciclo": "15", "grupo": "331", "deuda": 129412, "visita_anterior": "418 [10/11] > 433 [19/10] > 750 [09/10] > 418 [12/09]", "tipificacion": "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30774683, "lon": -74.801897, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30774683, "disp_lon": -74.801897, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30774683,-74.801897", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 20, "codigo_tdc": "1035300561", "tdc_externo": "333724088", "cliente": "4446796", "cuenta": "5298444", "medidor": "12889", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "VILLA CAROLINA", "direccion": "KR 9 NO 33 - 14", "ciclo": "15", "grupo": "331", "deuda": 276500, "visita_anterior": "418 [10/11] > 443 [29/09] > 443 [18/09] > 418 [09/09]", "tipificacion": "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30752567, "lon": -74.801803, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30752567, "disp_lon": -74.801803, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30752567,-74.801803", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 21, "codigo_tdc": "1035316376", "tdc_externo": "333734856", "cliente": "4021867", "cuenta": "5021867", "medidor": "19615332", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ A CA 17 STA RITA", "ciclo": "15", "grupo": "331", "deuda": 112873, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30895267, "lon": -74.799739, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30895267, "disp_lon": -74.799739, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30895267,-74.799739", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 22, "codigo_tdc": "1035292249", "tdc_externo": "333725464", "cliente": "4021292", "cuenta": "5021292", "medidor": "23609351", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ CA 5 STA RITA ET 4", "ciclo": "15", "grupo": "331", "deuda": 139439, "visita_anterior": "443 [07/10] > 433 [09/09] > 433 [11/05]", "tipificacion": "PAGO TARDÍO HABITUAL (433/422)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.308701, "lon": -74.799259, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.308701, "disp_lon": -74.799259, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.308701,-74.799259", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 23, "codigo_tdc": "1035300800", "tdc_externo": "333724862", "cliente": "4021315", "cuenta": "5021315", "medidor": "178159", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ C CA 21 STA RITA", "ciclo": "15", "grupo": "331", "deuda": 149390, "visita_anterior": "443 [07/10]", "tipificacion": "NO HAY QUIEN ATIENDA (443)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30913583, "lon": -74.799159, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30913583, "disp_lon": -74.799159, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30913583,-74.799159", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 24, "codigo_tdc": "1035316370", "tdc_externo": "333740484", "cliente": "4021488", "cuenta": "5021488", "medidor": "178161", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ E CA 18 STA RITA", "ciclo": "15", "grupo": "331", "deuda": 114676, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3093045, "lon": -74.798767, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3093045, "disp_lon": -74.798767, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3093045,-74.798767", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 25, "codigo_tdc": "1035315461", "tdc_externo": "333742450", "cliente": "4021517", "cuenta": "5021517", "medidor": "303276", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ G CA 2 STA RITA", "ciclo": "15", "grupo": "331", "deuda": 55569, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30977183, "lon": -74.798618, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30977183, "disp_lon": -74.798618, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30977183,-74.798618", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 26, "codigo_tdc": "1035315396", "tdc_externo": "333742434", "cliente": "4021669", "cuenta": "5021669", "medidor": "81003668", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ G CA 10 URB S RITA", "ciclo": "15", "grupo": "331", "deuda": 60652, "visita_anterior": "418 [19/10]", "tipificacion": "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30970233, "lon": -74.79833, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30970233, "disp_lon": -74.79833, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30970233,-74.79833", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 27, "codigo_tdc": "1035300803", "tdc_externo": "333726170", "cliente": "4021698", "cuenta": "5021698", "medidor": "33020758", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 5 CO- Recorte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ M CA 5 S RITA", "ciclo": "15", "grupo": "331", "deuda": 1459213, "visita_anterior": "411 [02/12] > 411 [13/11] > 411 [27/10] > 411 [07/10]", "tipificacion": "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30937867, "lon": -74.798431, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30937867, "disp_lon": -74.798431, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30937867,-74.798431", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 28, "codigo_tdc": "1035315744", "tdc_externo": "333743337", "cliente": "4021706", "cuenta": "5021706", "medidor": "81003884", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ M CA 14 URB STA RITA", "ciclo": "15", "grupo": "331", "deuda": 38550, "visita_anterior": "460 [12/08] > 411 [11/08] > 460 [11/07] > 411 [08/07]", "tipificacion": "SERVICIO RECONECTADO POR EMPRESA (460)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30918617, "lon": -74.798187, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30918617, "disp_lon": -74.798187, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30918617,-74.798187", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 29, "codigo_tdc": "1035315301", "tdc_externo": "333742411", "cliente": "4101430", "cuenta": "5101430", "medidor": "8411986", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ALICANTE", "direccion": "KR 10 NO 32 - 40 IN CA 5 R - B", "ciclo": "15", "grupo": "331", "deuda": 67849, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30927033, "lon": -74.797684, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3092703, "disp_lon": -74.797639, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30927033,-74.797684", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 30, "codigo_tdc": "1035315200", "tdc_externo": "333734859", "cliente": "4100088", "cuenta": "5100088", "medidor": "70908480", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ALICANTE", "direccion": "CL 33 NO 7 C - 63", "ciclo": "15", "grupo": "331", "deuda": 75465, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "GPS VERIFICADO (MAESTRO GIRARDOT DELTEC)", "desenrutada": false, "blindaje": false, "lat": 4.3092703, "lon": -74.797684, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3092703, "disp_lon": -74.797729, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3092703,-74.797684", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}], "route_chunks": [{"label": "Tramo 1→10", "url": "https://www.google.com/maps/dir/?api=1&origin=4.3098394,-74.8078901&destination=4.31244783,-74.804037&waypoints=4.293631,-74.819185|4.30336267,-74.808453|4.30150733,-74.810979|4.29428883,-74.821146|4.30636517,-74.805275|4.30667833,-74.804549|4.3099665,-74.805699|4.31099833,-74.80382"}, {"label": "Tramo 10→19", "url": "https://www.google.com/maps/dir/?api=1&origin=4.31244783,-74.804037&destination=4.30774683,-74.801897&waypoints=4.31194633,-74.802917|4.3114885,-74.801395|4.31064617,-74.801645|4.30902517,-74.802509|4.30903017,-74.802658|4.30936509,-74.80351742|4.30934638,-74.80353858|4.30804267,-74.803099"}, {"label": "Tramo 19→28", "url": "https://www.google.com/maps/dir/?api=1&origin=4.30774683,-74.801897&destination=4.30918617,-74.798187&waypoints=4.30752567,-74.801803|4.30895267,-74.799739|4.308701,-74.799259|4.30913583,-74.799159|4.3093045,-74.798767|4.30977183,-74.798618|4.30970233,-74.79833|4.30937867,-74.798431"}, {"label": "Tramo 28→30", "url": "https://www.google.com/maps/dir/?api=1&origin=4.30918617,-74.798187&destination=4.3092703,-74.797684&waypoints=4.30927033,-74.797684"}]};
+const DATA = {"meta": {"id": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "ordenes": 30, "cortes": 28, "recox": 2, "alertas": 16, "novedades_gps_cnt": 0, "novedades_gps_txt": "Sin novedad GPS", "deuda": 36961744, "municipios": "GIRARDOT", "color": "#1976D2", "kml_file": "02_MOTO-AM-01_DURANGO_OMAR_FERNANDO.kml", "kml_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_Girardot\\Programacion_2026-12-11\\kml_mymaps\\02_MOTO-AM-01_DURANGO_OMAR_FERNANDO.kml", "csv_file": "02_MOTO-AM-01_DURANGO_OMAR_FERNANDO.csv", "csv_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_Girardot\\Programacion_2026-12-11\\csv_mymaps\\02_MOTO-AM-01_DURANGO_OMAR_FERNANDO.csv", "html_file": "02_MOTO-AM-01_DURANGO_OMAR_FERNANDO.html", "html_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_Girardot\\Programacion_2026-12-11\\mapas_chrome\\02_MOTO-AM-01_DURANGO_OMAR_FERNANDO.html", "route_chunks": [{"label": "Tramo 1→10", "url": "https://www.google.com/maps/dir/?api=1&origin=4.3098394,-74.8078901&destination=4.31244783,-74.804037&waypoints=4.293631,-74.819185|4.30336267,-74.808453|4.30150733,-74.810979|4.29428883,-74.821146|4.30636517,-74.805275|4.30667833,-74.804549|4.3099665,-74.805699|4.31099833,-74.80382"}, {"label": "Tramo 10→19", "url": "https://www.google.com/maps/dir/?api=1&origin=4.31244783,-74.804037&destination=4.30774683,-74.801897&waypoints=4.31194633,-74.802917|4.3114885,-74.801395|4.31064617,-74.801645|4.30902517,-74.802509|4.30903017,-74.802658|4.30936509,-74.80351742|4.30934638,-74.80353858|4.30804267,-74.803099"}, {"label": "Tramo 19→28", "url": "https://www.google.com/maps/dir/?api=1&origin=4.30774683,-74.801897&destination=4.30918617,-74.798187&waypoints=4.30752567,-74.801803|4.30895267,-74.799739|4.308701,-74.799259|4.30913583,-74.799159|4.3093045,-74.798767|4.30977183,-74.798618|4.30970233,-74.79833|4.30937867,-74.798431"}, {"label": "Tramo 28→30", "url": "https://www.google.com/maps/dir/?api=1&origin=4.30918617,-74.798187&destination=4.3092703,-74.797684&waypoints=4.30927033,-74.797684"}], "primary_gmaps_link": "https://www.google.com/maps/dir/?api=1&origin=4.3098394,-74.8078901&destination=4.31244783,-74.804037&waypoints=4.293631,-74.819185|4.30336267,-74.808453|4.30150733,-74.810979|4.29428883,-74.821146|4.30636517,-74.805275|4.30667833,-74.804549|4.3099665,-74.805699|4.31099833,-74.80382", "whatsapp_msg": "📍 *PROGRAMACIÓN SCR - 2026-12-11*\n👷 *Cuadrilla:* MOTO-AM-01 - DURANGO OMAR FERNANDO (Moto)\n📋 *Órdenes:* 30 | 💰 *Deuda:* $36.961.744\n🏘️ *Sector:* GIRARDOT\n\n🧭 *Rutas en Google Maps (hasta 10 paradas juntas por tramo):*\n• Tramo 1→10: https://www.google.com/maps/dir/?api=1&origin=4.3098394,-74.8078901&destination=4.31244783,-74.804037&waypoints=4.293631,-74.819185|4.30336267,-74.808453|4.30150733,-74.810979|4.29428883,-74.821146|4.30636517,-74.805275|4.30667833,-74.804549|4.3099665,-74.805699|4.31099833,-74.80382\n• Tramo 10→19: https://www.google.com/maps/dir/?api=1&origin=4.31244783,-74.804037&destination=4.30774683,-74.801897&waypoints=4.31194633,-74.802917|4.3114885,-74.801395|4.31064617,-74.801645|4.30902517,-74.802509|4.30903017,-74.802658|4.30936509,-74.80351742|4.30934638,-74.80353858|4.30804267,-74.803099\n• Tramo 19→28: https://www.google.com/maps/dir/?api=1&origin=4.30774683,-74.801897&destination=4.30918617,-74.798187&waypoints=4.30752567,-74.801803|4.30895267,-74.799739|4.308701,-74.799259|4.30913583,-74.799159|4.3093045,-74.798767|4.30977183,-74.798618|4.30970233,-74.79833|4.30937867,-74.798431\n• Tramo 28→30: https://www.google.com/maps/dir/?api=1&origin=4.30918617,-74.798187&destination=4.3092703,-74.797684&waypoints=4.30927033,-74.797684\n\n🗺️ *Mapa web de respaldo (Titular, Tabla, Marcar OK y Sin Datos):*\nhttps://fabi07calderon-lang.github.io/mapas-scr-girardot/02_MOTO-AM-01_DURANGO_OMAR_FERNANDO.html\n_(Toca 💾 Guardar sin datos antes de salir para usarlo sin internet; 📍 activa tu GPS)_"}, "orders": [{"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 1, "codigo_tdc": "1035306464", "tdc_externo": "333734242", "cliente": "300150316", "nombre": "", "cuenta": "SIN CUENTA EN MAESTRO", "medidor": "23923309", "tipo_tdc": "Reconexión", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 2 CO-Reconexion Masiva", "municipio": "GIRARDOT", "barrio": "VIVISOL", "direccion": "URB. SANTA ISABEL I ETAPA LT 10 MZ 3", "ciclo": "14", "grupo": "333", "deuda": 0, "visita_anterior": "420 [10/12] > 411 [13/11] > 411 [28/10] > 411 [05/10]", "tipificacion": "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3098394, "lon": -74.8078901, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3098394, "disp_lon": -74.8078901, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3098394,-74.8078901", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": true, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 2, "codigo_tdc": "1035306365", "tdc_externo": "333734166", "cliente": "4083281", "nombre": "LUCRECIA MONTILLA S", "cuenta": "5083281", "medidor": "70112098", "tipo_tdc": "Reconexión", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 2 CO-Reconexion Masiva", "municipio": "GIRARDOT", "barrio": "LA  ESPERANZA", "direccion": "KR 20 NO 4 - 25", "ciclo": "13", "grupo": "331", "deuda": 0, "visita_anterior": "411 [10/12] > 666 [24/11] > 666 [23/11] > 411 [23/11]", "tipificacion": "SUSPENSIÓN EQUIVOCADA PREVIA (666 - SIN COBRO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.293631, "lon": -74.819185, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.293631, "disp_lon": -74.819185, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.293631,-74.819185", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": true, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 3, "codigo_tdc": "1035300449", "tdc_externo": "333726126", "cliente": "4084996", "nombre": "FLAVIA HERMIDA MORENO DE L", "cuenta": "5084996", "medidor": "19600667", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 5 CO- Recorte Masivo", "municipio": "GIRARDOT", "barrio": "GAITAN", "direccion": "KR 19 NO 22 - 36 AP 2", "ciclo": "14", "grupo": "331", "deuda": 6276195, "visita_anterior": "411 [18/11] > 411 [30/10] > 411 [14/09] > 411 [25/08]", "tipificacion": "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30336267, "lon": -74.808453, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30336267, "disp_lon": -74.808453, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30336267,-74.808453", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 4, "codigo_tdc": "1035300768", "tdc_externo": "333726140", "cliente": "4226109", "nombre": "ANA ELVIRA CASTRO PEREZ", "cuenta": "5226109", "medidor": "18338181", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 5 CO- Recorte Masivo", "municipio": "GIRARDOT", "barrio": "ESTACION", "direccion": "KR 20 NO 18 - 14", "ciclo": "14", "grupo": "331", "deuda": 17430383, "visita_anterior": "411 [18/11] > 411 [22/10]", "tipificacion": "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30150733, "lon": -74.810979, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30150733, "disp_lon": -74.810979, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30150733,-74.810979", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 5, "codigo_tdc": "1035315335", "tdc_externo": "333735715", "cliente": "4082175", "nombre": "ELPIDIO RODRIGUEZ", "cuenta": "5082175", "medidor": "209617", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "LA  ESPERANZA", "direccion": "DIR MZ 21 C 68 ESPERANZA", "ciclo": "13", "grupo": "331", "deuda": 644286, "visita_anterior": "443 [20/11] > 418 [23/10] > 418 [01/10] > 418 [16/09]", "tipificacion": "NO HAY QUIEN ATIENDA (443)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.29428883, "lon": -74.821146, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.29428883, "disp_lon": -74.821146, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.29428883,-74.821146", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 6, "codigo_tdc": "1035300762", "tdc_externo": "333724839", "cliente": "4102397", "nombre": "JUAN HERRERA", "cuenta": "5102397", "medidor": "411826", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "MIRAFLORES", "direccion": "CL 33 NO 12 - 37", "ciclo": "14", "grupo": "334", "deuda": 187259, "visita_anterior": "460 [14/07] > 411 [10/07]", "tipificacion": "SERVICIO RECONECTADO POR EMPRESA (460)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30636517, "lon": -74.805275, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30636517, "disp_lon": -74.805275, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30636517,-74.805275", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 7, "codigo_tdc": "1035300524", "tdc_externo": "333726125", "cliente": "4100104", "nombre": "MIRIAMHERRAN OSORIO", "cuenta": "5100104", "medidor": "290880", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 5 CO- Recorte Masivo", "municipio": "GIRARDOT", "barrio": "MIRAFLORES", "direccion": "CL 33 NO 11 - 10", "ciclo": "14", "grupo": "334", "deuda": 442992, "visita_anterior": "411 [14/11] > 411 [28/10] > 411 [07/10] > 462 [12/06]", "tipificacion": "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30667833, "lon": -74.804549, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30667833, "disp_lon": -74.804549, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30667833,-74.804549", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 8, "codigo_tdc": "1035267274", "tdc_externo": "333690308", "cliente": "4392532", "nombre": "SEGUNDO OVIDIOFONTECHA GARCIA", "cuenta": "5289045", "medidor": "19036298", "tipo_tdc": "Corte", "estado_tdc": "Pre-asignado", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA ISABEL", "direccion": "MP GIRARDOT MZ 2 CA 4 BR SANTA ISABEL APT 201 P 2", "ciclo": "14", "grupo": "333", "deuda": 8457504, "visita_anterior": "418 [24/11] > 418 [05/11] > 418 [13/05] > 418 [04/05]", "tipificacion": "418-4: ACOMETIDA COMPARTIDA (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3099665, "lon": -74.805699, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3099665, "disp_lon": -74.805699, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3099665,-74.805699", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 9, "codigo_tdc": "1035315373", "tdc_externo": "333736607", "cliente": "4060580", "nombre": "PEDRO PABLO CAMACHO ROA", "cuenta": "5060580", "medidor": "210115", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "MIRAFLORES", "direccion": "MZ C CS 10 URB. TOLEDO", "ciclo": "14", "grupo": "334", "deuda": 62513, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.31099833, "lon": -74.80382, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31099833, "disp_lon": -74.80382, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31099833,-74.80382", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 10, "codigo_tdc": "1035292237", "tdc_externo": "333724872", "cliente": "4505928", "nombre": "ROSALIASALGADO", "cuenta": "5308190", "medidor": "8319012", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "JUAN PABLO", "direccion": "MZ B CA 4 P2 BR JUAN PABLO II", "ciclo": "14", "grupo": "334", "deuda": 144815, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.31244783, "lon": -74.804037, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31244783, "disp_lon": -74.804037, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31244783,-74.804037", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 11, "codigo_tdc": "1035300788", "tdc_externo": "333724855", "cliente": "4191928", "nombre": "LILIANA PATRICIA URBANO SANABRIA", "cuenta": "5191928", "medidor": "177048", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "DIAMANTE", "direccion": "MZN 1 CASA 23 EL DIAMANTE", "ciclo": "14", "grupo": "334", "deuda": 152316, "visita_anterior": "461 [06/08] > 411 [06/08] > 462 [10/07] > 411 [10/07]", "tipificacion": "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.31194633, "lon": -74.802917, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31194633, "disp_lon": -74.802917, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31194633,-74.802917", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 12, "codigo_tdc": "1035292312", "tdc_externo": "333725490", "cliente": "211485452", "nombre": "", "cuenta": "7164191", "medidor": "18000360", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ROSA BLANCA", "direccion": "KR 12 NO 12 - 103 MZ A CA 3", "ciclo": "15", "grupo": "331", "deuda": 128543, "visita_anterior": "418 [10/11] > 418 [09/10] > 418 [09/09] > 418 [08/07]", "tipificacion": "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3114885, "lon": -74.801395, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3114885, "disp_lon": -74.801395, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3114885,-74.801395", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 13, "codigo_tdc": "1035315357", "tdc_externo": "333742425", "cliente": "4100208", "nombre": "OLGA HELENA BALLESTEROS SE", "cuenta": "5100208", "medidor": "6018170", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ROSA BLANCA", "direccion": "MP GIRARDOT MZ M LT 8 BARRIO ROSABLA", "ciclo": "15", "grupo": "331", "deuda": 63223, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.31064617, "lon": -74.801645, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31064617, "disp_lon": -74.801645, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31064617,-74.801645", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 14, "codigo_tdc": "1035315435", "tdc_externo": "333742446", "cliente": "4225672", "nombre": "MARIA DE LOS ANGELES RINCON", "cuenta": "5225672", "medidor": "71048168", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ROSA BLANCA", "direccion": "CL 31 NO 10 - 75", "ciclo": "15", "grupo": "331", "deuda": 58083, "visita_anterior": "111 [10/11] > 418 [08/07]", "tipificacion": "PAGO TARDÍO HABITUAL (111)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30902517, "lon": -74.802509, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30902517, "disp_lon": -74.802509, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30902517,-74.802509", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 15, "codigo_tdc": "1035292346", "tdc_externo": "333725507", "cliente": "4217555", "nombre": "MARIA DE LOS ANGELES RINCON", "cuenta": "5217555", "medidor": "2841417", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ROSA BLANCA", "direccion": "CL 31 NO 10 - 75", "ciclo": "15", "grupo": "331", "deuda": 121610, "visita_anterior": "418 [10/11] > 750 [07/10] > 460 [25/06] > 411 [22/06]", "tipificacion": "418: NO HAY ACCESO", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30903017, "lon": -74.802658, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30903017, "disp_lon": -74.802658, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30903017,-74.802658", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 16, "codigo_tdc": "1035315793", "tdc_externo": "333743347", "cliente": "233448972", "nombre": "", "cuenta": "7495730", "medidor": "20321677", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ROSA BLANCA", "direccion": "KR 11 NO 30 - 73 AP 603", "ciclo": "15", "grupo": "331", "deuda": 36163, "visita_anterior": "418 [16/10]", "tipificacion": "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30936509, "lon": -74.80351742, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30936509, "disp_lon": -74.80351742, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30936509,-74.80351742", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 17, "codigo_tdc": "1035315780", "tdc_externo": "333743346", "cliente": "233445838", "nombre": "", "cuenta": "7495531", "medidor": "20321496", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ROSA BLANCA", "direccion": "KR 11 NO 30 - 73 AP 601", "ciclo": "15", "grupo": "331", "deuda": 36650, "visita_anterior": "433 [09/09]", "tipificacion": "PAGO TARDÍO HABITUAL (433)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30934638, "lon": -74.80353858, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30934638, "disp_lon": -74.80353858, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30934638,-74.80353858", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 18, "codigo_tdc": "1035315708", "tdc_externo": "333743331", "cliente": "4102610", "nombre": "WILSON GUILLERMOPEREZSUAREZ", "cuenta": "5102610", "medidor": "14022156", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ROSA BLANCA", "direccion": "KR 10 NO 30 - 90", "ciclo": "15", "grupo": "331", "deuda": 39621, "visita_anterior": "462 [10/08] > 411 [10/08] > 462 [08/07] > 411 [08/07]", "tipificacion": "CLIENTE AUTORECONECTADO (462 - FRAUDE) (3x)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30804267, "lon": -74.803099, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30804267, "disp_lon": -74.803099, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30804267,-74.803099", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 19, "codigo_tdc": "1035292309", "tdc_externo": "333725487", "cliente": "4423946", "nombre": "ALIX MERCEDESORTIZ GONZALEZ", "cuenta": "5294555", "medidor": "120411873", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "MIRAFLORES", "direccion": "MP GIRARDOT MZ A CA 6 VILLA CAROLINA", "ciclo": "15", "grupo": "331", "deuda": 129412, "visita_anterior": "418 [10/11] > 433 [19/10] > 750 [09/10] > 418 [12/09]", "tipificacion": "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30774683, "lon": -74.801897, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30774683, "disp_lon": -74.801897, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30774683,-74.801897", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 20, "codigo_tdc": "1035300561", "tdc_externo": "333724088", "cliente": "4446796", "nombre": "BLANCA AMELIABUITRAGO OROZCO", "cuenta": "5298444", "medidor": "12889", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "VILLA CAROLINA", "direccion": "KR 9 NO 33 - 14", "ciclo": "15", "grupo": "331", "deuda": 276500, "visita_anterior": "418 [10/11] > 443 [29/09] > 443 [18/09] > 418 [09/09]", "tipificacion": "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30752567, "lon": -74.801803, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30752567, "disp_lon": -74.801803, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30752567,-74.801803", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 21, "codigo_tdc": "1035316376", "tdc_externo": "333734856", "cliente": "4021867", "nombre": "GPC INGENIEROS LTDA", "cuenta": "5021867", "medidor": "19615332", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ A CA 17 STA RITA", "ciclo": "15", "grupo": "331", "deuda": 112873, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30895267, "lon": -74.799739, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30895267, "disp_lon": -74.799739, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30895267,-74.799739", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 22, "codigo_tdc": "1035292249", "tdc_externo": "333725464", "cliente": "4021292", "nombre": "GPC INGENIEROS LTDA", "cuenta": "5021292", "medidor": "23609351", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ CA 5 STA RITA ET 4", "ciclo": "15", "grupo": "331", "deuda": 139439, "visita_anterior": "443 [07/10] > 433 [09/09] > 433 [11/05]", "tipificacion": "PAGO TARDÍO HABITUAL (433/422)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.308701, "lon": -74.799259, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.308701, "disp_lon": -74.799259, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.308701,-74.799259", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 23, "codigo_tdc": "1035300800", "tdc_externo": "333724862", "cliente": "4021315", "nombre": "INESLOZANOPERDOMO", "cuenta": "5021315", "medidor": "178159", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ C CA 21 STA RITA", "ciclo": "15", "grupo": "331", "deuda": 149390, "visita_anterior": "443 [07/10]", "tipificacion": "NO HAY QUIEN ATIENDA (443)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30913583, "lon": -74.799159, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30913583, "disp_lon": -74.799159, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30913583,-74.799159", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 24, "codigo_tdc": "1035316370", "tdc_externo": "333740484", "cliente": "4021488", "nombre": "MARIA TERESA BARBOSA S", "cuenta": "5021488", "medidor": "178161", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ E CA 18 STA RITA", "ciclo": "15", "grupo": "331", "deuda": 114676, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3093045, "lon": -74.798767, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3093045, "disp_lon": -74.798767, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3093045,-74.798767", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 25, "codigo_tdc": "1035315461", "tdc_externo": "333742450", "cliente": "4021517", "nombre": "ALVARO ENRIQUE CASTRO R", "cuenta": "5021517", "medidor": "303276", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ G CA 2 STA RITA", "ciclo": "15", "grupo": "331", "deuda": 55569, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30977183, "lon": -74.798618, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30977183, "disp_lon": -74.798618, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30977183,-74.798618", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 26, "codigo_tdc": "1035315396", "tdc_externo": "333742434", "cliente": "4021669", "nombre": "G P C INGENIEROS LTDA", "cuenta": "5021669", "medidor": "81003668", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ G CA 10 URB S RITA", "ciclo": "15", "grupo": "331", "deuda": 60652, "visita_anterior": "418 [19/10]", "tipificacion": "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30970233, "lon": -74.79833, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30970233, "disp_lon": -74.79833, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30970233,-74.79833", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 27, "codigo_tdc": "1035300803", "tdc_externo": "333726170", "cliente": "4021698", "nombre": "BAIRON LIEVANO P", "cuenta": "5021698", "medidor": "33020758", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 5 CO- Recorte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ M CA 5 S RITA", "ciclo": "15", "grupo": "331", "deuda": 1459213, "visita_anterior": "411 [02/12] > 411 [13/11] > 411 [27/10] > 411 [07/10]", "tipificacion": "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30937867, "lon": -74.798431, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30937867, "disp_lon": -74.798431, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30937867,-74.798431", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 28, "codigo_tdc": "1035315744", "tdc_externo": "333743337", "cliente": "4021706", "nombre": "EVA LOZANO DE LEITON", "cuenta": "5021706", "medidor": "81003884", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "SANTA RITA", "direccion": "MP GIRARDOT MZ M CA 14 URB STA RITA", "ciclo": "15", "grupo": "331", "deuda": 38550, "visita_anterior": "460 [12/08] > 411 [11/08] > 460 [11/07] > 411 [08/07]", "tipificacion": "SERVICIO RECONECTADO POR EMPRESA (460)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30918617, "lon": -74.798187, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.30918617, "disp_lon": -74.798187, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30918617,-74.798187", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 29, "codigo_tdc": "1035315301", "tdc_externo": "333742411", "cliente": "4101430", "nombre": "NARCIZA BARBOSA DE RODRIGUEZ", "cuenta": "5101430", "medidor": "8411986", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ALICANTE", "direccion": "KR 10 NO 32 - 40 IN CA 5 R - B", "ciclo": "15", "grupo": "331", "deuda": 67849, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.30927033, "lon": -74.797684, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3092703, "disp_lon": -74.797639, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.30927033,-74.797684", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-01", "tecnico": "DURANGO OMAR FERNANDO", "recurso": "Moto", "paso": 30, "codigo_tdc": "1035315200", "tdc_externo": "333734859", "cliente": "4100088", "nombre": "ANAIS GUTIERREZ SARMIENTO", "cuenta": "5100088", "medidor": "70908480", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "ALICANTE", "direccion": "CL 33 NO 7 C - 63", "ciclo": "15", "grupo": "331", "deuda": 75465, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "GPS VERIFICADO (MAESTRO GIRARDOT DELTEC)", "desenrutada": false, "blindaje": false, "lat": 4.3092703, "lon": -74.797684, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3092703, "disp_lon": -74.797729, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3092703,-74.797684", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}], "route_chunks": [{"label": "Tramo 1→10", "url": "https://www.google.com/maps/dir/?api=1&origin=4.3098394,-74.8078901&destination=4.31244783,-74.804037&waypoints=4.293631,-74.819185|4.30336267,-74.808453|4.30150733,-74.810979|4.29428883,-74.821146|4.30636517,-74.805275|4.30667833,-74.804549|4.3099665,-74.805699|4.31099833,-74.80382"}, {"label": "Tramo 10→19", "url": "https://www.google.com/maps/dir/?api=1&origin=4.31244783,-74.804037&destination=4.30774683,-74.801897&waypoints=4.31194633,-74.802917|4.3114885,-74.801395|4.31064617,-74.801645|4.30902517,-74.802509|4.30903017,-74.802658|4.30936509,-74.80351742|4.30934638,-74.80353858|4.30804267,-74.803099"}, {"label": "Tramo 19→28", "url": "https://www.google.com/maps/dir/?api=1&origin=4.30774683,-74.801897&destination=4.30918617,-74.798187&waypoints=4.30752567,-74.801803|4.30895267,-74.799739|4.308701,-74.799259|4.30913583,-74.799159|4.3093045,-74.798767|4.30977183,-74.798618|4.30970233,-74.79833|4.30937867,-74.798431"}, {"label": "Tramo 28→30", "url": "https://www.google.com/maps/dir/?api=1&origin=4.30918617,-74.798187&destination=4.3092703,-74.797684&waypoints=4.30927033,-74.797684"}]};
 
 function fmtCop(v) { return '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 function escHtml(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -324,6 +357,7 @@ function buildPopupHtml(o, allowDone, isDone) {
     </div>
     <div class="pop-body">
       <table class="pop-grid">
+        <tr><td class="pop-lbl">Titular</td><td class="pop-val"><b>${escHtml(o.nombre || 'Sin nombre en maestro')}</b></td></tr>
         <tr><td class="pop-lbl">N° Cliente</td><td class="pop-val"><b>${escHtml(o.cliente)}</b> <span style="color:#5f6368;font-size:10.5px">(Cta: ${escHtml(o.cuenta)})</span></td></tr>
         <tr><td class="pop-lbl">Medidor</td><td class="pop-val"><b>${escHtml(o.medidor)}</b></td></tr>
         <tr><td class="pop-lbl">Deuda</td><td class="pop-val deuda">${fmtCop(o.deuda)}</td></tr>
@@ -342,7 +376,12 @@ function buildPopupHtml(o, allowDone, isDone) {
 }
 function buildInfoLabelHtml(o) {
   const nov = !o.gps_veridico ? '<br/><span style="color:#b06000">⚠️ NOVEDAD GPS (Ir por dirección)</span>' : '';
-  return `#${o.paso} · Cli ${escHtml(o.cliente)} · <span class="tip-d">${fmtCop(o.deuda)}</span><br/>Med: ${escHtml(o.medidor)} · ${escHtml(o.tipo_tdc)}${nov}`;
+  const nom = o.nombre ? ` · ${escHtml(o.nombre.slice(0, 26))}` : '';
+  return `#${o.paso} · Cli ${escHtml(o.cliente)}${nom} · <span class="tip-d">${fmtCop(o.deuda)}</span><br/>Med: ${escHtml(o.medidor)} · ${escHtml(o.tipo_tdc)}${nov}`;
+}
+function buildCodeLabelHtml(o) {
+  const code = escHtml(o.cliente || ('#' + o.paso));
+  return !o.gps_veridico ? `⚠️ ${code}` : code;
 }
 function histClass(o) {
   const h = (o.visita_anterior + ' ' + o.tipificacion).toUpperCase();
@@ -384,8 +423,119 @@ function addBaseLayers(map) {
   gStreets.addTo(map);
   L.control.layers({ '🗺️ Google Calles': gStreets, '🛰️ Google Satélite': gHybrid, '⛰️ Google Terreno': gTerrain, '🌐 OpenStreetMap': osm }, null, { position: 'topright' }).addTo(map);
 }
-function initLiveGps(map) {
+function initRotateAndCompass(map) {
+  const btn = document.getElementById('compassFab');
+  const arrow = document.getElementById('compassArrow');
+  let autoCompass = false;
+
+  const updateNeedle = () => {
+    if (!arrow || typeof map.getBearing !== 'function') return;
+    const b = map.getBearing() || 0;
+    arrow.style.transform = `rotate(${b}deg)`;
+  };
+  map.on('rotate', updateNeedle);
+
+  // If user twists manually with two fingers while auto-compass is active, hand back manual control
+  const el = map.getContainer();
+  if (el) {
+    el.addEventListener('touchstart', (ev) => {
+      if (autoCompass && ev.touches && ev.touches.length >= 2) {
+        autoCompass = false;
+        if (map.compassBearing) map.compassBearing.disable();
+        if (map.touchRotate) map.touchRotate.enable();
+        if (btn) btn.classList.remove('auto');
+      }
+    }, { passive: true });
+  }
+
+  // Allow smooth 1-finger / mouse horizontal drag directly on #compassFab to rotate map
+  if (btn) {
+    let dragStartX = null, startBearing = 0, didDrag = false;
+    btn.addEventListener('pointerdown', (ev) => {
+      if (typeof map.setBearing !== 'function') return;
+      dragStartX = ev.clientX;
+      startBearing = map.getBearing() || 0;
+      didDrag = false;
+      try { btn.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+    btn.addEventListener('pointermove', (ev) => {
+      if (dragStartX === null) return;
+      const dx = ev.clientX - dragStartX;
+      if (Math.abs(dx) > 5) {
+        didDrag = true;
+        if (autoCompass) {
+          autoCompass = false;
+          if (map.compassBearing) map.compassBearing.disable();
+          if (map.touchRotate) map.touchRotate.enable();
+          btn.classList.remove('auto');
+        }
+        map.setBearing(startBearing + dx * 1.4);
+      }
+    });
+    const endDrag = () => { dragStartX = null; };
+    btn.addEventListener('pointerup', endDrag);
+    btn.addEventListener('pointercancel', endDrag);
+    btn.addEventListener('click', (ev) => {
+      if (didDrag) {
+        didDrag = false;
+        ev.stopImmediatePropagation();
+        ev.preventDefault();
+      }
+    }, true);
+  }
+
+  window.cycleCompassMode = async function() {
+    if (typeof map.setBearing !== 'function') return;
+    const rawB = ((map.getBearing() || 0) % 360 + 360) % 360;
+    const isNearNorth = rawB < 4 || rawB > 356;
+
+    if (autoCompass) {
+      autoCompass = false;
+      if (map.compassBearing) map.compassBearing.disable();
+      if (map.touchRotate) map.touchRotate.enable();
+      map.setBearing(0);
+      if (btn) btn.classList.remove('auto');
+      showOfflineToast('⬆️ Norte arriba (0°). Puedes girar el mapa con 2 dedos cuando quieras.', 3000);
+      return;
+    }
+
+    if (!isNearNorth) {
+      if (map.touchRotate) map.touchRotate.enable();
+      map.setBearing(0);
+      showOfflineToast('⬆️ Norte arriba (0°). Gira con 2 dedos para orientar el mapa.', 2800);
+      return;
+    }
+
+    // Request DeviceOrientation permission if needed (iOS 13+)
+    try {
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        const perm = await DeviceOrientationEvent.requestPermission();
+        if (perm !== 'granted') {
+          showOfflineToast('Permiso de brújula no concedido; puedes girar con 2 dedos.', 3200);
+          return;
+        }
+      }
+    } catch (e) {}
+
+    if (map.compassBearing && ('ondeviceorientationabsolute' in window || 'ondeviceorientation' in window)) {
+      if (map.touchRotate) map.touchRotate.disable();
+      map.compassBearing.enable();
+      if (map.compassBearing.enabled()) {
+        autoCompass = true;
+        if (btn) btn.classList.add('auto');
+        showOfflineToast('🧭 Brújula automática ACTIVA: al girar tu celular gira el mapa.', 3500);
+        return;
+      }
+      if (map.touchRotate) map.touchRotate.enable();
+    }
+    showOfflineToast('🔄 Gira el mapa con 2 dedos en celular (o Shift + rueda en PC).', 3200);
+  };
+  updateNeedle();
+}
+
+function initLiveGps(map, autoStart) {
   let watchId = null, userMarker = null, accCircle = null, followMe = false, gpsWanted = false;
+  let lastHeading = null, orientBound = false;
   const fab = document.getElementById('gpsFab');
   const sbBtn = document.getElementById('btnGpsSb');
   const setUi = (on) => {
@@ -395,19 +545,64 @@ function initLiveGps(map) {
     }
     if (sbBtn) sbBtn.textContent = on ? '🔋 Apagar GPS (Ahorrar Batería)' : '📍 Encender Mi Ubicación GPS';
   };
+  const updateCone = () => {
+    const cone = document.getElementById('gpsCone');
+    if (!cone) return;
+    if (lastHeading === null || !isFinite(lastHeading)) {
+      cone.classList.remove('active');
+      return;
+    }
+    const mapB = (typeof map.getBearing === 'function') ? (map.getBearing() || 0) : 0;
+    const rel = lastHeading + mapB;
+    cone.style.transform = `rotate(${rel}deg)`;
+    cone.classList.add('active');
+  };
+  map.on('rotate', updateCone);
+  const onOrient = (e) => {
+    let h = null;
+    if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
+    else if (e.absolute && typeof e.alpha === 'number') h = (360 - e.alpha) % 360;
+    else if (typeof e.alpha === 'number') h = (360 - e.alpha) % 360;
+    if (h !== null && isFinite(h)) {
+      lastHeading = h;
+      updateCone();
+    }
+  };
+  const bindOrient = () => {
+    if (orientBound) return;
+    orientBound = true;
+    const evName = ('ondeviceorientationabsolute' in window) ? 'deviceorientationabsolute' : 'deviceorientation';
+    window.addEventListener(evName, onOrient, true);
+  };
+  const unbindOrient = () => {
+    if (!orientBound) return;
+    orientBound = false;
+    window.removeEventListener('deviceorientationabsolute', onOrient, true);
+    window.removeEventListener('deviceorientation', onOrient, true);
+  };
   const stopWatchOnly = () => {
     if (watchId !== null && navigator.geolocation) {
       navigator.geolocation.clearWatch(watchId);
       watchId = null;
     }
+    unbindOrient();
   };
-  const startWatch = () => {
+  const startWatch = (silentErr) => {
     if (!navigator.geolocation || watchId !== null) return;
-    const dotIcon = L.divIcon({ className: '', html: '<div class="gps-dot"></div>', iconSize: [16, 16], iconAnchor: [8, 8] });
+    bindOrient();
+    const dotIcon = L.divIcon({
+      className: '',
+      html: '<div class="gps-wrap"><div class="gps-cone" id="gpsCone"></div><div class="gps-dot"></div></div>',
+      iconSize: [44, 44],
+      iconAnchor: [22, 22]
+    });
     watchId = navigator.geolocation.watchPosition(
       (pos) => {
         const ll = [pos.coords.latitude, pos.coords.longitude];
         const acc = Math.min(pos.coords.accuracy || 25, 250);
+        if (typeof pos.coords.heading === 'number' && isFinite(pos.coords.heading) && pos.coords.heading >= 0) {
+          lastHeading = pos.coords.heading;
+        }
         if (!userMarker) {
           accCircle = L.circle(ll, { radius: acc, color: '#1a73e8', fillColor: '#4285f4', fillOpacity: 0.16, weight: 1 }).addTo(map);
           userMarker = L.marker(ll, { icon: dotIcon, zIndexOffset: 1000 }).bindTooltip('Mi ubicación actual').addTo(map);
@@ -415,11 +610,12 @@ function initLiveGps(map) {
           userMarker.setLatLng(ll);
           accCircle.setLatLng(ll).setRadius(acc);
         }
+        updateCone();
         if (followMe) map.setView(ll, Math.max(map.getZoom(), 16));
       },
       (err) => {
         gpsWanted = false; stopWatchOnly(); followMe = false; setUi(false);
-        alert('Activa el GPS del celular y permite ubicación en Chrome para ver tu posición.');
+        if (!silentErr) alert('Activa el GPS del celular y permite ubicación en Chrome para ver tu posición.');
       },
       { enableHighAccuracy: true, maximumAge: 15000, timeout: 15000 }
     );
@@ -429,13 +625,19 @@ function initLiveGps(map) {
     if (document.hidden) {
       stopWatchOnly();
     } else if (gpsWanted) {
-      startWatch();
+      startWatch(true);
     }
   });
   map.on('dragstart', () => { followMe = false; });
-  window.toggleMyLocation = function() {
+  window.toggleMyLocation = function(forceOff) {
     if (!navigator.geolocation) { alert('Tu navegador no soporta ubicación GPS.'); return; }
     if (gpsWanted) {
+      if (!forceOff && !followMe && userMarker) {
+        followMe = true;
+        map.setView(userMarker.getLatLng(), Math.max(map.getZoom(), 16));
+        showOfflineToast('📍 Centrado en tu ubicación (toca otra vez para apagar GPS).', 2600);
+        return;
+      }
       // Turn GPS completely OFF to save battery
       gpsWanted = false;
       followMe = false;
@@ -449,8 +651,14 @@ function initLiveGps(map) {
     gpsWanted = true;
     followMe = true;
     setUi(true);
-    startWatch();
+    startWatch(false);
   };
+  if (autoStart && navigator.geolocation) {
+    gpsWanted = true;
+    followMe = false;
+    setUi(true);
+    startWatch(true);
+  }
 }
 
 // =====================================================================
@@ -541,6 +749,7 @@ async function saveMapOffline(orders) {
       window.location.href,
       'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
       'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+      'https://unpkg.com/leaflet-rotate@0.2.8/dist/leaflet-rotate.js',
     ];
     if (typeof MASTER_GPS_SHARDS !== 'undefined' && Array.isArray(MASTER_GPS_SHARDS)) {
       MASTER_GPS_SHARDS.forEach((src) => coreUrls.push(new URL(src, window.location.href).href));
@@ -575,7 +784,7 @@ async function saveMapOffline(orders) {
       const pct = Math.min(100, Math.round((done / Math.max(1, tiles.length)) * 100));
       if (btn) btn.textContent = `⏳ Guardando ${pct}%`;
     }
-    localStorage.setItem('deltec_offline_ok_' + window.location.pathname, '1');
+    localStorage.setItem('deltec_girardot_offline_ok_' + window.location.pathname, '1');
     if (btn) {
       btn.disabled = false;
       btn.classList.add('saved');
@@ -590,10 +799,11 @@ async function saveMapOffline(orders) {
 
 const STORAGE_KEY = 'deltec_done_2026-12-11_' + DATA.meta.id;
 let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-const map = L.map('map', { zoomControl: false }).setView([4.335, -74.367], 14);
+const map = L.map('map', { zoomControl: false, rotate: true, touchRotate: true, shiftKeyRotate: true, rotateControl: false }).setView([4.30857, -74.80276], 13);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 addBaseLayers(map);
-initLiveGps(map);
+initRotateAndCompass(map);
+initLiveGps(map, true);
 initOfflineSupport();
 
 const corteLayer = L.layerGroup().addTo(map);
@@ -608,7 +818,7 @@ if (rPts.length >= 2) L.polyline(rPts, { color: DATA.meta.color, weight: 4, opac
 DATA.orders.forEach(o => {
   const isDone = !!doneMap[o.paso];
   const m = L.marker([o.disp_lat, o.disp_lon], { icon: createPinIcon(o, true, isDone) })
-    .bindPopup(buildPopupHtml(o, true, isDone), { maxWidth: 330 });
+    .bindPopup(buildPopupHtml(o, true, isDone), { maxWidth: 330, autoPanPaddingTopLeft: L.point(16, 95), autoPanPaddingBottomRight: L.point(16, 30) });
   m._order = o;
   m._parentLayer = o.is_recox ? recoxLayer : corteLayer;
   m.addTo(m._parentLayer);
@@ -621,10 +831,11 @@ function toggleLabels(show) {
   const tb = document.getElementById('btnTopLabels');
   if (tb) tb.classList.toggle('active', show);
   Object.values(markerByPaso).forEach(m => {
+    m.unbindTooltip();
     if (show) {
-      m.bindTooltip(buildInfoLabelHtml(m._order), { permanent: true, direction: 'right', offset: [10, -14], className: 'map-info-tip' }).openTooltip();
-    } else {
-      m.unbindTooltip();
+      const o = m._order;
+      const cls = 'map-code-tip' + (!o.gps_veridico ? ' warn' : (o.is_recox ? ' recox' : ''));
+      m.bindTooltip(buildCodeLabelHtml(o), { permanent: true, direction: 'right', offset: [8, -12], className: cls }).openTooltip();
     }
   });
 }
@@ -682,7 +893,7 @@ function syncLayers() {
     if (onlyAlerts && !o.is_alert) ok = false;
     if (hideDone && isDone) ok = false;
     if (q) {
-      const hay = `${o.paso} ${o.cliente} ${o.medidor} ${o.direccion} ${o.barrio} ${o.municipio} ${o.tipo_tdc} ${o.visita_anterior} ${o.tipificacion}`.toLowerCase();
+      const hay = `${o.paso} ${o.cliente} ${o.nombre || ''} ${o.medidor} ${o.direccion} ${o.barrio} ${o.municipio} ${o.tipo_tdc} ${o.visita_anterior} ${o.tipificacion}`.toLowerCase();
       if (!hay.includes(q)) ok = false;
     }
     const m = markerByPaso[o.paso];
@@ -705,6 +916,7 @@ function syncLayers() {
         </div>
         <span class="stop-deuda">${fmtCop(o.deuda)}</span>
       </div>
+      ${o.nombre ? `<div style="font-size:11px;font-weight:700;color:#1967d2;margin-top:3px">👤 ${escHtml(o.nombre)}</div>` : ''}
       <div class="stop-addr">📍 ${escHtml(o.direccion)} <span style="font-weight:400;color:#5f6368">(${escHtml(o.barrio)})</span></div>
       <div class="stop-grid">
         <div><b>Cliente:</b> ${escHtml(o.cliente)}</div>
@@ -745,17 +957,17 @@ function renderDataTable() {
   const tbody = document.getElementById('tblBody');
   tbody.innerHTML = '';
   DATA.orders.forEach(o => {
-    if (q && !`${o.paso} ${o.cliente} ${o.medidor} ${o.direccion} ${o.barrio} ${o.tipo_tdc} ${o.visita_anterior}`.toLowerCase().includes(q)) return;
+    if (q && !`${o.paso} ${o.cliente} ${o.nombre || ''} ${o.medidor} ${o.direccion} ${o.barrio} ${o.tipo_tdc} ${o.visita_anterior}`.toLowerCase().includes(q)) return;
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td><b>#${o.paso}</b></td>
       <td><b>${escHtml(o.cliente)}</b></td>
+      <td>${escHtml(o.nombre || '-')}</td>
       <td>${escHtml(o.medidor)}</td>
       <td style="color:#c62828;font-weight:700;white-space:nowrap">${fmtCop(o.deuda)}</td>
       <td><span class="pop-tag ${o.is_recox ? 'recox' : 'corte'}">${escHtml(o.tipo_tdc)}</span></td>
       <td><b>${escHtml(o.visita_anterior)}</b><div style="font-size:10px;color:#5f6368">${escHtml(o.tipificacion)}</div></td>
-      <td><b>${escHtml(o.direccion)}</b></td>
-      <td>${escHtml(o.barrio)} · ${escHtml(o.municipio)}</td>
+      <td><b>${escHtml(o.direccion)}</b><div style="font-size:10px;color:#5f6368">${escHtml(o.barrio)} · ${escHtml(o.municipio)}</div></td>
       <td>${o.gps_veridico ? `<a class="mini-btn" href="${o.gps_url}" target="_blank" onclick="event.stopPropagation()">🧭 Ir</a>` : `<a class="mini-btn" style="color:#b06000;border-color:#f9a825;background:#fff8e1" href="${o.gps_url}" target="_blank" onclick="event.stopPropagation()" title="${escHtml(o.gps_novedad || 'Sin GPS verídico')}">⚠️ Buscar Dir.</a>`}</td>`;
     tr.onclick = () => { closeDataTable(); focusOrder(o.paso); };
     tbody.appendChild(tr);
@@ -763,7 +975,13 @@ function renderDataTable() {
 }
 
 document.getElementById('searchBox').addEventListener('input', syncLayers);
-if (window.innerWidth <= 720) { document.getElementById('sidebar').classList.add('collapsed'); }
+if (window.innerWidth <= 720) {
+  document.getElementById('sidebar').classList.add('collapsed');
+  document.getElementById('legendBox').classList.add('hidden');
+  const bl = document.getElementById('btnLegend');
+  if (bl) bl.classList.remove('active');
+}
 syncLayers();
+toggleLabels(true);
 fitRoute();
 </script></body></html>
