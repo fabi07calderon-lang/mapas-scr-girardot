@@ -1,5 +1,5 @@
 /* Service Worker - Deltec S.A. SCR Girardot Offline Map & Tiles Cache */
-const CACHE_NAME = 'deltec-scr-girardot-offline-v1';
+const CACHE_NAME = 'deltec-scr-girardot-offline-v3';
 
 const APP_SHELL = [
   './',
@@ -39,7 +39,7 @@ self.addEventListener('fetch', (event) => {
     url.endsWith('.js')
   ) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((resp) => {
           if (resp && (resp.ok || resp.type === 'opaque')) {
             const clone = resp.clone();
