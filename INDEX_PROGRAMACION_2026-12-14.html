@@ -24,6 +24,7 @@
   <p>DELTEC S.A. · 13/13 Cuadrillas · 377/377 Órdenes (Consolidado OK ✓) · Deuda Total: $515.714.212</p>
   <div class="ha">
     <a class="hb m" href="00_MAPA_GENERAL_2026-12-14.html" target="_blank">🌍 Abrir Mapa Web (GitHub)</a>
+    <button type="button" class="hb m" id="btnCopyAllIndex" onclick="copyAllMsgs()" style="cursor:pointer;border:none;font-family:inherit">📋 Copiar TODOS los Links (WhatsApp)</button>
     <a class="hb a" href="../kml_mymaps/00_MYMAPS_GENERAL_2026-12-14.kml" download>📥 KML General</a>
   </div>
 </header>
@@ -194,5 +195,29 @@ function copyMsg(id) {
     txt = lines.join('\n');
   }
   navigator.clipboard.writeText(txt).then(() => alert('Link sencillo del mapa copiado para pegar en WhatsApp.'));
+}
+function copyAllMsgs() {
+  const baseHref = window.location.href;
+  const isHttp = window.location.protocol.startsWith('http');
+  const mkUrl = (f) => isHttp ? new URL(encodeURIComponent(f), baseHref).href : f;
+  const ids = Object.keys(FILES);
+  const lines = [
+    `🗺️ *PROGRAMACIÓN ZONA GIRARDOT (ZONAS 3 y 4) · 2026-12-14*`,
+    `📋 *13 Cuadrillas · 377 Órdenes · $515.714.212*`,
+    ``,
+    `🌐 *Portal con todos los mapas:*`,
+    isHttp ? window.location.href : 'INDEX_PROGRAMACION_2026-12-14.html',
+    `🌍 *Mapa General (todas las cuadrillas):*`,
+    mkUrl('00_MAPA_GENERAL_2026-12-14.html'),
+    ``
+  ];
+  ids.forEach((id, idx) => {
+    const m = META_MAP[id] || {};
+    lines.push(`*${idx + 1}. ${m.id || id} · ${m.tecnico || ''}* (${m.recurso || ''} · ${m.ordenes || 0} órd. · ${m.municipios || ''})`);
+    lines.push(mkUrl(FILES[id]));
+  });
+  lines.push('');
+  lines.push('_(Cada técnico abre su enlace en Chrome: incluye GPS paso a paso, Google Maps y ahorro sin datos)_');
+  navigator.clipboard.writeText(lines.join('\n')).then(() => alert('¡Listo! Copiados TODOS los links de hoy (' + ids.length + ' cuadrillas + General + Portal) para pegar en WhatsApp.'));
 }
 </script></body></html>
