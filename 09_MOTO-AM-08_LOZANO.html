@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>MOTO-AM-05 · GRIMALDO EDWIN MAURICIO · 2026-12-11</title>
+<title>MOTO-AM-08 · LOZANO · 2026-12-14</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-rotate@0.2.8/dist/leaflet-rotate.js"></script>
@@ -136,10 +136,10 @@
   .gmaps-top-wrap.panoramic .top-quick-utils { display: none; }
   .gmaps-top-wrap.navigating .offline-big-btn { display: none; }
   .top-autorot-btn {
-    flex: 0.96; min-width: 0; border-radius: 15px; min-height: 35px; padding: 4px 7px;
-    background: linear-gradient(135deg, #ffffff, #dbeafe); color: #0d47a1; border: 2px solid #1a73e8;
+    flex: 0.94; min-width: 0; border-radius: 15px; min-height: 36px; padding: 4px 6px;
+    background: linear-gradient(135deg, #ffffff, #dbeafe); color: #0f172a; border: 2px solid #1d4ed8;
     box-shadow: 0 3px 9px rgba(26,115,232,0.28); cursor: pointer;
-    font-family: inherit; font-size: 10.1px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.1px;
+    font-family: inherit; font-size: 9.8px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.15px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     display: flex; align-items: center; justify-content: center; gap: 3px;
   }
@@ -239,17 +239,24 @@
     cursor: pointer; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.16);
   }
   .near-suggest-pill.show { display: block; }
+  @keyframes scrOfflineBeacon {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.58), 0 3px 10px rgba(146,64,14,0.34); }
+    50% { box-shadow: 0 0 0 6px rgba(245,158,11,0), 0 4px 12px rgba(146,64,14,0.44); }
+  }
   .offline-big-btn {
-    flex: 1.32; min-width: 0; border-radius: 15px; min-height: 35px; padding: 4px 5px;
-    background: #fff8e1; color: #7c4300; border: 1.5px solid #f59e0b;
-    box-shadow: 0 2px 7px rgba(0,0,0,0.18); cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 2px;
-    font-family: inherit; font-size: 8.6px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.22px;
+    flex: 1.46; min-width: 0; border-radius: 15px; min-height: 36px; padding: 4px 7px;
+    background: linear-gradient(135deg, #fde047, #f59e0b); color: #0f172a; border: 2px solid #92400e;
+    box-shadow: 0 3px 10px rgba(146,64,14,0.34); cursor: pointer;
+    animation: scrOfflineBeacon 2.2s ease-in-out infinite;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    font-family: inherit; font-size: 9.7px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.18px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+  .map-wrap.is-general-map .offline-big-btn { font-size: 11px; min-height: 37px; letter-spacing: 0.1px; }
   .offline-big-btn:active { transform: scale(0.99); }
   .offline-big-btn.saved {
-    background: #e6f4ea; color: #137333; border-color: #34a853;
+    background: linear-gradient(135deg, #16a34a, #15803d); color: #ffffff; border-color: #065f46;
+    box-shadow: 0 2px 8px rgba(21,128,61,0.32); animation: none;
   }
   .gmaps-voice-row { display: flex; gap: 5px; width: 100%; }
   .voice-big-btn {
@@ -388,7 +395,7 @@
   .pan-btn.nav { flex: 0.85; background: #1a73e8; color: #fff; }
   .pan-btn.gmaps { flex: 1.48; background: linear-gradient(135deg, #111827, #1e293b); color: #ffffff; border: 2px solid #fbbc04; box-shadow: 0 2px 7px rgba(0,0,0,0.34); }
   .pan-btn.back { flex: 0.67; background: rgba(255,255,255,0.22); color: #fff; }
-  .map-wrap.is-panoramic .leaflet-top.leaflet-right { top: 112px !important; }
+  .map-wrap.is-panoramic .leaflet-top.leaflet-right { top: 112px; }
   .nav-quick-strip {
     display: none; gap: 5px; width: 100%;
   }
@@ -435,10 +442,10 @@
     border-radius: 12px; padding: 3px 9px; font-size: 10.6px; font-weight: 900; cursor: pointer;
   }
   .list-mark-btn.done { background: #fff3e0; color: #b06000; border-color: #f9ab00; }
-  .leaflet-top.leaflet-right { top: 222px !important; }
-  .map-wrap.top-tools-open .leaflet-top.leaflet-right { top: 296px !important; }
-  .map-wrap.is-navigating .leaflet-top.leaflet-right { top: 222px !important; }
-  .map-wrap.is-general-map .leaflet-top.leaflet-right { top: 148px !important; }
+  .leaflet-top.leaflet-right { top: 222px; transition: top 0.16s ease; }
+  .map-wrap.top-tools-open .leaflet-top.leaflet-right { top: 296px; }
+  .map-wrap.is-navigating .leaflet-top.leaflet-right { top: 222px; }
+  .map-wrap.is-general-map .leaflet-top.leaflet-right { top: 148px; }
 
   /* Google Maps Bottom Place Sheet (Mobile <= 720px) */
   .gmaps-sheet { display: none; }
@@ -558,12 +565,21 @@
   .pop-head { padding: 9px 13px; color: #fff; }
   .pop-head-title { font-size: 13px; font-weight: 700; }
   .pop-head-sub { font-size: 10.8px; opacity: 0.92; margin-top: 2px; }
-  .pop-body { padding: 9px 13px; font-size: 11.8px; }
-  .pop-grid { width: 100%; border-collapse: collapse; }
-  .pop-grid td { padding: 3.5px 0; vertical-align: top; border-bottom: 1px solid #f1f3f4; }
-  .pop-lbl { font-weight: 700; color: #5f6368; width: 41%; font-size: 10.5px; text-transform: uppercase; padding-right: 6px !important; }
-  .pop-val { color: #202124; font-weight: 500; word-break: break-word; }
-  .pop-val.deuda { color: #c62828; font-weight: 700; font-size: 12.5px; }
+  .pop-body { padding: 9px 12px; font-size: 12px; background: #f8fafc; }
+  .pop-key-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-bottom: 7px; }
+  .pop-key-strip.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pop-key-box {
+    border: 2px solid #0f172a; border-radius: 7px; padding: 5px 6px; background: #ffffff; text-align: center;
+  }
+  .pop-key-box.med { border-color: #1d4ed8; background: #eff6ff; }
+  .pop-key-box.cta { border-color: #047857; background: #ecfdf5; }
+  .pop-key-lbl { font-size: 8.8px; font-weight: 900; color: #0f172a; text-transform: uppercase; letter-spacing: 0.25px; }
+  .pop-key-val { font-size: 13.5px; font-weight: 900; color: #000000; margin-top: 1px; word-break: break-word; line-height: 1.15; }
+  .pop-grid { width: 100%; border-collapse: collapse; background: #ffffff; border: 1.5px solid #94a3b8; border-radius: 7px; overflow: hidden; }
+  .pop-grid td { padding: 4.5px 7px; vertical-align: top; border-bottom: 1px solid #cbd5e1; }
+  .pop-lbl { font-weight: 900; color: #0f172a; width: 39%; font-size: 10px; text-transform: uppercase; padding-right: 6px !important; background: #f1f5f9; }
+  .pop-val { color: #000000; font-weight: 700; word-break: break-word; }
+  .pop-val.deuda { color: #b91c1c; font-weight: 900; font-size: 14px; background: #fef2f2; }
   .pop-tag { display: inline-block; padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 900; letter-spacing: 0.2px; text-transform: uppercase; }
   .pop-tag.corte { background: #c62828; color: #fff; box-shadow: 0 1px 3px rgba(198,40,40,0.35); }
   .pop-tag.recox { background: #137333; color: #fff; box-shadow: 0 1px 3px rgba(19,115,51,0.35); }
@@ -615,10 +631,14 @@
     .compass-fab { bottom: 76px; width: 42px; height: 42px; transition: opacity 0.15s; }
     .legend-box { bottom: 22px; left: 8px; padding: 6px 9px; font-size: 10.2px; max-width: 222px; }
     .offline-toast { bottom: 26px; }
+    .map-wrap.sheet-is-mini .gps-fab { bottom: 60px; }
+    .map-wrap.sheet-is-mini .compass-fab { bottom: 110px; }
+    .map-wrap.sheet-is-mini .leaflet-bottom.leaflet-right { bottom: 162px; }
+    .map-wrap.sheet-is-mini .legend-box, .map-wrap.sheet-is-mini .offline-toast, .map-wrap.sheet-is-mini .recenter-pill { bottom: 60px; }
     .map-wrap.sheet-is-peek .gps-fab { bottom: 112px; }
     .map-wrap.sheet-is-peek .compass-fab { bottom: 162px; }
     .map-wrap.sheet-is-peek .leaflet-bottom.leaflet-right { bottom: 256px; }
-    .map-wrap.sheet-is-peek .legend-box, .map-wrap.sheet-is-peek .offline-toast { bottom: 112px; }
+    .map-wrap.sheet-is-peek .legend-box, .map-wrap.sheet-is-peek .offline-toast, .map-wrap.sheet-is-peek .recenter-pill { bottom: 112px; }
     .map-wrap.sheet-is-half .gps-fab { bottom: calc(49vh + 12px); }
     .map-wrap.sheet-is-half .compass-fab { bottom: calc(49vh + 62px); }
     .map-wrap.sheet-is-half .leaflet-bottom.leaflet-right { bottom: calc(49vh + 114px); }
@@ -635,15 +655,52 @@
       overflow: hidden;
     }
     .map-wrap.sheet-is-closed .gmaps-sheet { display: none !important; }
-    .map-wrap.sheet-is-peek .gmaps-sheet { max-height: 238px; }
+    .map-wrap.sheet-is-mini .gmaps-sheet { max-height: 54px; border-radius: 14px 14px 0 0; }
+    .map-wrap.sheet-is-peek .gmaps-sheet { max-height: 250px; }
     .map-wrap.sheet-is-half .gmaps-sheet { max-height: 49vh; }
     .map-wrap.sheet-is-list .gmaps-sheet { max-height: 74vh; }
 
     .gms-handle-bar {
-      padding: 6px 12px 4px; display: flex; justify-content: center; align-items: center;
-      cursor: pointer; flex-shrink: 0; background: #fff;
+      padding: 4px 10px 3px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      cursor: pointer; flex-shrink: 0; background: #fff; border-bottom: 1px solid #f1f5f9;
     }
-    .gms-handle-pill { width: 38px; height: 4px; border-radius: 3px; background: #dadce0; }
+    .gms-handle-hint { font-size: 9.6px; font-weight: 900; color: #1d4ed8; white-space: nowrap; }
+    .gms-handle-pill { width: 34px; height: 4px; border-radius: 3px; background: #cbd5e1; margin: 0 auto; }
+    .gms-retract-pill {
+      border: 1.5px solid #94a3b8; background: #f1f5f9; color: #0f172a;
+      border-radius: 12px; padding: 2px 8px; font-size: 9.8px; font-weight: 900;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .gms-retract-pill:active { transform: scale(0.97); background: #e2e8f0; }
+    .gms-mini-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 5px 8px; min-height: 46px; background: #fff; cursor: pointer;
+    }
+    .gms-mini-left { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+    .gms-mini-t1 {
+      font-size: 11.4px; font-weight: 900; color: #0f172a;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .gms-mini-t2 {
+      font-size: 10.2px; font-weight: 700; color: #334155;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
+    }
+    .gms-mini-deuda { color: #c62828; font-weight: 900; font-size: 10.8px; flex-shrink: 0; }
+    .gms-mini-acts { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .gms-mini-qbtn {
+      border: none; border-radius: 11px; padding: 6px 8px; font-size: 10.4px; font-weight: 900;
+      cursor: pointer; white-space: nowrap; font-family: inherit; color: #fff; background: #0f9d58;
+    }
+    .gms-mini-qbtn.nav { background: #1a73e8; }
+    .gms-mini-expand-btn {
+      border: 1.5px solid #1a73e8; background: #e8f0fe; color: #174ea6;
+      border-radius: 12px; padding: 5px 9px; font-size: 10.4px; font-weight: 900;
+      cursor: pointer; white-space: nowrap; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .gms-mini-expand-btn:active { transform: scale(0.97); }
     .gms-peek-box { padding: 0 11px 8px; display: flex; flex-direction: column; gap: 3px; }
     .gms-peek-r1 { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .gms-peek-title { font-size: 12.2px; font-weight: 800; color: #202124; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
@@ -713,9 +770,9 @@
     .gms-head-left { flex: 1; min-width: 0; }
     .gms-head-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .gms-step-badge { color: #fff; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 10px; }
-    .gms-cli-txt { font-size: 13px; font-weight: 800; color: #202124; }
-    .gms-cta-txt { font-size: 10.5px; color: #5f6368; }
-    .gms-titular-big { font-size: 13px; font-weight: 800; color: #1967d2; margin-top: 2px; line-height: 1.25; }
+    .gms-cli-txt { font-size: 13.5px; font-weight: 900; color: #000000; }
+    .gms-cta-txt { font-size: 11.2px; font-weight: 800; color: #065f46; background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 8px; padding: 1px 6px; }
+    .gms-titular-big { font-size: 13.5px; font-weight: 900; color: #0f172a; margin-top: 3px; line-height: 1.25; }
     .gms-head-nav { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .gms-icon-btn {
       width: 28px; height: 28px; border-radius: 50%; border: 1px solid #dadce0; background: #f8f9fa;
@@ -737,16 +794,33 @@
     .gms-act-pill.done.is-done { background: #5f6368; border-color: #5f6368; }
     .gms-act-pill.sec { background: #f8f9fa; color: #202124; border-color: #dadce0; }
 
-    .gms-body-scroll { flex: 1; overflow-y: auto; padding: 8px 12px 14px; background: #fafafa; }
+    .gms-body-scroll { flex: 1; overflow-y: auto; padding: 8px 11px 14px; background: #e2e8f0; }
+    .gms-key-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 7px; }
+    .gms-key-nums.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gms-key-box {
+      border-radius: 10px; padding: 7px 7px 6px; background: #ffffff;
+      border: 2px solid #0f172a; box-shadow: 0 2px 6px rgba(15,23,42,0.12);
+      display: flex; flex-direction: column; justify-content: center; min-width: 0;
+    }
+    .gms-key-box.med { background: #eff6ff; border-color: #1d4ed8; }
+    .gms-key-box.cli { background: #ffffff; border-color: #0f172a; }
+    .gms-key-box.cta { background: #ecfdf5; border-color: #047857; }
+    .gms-key-lbl { font-size: 9.4px; font-weight: 900; color: #0f172a; text-transform: uppercase; letter-spacing: 0.25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gms-key-box.med .gms-key-lbl { color: #1e3a8a; }
+    .gms-key-box.cta .gms-key-lbl { color: #065f46; }
+    .gms-key-val { font-size: clamp(15px, 4.3vw, 18.5px); font-weight: 900; color: #000000; margin-top: 2px; line-height: 1.1; letter-spacing: -0.2px; word-break: break-all; }
     .gms-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .gms-info-card {
-      background: #fff; border: 1px solid #e8eaed; border-radius: 8px; padding: 6px 8px;
+      background: #ffffff; border: 1.5px solid #64748b; border-radius: 9px; padding: 7px 9px;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.08);
     }
     .gms-info-card.full { grid-column: span 2; }
-    .gms-lbl { font-size: 9.8px; font-weight: 800; color: #5f6368; text-transform: uppercase; letter-spacing: 0.3px; }
-    .gms-val { font-size: 12px; font-weight: 700; color: #202124; margin-top: 2px; word-break: break-word; }
-    .gms-val.deuda { color: #c62828; font-size: 13px; }
-    .gms-sub { font-size: 10.6px; color: #5f6368; margin-top: 1px; line-height: 1.3; }
+    .gms-info-card.deuda-hi-card { background: #fef2f2; border: 2px solid #dc2626; }
+    .gms-info-card.ext-hi-card { background: #ffffff; border: 2px solid #0f172a; }
+    .gms-lbl { font-size: 10px; font-weight: 900; color: #0f172a; text-transform: uppercase; letter-spacing: 0.3px; }
+    .gms-val { font-size: 13px; font-weight: 800; color: #000000; margin-top: 2px; word-break: break-word; line-height: 1.25; }
+    .gms-val.deuda { color: #b91c1c; font-size: 15.5px; font-weight: 900; }
+    .gms-sub { font-size: 11px; font-weight: 700; color: #1e293b; margin-top: 2px; line-height: 1.3; }
     .gms-list-filters { display: flex; gap: 5px; padding: 4px 12px 7px; border-bottom: 1px solid #eef0f2; background: #fff; flex-shrink: 0; overflow-x: auto; scrollbar-width: none; }
     .gms-list-filters::-webkit-scrollbar { display: none; }
     .gms-f-chip { border: 1px solid #dadce0; background: #f8f9fa; color: #3c4043; border-radius: 14px; padding: 4px 8px; font-size: 10.6px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
@@ -830,19 +904,127 @@
   .ext-pin-marker span { transform: rotate(45deg); font-size: 15px; line-height: 1; }
   .ext-hint-banner { display: none; background: #f3e5f5; border: 1px solid #ce93d8; border-radius: 7px; padding: 7px 9px; margin-bottom: 7px; font-size: 11px; color: #4a148c; }
   .ext-hint-banner.show { display: block; }
+
+  /* Fleeting Motivating Celebration Overlay on Done */
+  .done-fx-overlay {
+    position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .done-fx-burst { position: relative; display: flex; align-items: center; justify-content: center; }
+  .done-fx-ring {
+    position: absolute; width: 120px; height: 120px; border-radius: 50%;
+    border: 4px solid #4ade80; opacity: 0;
+    animation: doneFxRing 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .done-fx-ring.r2 {
+    border-color: #facc15; animation-delay: 0.08s; animation-duration: 0.82s;
+  }
+  @keyframes doneFxRing {
+    0% { transform: scale(0.3); opacity: 0.95; }
+    100% { transform: scale(2.8); opacity: 0; }
+  }
+  .done-fx-spark {
+    position: absolute; width: 10px; height: 10px; border-radius: 3px;
+    animation: doneFxSpark 0.84s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes doneFxSpark {
+    0% { transform: translate(0, 0) scale(1.1) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0.2) rotate(var(--rot)); opacity: 0; }
+  }
+  .done-fx-card {
+    position: relative; z-index: 2;
+    background: linear-gradient(145deg, #064e3b, #0f172a);
+    border: 2.5px solid #4ade80; border-radius: 20px;
+    padding: 14px 20px; min-width: 245px; max-width: 85vw;
+    box-shadow: 0 14px 38px rgba(0,0,0,0.48), 0 0 0 3px rgba(74,222,128,0.28);
+    text-align: center; color: #ffffff;
+    animation: doneFxCard 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes doneFxCard {
+    0% { opacity: 0; transform: translateY(18px) scale(0.62); }
+    16% { opacity: 1; transform: translateY(-4px) scale(1.06); }
+    26% { opacity: 1; transform: translateY(0) scale(1); }
+    78% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-24px) scale(0.94); }
+  }
+  .done-fx-ico {
+    width: 48px; height: 48px; margin: 0 auto 7px; border-radius: 50%;
+    background: linear-gradient(135deg, #22c55e, #16a34a); color: #ffffff;
+    border: 2.5px solid #fde047; font-size: 25px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 18px rgba(74,222,128,0.65);
+    animation: doneFxPop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes doneFxPop {
+    0% { transform: scale(0.3) rotate(-25deg); }
+    65% { transform: scale(1.18) rotate(6deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .done-fx-title { font-size: 16px; font-weight: 900; letter-spacing: 0.25px; color: #fde047; text-transform: uppercase; }
+  .done-fx-msg { font-size: 12.5px; font-weight: 800; color: #f0fdf4; margin-top: 3px; line-height: 1.25; }
+  .done-fx-prog { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+  .done-fx-bar { flex: 1; height: 8px; border-radius: 99px; background: rgba(255,255,255,0.2); overflow: hidden; }
+  .done-fx-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #4ade80, #facc15); transition: width 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+  .done-fx-cnt { font-size: 11.5px; font-weight: 900; color: #86efac; white-space: nowrap; }
+
+  /* Top Menu Expandable / Retractable Controls */
+  .top-menu-body { display: flex; flex-direction: column; gap: 5px; width: 100%; pointer-events: none; }
+  .top-menu-body > * { pointer-events: auto; }
+  .gmaps-top-wrap.top-retracted .top-menu-body { display: none !important; }
+  .top-retract-bar {
+    display: flex; align-items: center; gap: 4px; width: 100%; pointer-events: none;
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+  }
+  .top-retract-bar::-webkit-scrollbar { display: none; }
+  .top-retract-bar > * { pointer-events: auto; }
+  .gmaps-top-wrap:not(.top-retracted) .top-retract-bar { justify-content: center; }
+  .top-retract-btn {
+    border: 1.5px solid #94a3b8; background: rgba(255,255,255,0.96); color: #0f172a;
+    border-radius: 13px; padding: 3px 10px; font-size: 9.8px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 0.15px; cursor: pointer; font-family: inherit;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.18); white-space: nowrap; flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .top-retract-btn:active { transform: scale(0.97); }
+  .gmaps-top-wrap.top-retracted .top-retract-btn {
+    background: linear-gradient(135deg, #e8f0fe, #dbeafe); color: #174ea6; border-color: #1a73e8;
+  }
+  .top-mini-only { display: none; }
+  .gmaps-top-wrap.top-retracted .top-mini-only { display: inline-flex; }
+  .gmaps-top-wrap.panoramic.top-retracted #btnMiniStartNav,
+  .gmaps-top-wrap.navigating.top-retracted #btnMiniStartNav { display: none !important; }
+  .top-mini-pill {
+    align-items: center; gap: 3px; border-radius: 13px; padding: 3px 8px;
+    font-size: 9.6px; font-weight: 900; text-transform: uppercase; cursor: pointer;
+    font-family: inherit; white-space: nowrap; flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.18); border: 1.5px solid #cbd5e1;
+    background: rgba(255,255,255,0.96); color: #0f172a;
+  }
+  .top-mini-pill.offline {
+    background: linear-gradient(135deg, #fde047, #f59e0b); color: #0f172a; border-color: #92400e;
+  }
+  .top-mini-pill.offline.saved {
+    background: #dcfce7; color: #166534; border-color: #16a34a;
+  }
+  .top-mini-pill.rot-on {
+    background: #1a73e8; color: #fff; border-color: #0d47a1;
+  }
+  .top-mini-pill.nav-go {
+    background: linear-gradient(135deg, #1a73e8, #0d47a1); color: #fff; border-color: #0d47a1;
+  }
 </style></head><body>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
-    <div class="sb-header" style="background:#388E3C">
+    <div class="sb-header" style="background:#5D4037">
       <button class="sb-close-mob" onclick="toggleSidebar()" title="Ver Mapa">✕</button>
-      <div class="sb-badge">MOTO-AM-05 · MOTO · 2026-12-11</div>
-      <div class="sb-title">GRIMALDO EDWIN MAURICIO</div>
-      <div class="sb-sub">📍 TOCAIMA</div>
+      <div class="sb-badge">MOTO-AM-08 · MOTO · 2026-12-14</div>
+      <div class="sb-title">LOZANO</div>
+      <div class="sb-sub">📍 GIRARDOT</div>
     </div>
     <div class="sb-kpis">
-      <div class="kpi"><div class="kpi-val">28</div><div class="kpi-lbl">Órdenes</div></div>
-      <div class="kpi"><div class="kpi-val" style="color:#c62828">$26.752.303</div><div class="kpi-lbl">Deuda</div></div>
-      <div class="kpi" style="cursor:pointer" onclick="openProgressModal()" title="Ver Realizadas y Ejecutadas"><div class="kpi-val" id="doneCount">0/28</div><div class="kpi-lbl">Realizadas</div></div>
+      <div class="kpi"><div class="kpi-val">29</div><div class="kpi-lbl">Órdenes</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#c62828">$11.859.165</div><div class="kpi-lbl">Deuda</div></div>
+      <div class="kpi" style="cursor:pointer" onclick="openProgressModal()" title="Ver Realizadas y Ejecutadas"><div class="kpi-val" id="doneCount">0/29</div><div class="kpi-lbl">Realizadas</div></div>
     </div>
 
     <!-- CAPAS ESTILO GOOGLE MY MAPS PARA EL TÉCNICO -->
@@ -852,9 +1034,9 @@
         <button class="mini-btn" onclick="openDataTable()">📊 Tabla de Datos</button>
       </div>
       <div class="layers-grid">
-        <label class="layer-chk"><input type="checkbox" id="lyCorte" checked onchange="syncLayers()"/><span class="dot" style="background:#388E3C"></span>Cortes<span class="cnt-pill">27</span></label>
+        <label class="layer-chk"><input type="checkbox" id="lyCorte" checked onchange="syncLayers()"/><span class="dot" style="background:#5D4037"></span>Cortes<span class="cnt-pill">28</span></label>
         <label class="layer-chk"><input type="checkbox" id="lyRecox" checked onchange="syncLayers()"/><span class="dot" style="background:#188038"></span>Reconexión<span class="cnt-pill">1</span></label>
-        <label class="layer-chk"><input type="checkbox" id="lyAlertsOnly" onchange="syncLayers()"/><span class="dot" style="background:#f57f17"></span>Solo Alertas<span class="cnt-pill">23</span></label>
+        <label class="layer-chk"><input type="checkbox" id="lyAlertsOnly" onchange="syncLayers()"/><span class="dot" style="background:#f57f17"></span>Solo Alertas<span class="cnt-pill">1</span></label>
         <label class="layer-chk"><input type="checkbox" id="lyRoute" checked onchange="syncLayers()"/><span class="dot" style="background:#1a73e8"></span>Ruta Paso→N</label>
         <label class="layer-chk" style="grid-column:span 2;"><input type="checkbox" id="lyTrail" checked onchange="syncLayers()"/>👣 Mi recorrido hoy (<span id="trailKmLbl">0.0 km</span> · donde estuve)</label>
         <label class="layer-chk" style="grid-column:span 2;"><input type="checkbox" id="lyLabels" onchange="toggleLabels(this.checked)"/>📍 Direcciones en Mapa (solo al señalar por defecto)</label>
@@ -868,8 +1050,8 @@
       <div class="btn-row">
         <button class="btn-sec" onclick="fitRoute()">🎯 Ver Ruta</button>
         <button class="btn-sec blue" onclick="openDataTable()">📊 Ver Tabla</button>
-        <a class="btn-sec" href="00_MAPA_GENERAL_2026-12-11.html">🗺️ General</a>
-        <a class="btn-sec" href="INDEX_PROGRAMACION_2026-12-11.html">📋 Índice</a>
+        <a class="btn-sec" href="00_MAPA_GENERAL_2026-12-14.html">🗺️ General</a>
+        <a class="btn-sec" href="INDEX_PROGRAMACION_2026-12-14.html">📋 Índice</a>
       </div>
     </div>
     <div class="sb-list" id="stopList"></div>
@@ -888,14 +1070,9 @@
           <button type="button" class="nav-hud-exit" onclick="stopInPageNavigation()" title="Volver al mapa sin perder esta ruta">⏸ Mapa</button>
         </div>
       </div>
-      <div class="nav-quick-strip">
-        <button type="button" class="nav-done-btn" id="btnNavMarkDone" onclick="markActiveNavExecuted()" title="Marcar esta parada como ejecutada / realizada">✅ REALIZADA</button>
-        <button type="button" class="nav-gmaps-btn" id="btnNavAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en Google Maps (al darle Atrás vuelves guardado)">🗺️ PREFIERO GOOGLE MAPS</button>
-        <button type="button" class="nav-day-route-btn" id="btnNavDayRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver todas las paradas de la ruta del día">🛣️ RUTA (28)</button>
-      </div>
       <div class="panoramic-bar" id="panoramicBar">
         <div class="pan-info">
-          <div class="pan-title">🛣️ RUTA DEL DÍA · 28 PARADAS</div>
+          <div class="pan-title">🛣️ RUTA DEL DÍA · 29 PARADAS</div>
           <div class="pan-sub" id="panoramicSub">Vista panorámica</div>
         </div>
         <div class="pan-acts">
@@ -905,50 +1082,63 @@
         </div>
       </div>
       <div class="gmaps-search-pill">
-        <button class="gmaps-menu-btn" onclick="toggleSidebar()" title="Lista de ruta (28)">☰</button>
+        <button class="gmaps-menu-btn" onclick="toggleSidebar()" title="Lista de ruta (29)">☰</button>
         <input type="text" id="topSearchBox" class="gmaps-search-inp" placeholder="Buscar cliente, titular, medidor, dir..." autocomplete="off"/>
-        <button type="button" class="gmaps-top-done-pill" id="doneTopPill" onclick="openProgressModal()" title="Marcar o desmarcar ruta realizada / ejecutada">✅ 0/28</button>
+        <button type="button" class="gmaps-top-done-pill" id="doneTopPill" onclick="openProgressModal()" title="Marcar o desmarcar ruta realizada / ejecutada">✅ 0/29</button>
         <button type="button" class="gmaps-clear-btn" id="topSearchClr" onclick="clearTopSearch()" title="Limpiar búsqueda">✕</button>
       </div>
-      <div class="gmaps-dual-cta">
-        <button type="button" class="gmaps-quick-nav" id="btnQuickNav" onclick="startQuickNavigation()" title="Iniciar ruta paso a paso estilo Google Maps dentro de este mapa">
-          <span class="qnav-left"><span class="qnav-lbl">▶ INICIAR · #1</span><span class="qnav-sub">Sugiere paso más cercano</span></span>
-          <span class="qnav-tag">IR ▶</span>
-        </button>
-        <button type="button" class="gmaps-app-maps-btn" id="btnAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en Google Maps (al darle Atrás vuelves guardado aquí)">
-          <span class="gapp-lbl">🗺️ PREFIERO GOOGLE MAPS</span>
-          <span class="gapp-sub" id="gappSubLbl">Llévame allá · Atrás vuelve ▶</span>
-        </button>
+      <div class="nav-quick-strip">
+        <button type="button" class="nav-done-btn" id="btnNavMarkDone" onclick="markActiveNavExecuted()" title="Marcar esta parada como ejecutada / realizada">✅ REALIZADA</button>
+        <button type="button" class="nav-gmaps-btn" id="btnNavAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en Google Maps (al darle Atrás vuelves guardado)">🗺️ PREFIERO GOOGLE MAPS</button>
+        <button type="button" class="nav-day-route-btn" id="btnNavDayRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver todas las paradas de la ruta del día">🛣️ RUTA (29)</button>
       </div>
-      <div class="top-quick-utils">
-        <button type="button" class="offline-big-btn" id="btnOffline" onclick="saveMapOffline(DATA.orders)" title="Descargar calles y mapa para abrir sin datos móviles">💾 GUARDAR MAPA PARA VER SIN CONEXIÓN</button>
-        <button type="button" class="top-autorot-btn" id="btnAutoRotate" onclick="toggleAutoRotate()" title="Activar giro automático suave del mapa en la dirección que vas">🧭 ACTIVAR AUTO GIRO</button>
-      </div>
-      <div class="step-slot-bar" id="stepSlotBar">
-        <span class="step-slot-badge" id="stepSlotBadge">PASO #1</span>
-        <select id="stepSelectorBox" class="step-slot-select" onchange="selectStepFromCasillero(this.value)" title="Casillero de pasos: muestra tu paso actual y te deja saltar al sugerido por ubicación o a cualquier paso de la ruta"></select>
-        <button type="button" class="near-jump-pill" id="casilleroNearBtn" onclick="focusNearestPendingStop()" title="Ir al paso pendiente más cercano a tu ubicación actual">⭐ Más cercano</button>
-      </div>
-      <button type="button" class="near-suggest-pill" id="nearSuggestPill" onclick="focusNearestPendingStop()"></button>
-      <div class="gmaps-compact-strip">
-        <button type="button" class="gmaps-view-route-btn" id="btnViewRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver toda la ruta del día y paradas">
-          <span class="vroute-main">🛣️ RUTA DEL DÍA</span>
-          <span class="vroute-sub">28 PARADAS</span>
-        </button>
-        <button type="button" class="realizadas-top-btn" id="btnRealizadasTop" onclick="openProgressModal()" title="Marcar o desmarcar ruta realizada / ejecutada y guardar">✅ MARCAR RUTA 0/28</button>
-        <button type="button" class="top-more-btn" id="btnTopMore" onclick="toggleTopMoreTools()" title="Abrir u ocultar Voz, Direcciones, Tabla y Colores">⚙️ MÁS ▾</button>
-      </div>
-      <div class="top-more-drawer" id="topMoreDrawer">
-        <div class="gmaps-voice-row">
-          <button type="button" class="voice-big-btn" id="btnVoiceTop" onclick="toggleNavVoice()" title="Activar o desactivar indicaciones por voz">🔊 VOZ: ACTIVA</button>
+      <div class="top-menu-body" id="topMenuBody">
+        <div class="gmaps-dual-cta">
+          <button type="button" class="gmaps-quick-nav" id="btnQuickNav" onclick="startQuickNavigation()" title="Iniciar ruta paso a paso estilo Google Maps dentro de este mapa">
+            <span class="qnav-left"><span class="qnav-lbl">▶ INICIAR · #1</span><span class="qnav-sub">Sugiere paso más cercano</span></span>
+            <span class="qnav-tag">IR ▶</span>
+          </button>
+          <button type="button" class="gmaps-app-maps-btn" id="btnAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en Google Maps (al darle Atrás vuelves guardado aquí)">
+            <span class="gapp-lbl">🗺️ PREFIERO GOOGLE MAPS</span>
+            <span class="gapp-sub" id="gappSubLbl">Llévame allá · Atrás vuelve ▶</span>
+          </button>
         </div>
-        <div class="gmaps-chips">
-          <button class="toggle-sb-btn" id="btnGuideHelp" onclick="openGuideModal()" title="Ver para qué sirve cada botón y pestaña">❓ Ayuda</button>
-          <button class="toggle-sb-btn" id="btnTopLabels" onclick="cycleLabelMode()" title="Solo puntos y # paso; dirección al tocar o activar aquí">🏷️ Solo # paso</button>
-          <button class="toggle-sb-btn" onclick="openDataTable()" title="Lista completa de clientes, medidores, deudas y direcciones">📊 Tabla</button>
-          
-          <button class="toggle-sb-btn active" id="btnLegend" onclick="toggleLegend()" title="Mostrar / ocultar significado de colores">📌 Colores</button>
+        <div class="top-quick-utils">
+          <button type="button" class="offline-big-btn" id="btnOffline" onclick="saveMapOffline(DATA.orders)" title="Toca aquí antes de salir para guardar el mapa y verlo sin datos móviles">📥 GUARDAR PARA VER SIN DATOS</button>
+          <button type="button" class="top-autorot-btn" id="btnAutoRotate" onclick="toggleAutoRotate()" title="Activar o desactivar giro automático suave del mapa en la dirección que vas">🧭 AUTO GIRO: ON</button>
         </div>
+        <div class="step-slot-bar" id="stepSlotBar">
+          <span class="step-slot-badge" id="stepSlotBadge">PASO #1</span>
+          <select id="stepSelectorBox" class="step-slot-select" onchange="selectStepFromCasillero(this.value)" title="Casillero de pasos: muestra tu paso actual y te deja saltar al sugerido por ubicación o a cualquier paso de la ruta"></select>
+          <button type="button" class="near-jump-pill" id="casilleroNearBtn" onclick="focusNearestPendingStop()" title="Ir al paso pendiente más cercano a tu ubicación actual">⭐ Más cercano</button>
+        </div>
+        <button type="button" class="near-suggest-pill" id="nearSuggestPill" onclick="focusNearestPendingStop()"></button>
+        <div class="gmaps-compact-strip">
+          <button type="button" class="gmaps-view-route-btn" id="btnViewRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver toda la ruta del día y paradas">
+            <span class="vroute-main">🛣️ RUTA DEL DÍA</span>
+            <span class="vroute-sub">29 PARADAS</span>
+          </button>
+          <button type="button" class="realizadas-top-btn" id="btnRealizadasTop" onclick="openProgressModal()" title="Marcar o desmarcar ruta realizada / ejecutada y guardar">✅ MARCAR RUTA 0/29</button>
+          <button type="button" class="top-more-btn" id="btnTopMore" onclick="toggleTopMoreTools()" title="Abrir u ocultar Voz, Direcciones, Tabla y Colores">⚙️ MÁS ▾</button>
+        </div>
+        <div class="top-more-drawer" id="topMoreDrawer">
+          <div class="gmaps-voice-row">
+            <button type="button" class="voice-big-btn" id="btnVoiceTop" onclick="toggleNavVoice()" title="Activar o desactivar indicaciones por voz">🔊 VOZ: ACTIVA</button>
+          </div>
+          <div class="gmaps-chips">
+            <button class="toggle-sb-btn" id="btnGuideHelp" onclick="openGuideModal()" title="Ver para qué sirve cada botón y pestaña">❓ Ayuda</button>
+            <button class="toggle-sb-btn" id="btnTopLabels" onclick="cycleLabelMode()" title="Solo puntos y # paso; dirección al tocar o activar aquí">🏷️ Solo # paso</button>
+            <button class="toggle-sb-btn" onclick="openDataTable()" title="Lista completa de clientes, medidores, deudas y direcciones">📊 Tabla</button>
+            
+            <button class="toggle-sb-btn active" id="btnLegend" onclick="toggleLegend()" title="Mostrar / ocultar significado de colores">📌 Colores</button>
+          </div>
+        </div>
+      </div>
+      <div class="top-retract-bar" id="topRetractBar">
+        <button type="button" class="top-retract-btn" id="btnToggleTopMenu" onclick="toggleTopMenuCollapse()" title="Ocultar botones superiores para ver mejor el mapa">🔼 OCULTAR MENÚ</button>
+        <button type="button" class="top-mini-pill offline top-mini-only" id="btnMiniOffline" onclick="saveMapOffline(DATA.orders)" title="Guardar mapa para ver sin datos">📥 Sin datos</button>
+        <button type="button" class="top-mini-pill rot-on top-mini-only" id="btnMiniAutoRot" onclick="toggleAutoRotate()" title="Activar o desactivar auto giro">🧭 ON</button>
+        <button type="button" class="top-mini-pill nav-go top-mini-only" id="btnMiniStartNav" onclick="startQuickNavigation()" title="Iniciar ruta">▶ #1</button>
       </div>
     </div>
     <div class="legend-box" id="legendBox">
@@ -956,12 +1146,12 @@
         <span>📌 Convenciones</span>
         <span style="cursor:pointer;font-size:13px;padding:0 2px" onclick="toggleLegend()">✕</span>
       </div>
-      <div class="legend-item"><span class="leg-pin" style="background:#388E3C"></span>Corte (N° = Orden de Paso)</div>
+      <div class="legend-item"><span class="leg-pin" style="background:#5D4037"></span>Corte (N° = Orden de Paso)</div>
       <div class="legend-item"><span class="leg-pin" style="background:#188038;border-color:#b9f6ca"></span>Reconexión</div>
       <div class="legend-item"><span class="leg-pin" style="background:#f57f17;border-color:#fff59d"></span>Novedad GPS (No coincide / Sin GPS)</div>
       
       <div class="legend-item"><span class="leg-pin leg-done">✓</span>Ejecutada / Visitada OK</div>
-      <div class="legend-item"><span class="leg-line" style="background:#388E3C"></span>Ruta Programada (1 → 28)</div>
+      <div class="legend-item"><span class="leg-line" style="background:#5D4037"></span>Ruta Programada (1 → 29)</div>
       <div class="legend-item"><span class="leg-line" style="background:#00897b"></span>Tu recorrido real hoy (donde estuviste)</div>
       <div style="margin-top:5px;padding-top:4px;border-top:1px solid #eee;font-size:10px;color:#5f6368">👆 Toca un pin para ver los datos, navegar en el mapa o marcar <b>OK (✓)</b>.</div>
     </div>
@@ -976,8 +1166,8 @@
 <!-- MODAL TABLA DE DATOS ESTILO MY MAPS -->
 <div class="modal-bg" id="tableModal" onclick="if(event.target===this) closeDataTable()">
   <div class="modal-box">
-    <div class="modal-hdr" style="background:#388E3C">
-      <h2>📊 Tabla de Programación · MOTO-AM-05 - GRIMALDO EDWIN MAURICIO (28 órdenes)</h2>
+    <div class="modal-hdr" style="background:#5D4037">
+      <h2>📊 Tabla de Programación · MOTO-AM-08 - LOZANO (29 órdenes)</h2>
       <button class="modal-close" onclick="closeDataTable()">✖ Cerrar</button>
     </div>
     <div class="modal-bar">
@@ -996,14 +1186,14 @@
 <!-- MODAL GUÍA RÁPIDA DE BOTONES Y GUARDADO -->
 <div class="modal-bg" id="guideModal" onclick="if(event.target===this) closeGuideModal()">
   <div class="modal-box" style="max-width:520px">
-    <div class="modal-hdr" style="background:#388E3C">
+    <div class="modal-hdr" style="background:#5D4037">
       <h2>❓ ¿Para qué sirve cada botón?</h2>
       <button class="modal-close" onclick="closeGuideModal()">✖ Cerrar</button>
     </div>
     <div class="guide-list">
       <div class="guide-item"><b>🧭 NAVEGAR AQUÍ / 🗺️ PREFIERO GOOGLE MAPS</b>Te sugiere automáticamente la parada pendiente más cercana a tu ubicación GPS actual. Puedes navegar aquí mismo o tocar <b>🗺️ PREFIERO GOOGLE MAPS</b> (siempre visible arriba, en ruta y abajo) para ir a la App y volver guardado con <b>Atrás</b>.</div>
       <div class="guide-item"><b>📌 Casillero de Pasos (Siempre visible)</b>Muestra el paso actual y te permite elegir al instante entre los <b>más cercanos a tu ubicación GPS</b> o cualquier paso de la ruta.</div>
-      <div class="guide-item"><b>💾 GUARDAR MAPA PARA VER SIN CONEXIÓN · 🧭 ACTIVAR AUTO GIRO</b>Descarga el mapa visible arriba antes de entrar sin señal. El <b>auto giro inicia desactivado</b> y rota suavemente sin saltos cuando decides encenderlo.</div>
+      <div class="guide-item"><b>📥 GUARDAR PARA VER SIN DATOS · 🧭 AUTO GIRO: ON</b>Toca arriba el aviso amarillo antes de salir sin señal para guardar el mapa y las calles. El <b>auto giro viene activo por defecto</b> para moto (no baila al parar y se alinea al rodar).</div>
       <div class="guide-item"><b>🎯 VER DESTINO (3 Vistas) · 👤 FICHA CLIENTE · 🛣️ RUTA DEL DÍA</b>Botones grandes abajo: <b>Ver destino</b> alterna ruta → punto exacto → tu ubicación; <b>Ficha cliente</b> abre datos completos; <b>Ruta del día</b> muestra todo el recorrido.</div>
       <div class="guide-item"><b>✅ MARCAR RUTA / REALIZADAS y 📍 Puntos limpios</b>Por defecto solo ves cada punto relleno y su # de paso (los más cercanos parpadean); la dirección aparece al estar sobre el punto.</div>
       <div class="guide-item ok"><b>💾 ¿Se guarda todo automático?</b>¡Sí! Cada parada marcada <b>✓ OK</b>, tu recorrido GPS y tu ruta en curso se <b>guardan solos en este celular</b>. Si le das Atrás o cierras Chrome, al volver retomas donde ibas.</div>
@@ -1015,7 +1205,7 @@
 <div class="modal-bg" id="progressModal" onclick="if(event.target===this) closeProgressModal()">
   <div class="modal-box compact-mark-modal">
     <div class="modal-hdr prog-mini-hdr" style="background:#137333">
-      <h2>✅ Marcar Ruta · MOTO-AM-05</h2>
+      <h2>✅ Marcar Ruta · MOTO-AM-08</h2>
       <button class="modal-close" onclick="closeProgressModal()" title="Cerrar">✖</button>
     </div>
     <div class="prog-mini-bar" id="progMiniBar"></div>
@@ -1037,11 +1227,101 @@
 </div>
 
 <script>
-const DATA = {"meta": {"id": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "ordenes": 28, "cortes": 27, "recox": 1, "alertas": 23, "novedades_gps_cnt": 3, "novedades_gps_txt": "Paso #16 (Cli 214016917: VD GUACANA); Paso #17 (Cli 254995214: VRDA EL COPO FINCA LA FLORIDA MPIO DE TOCAIMA); Paso #28 (Cli 4124427: VD COPO)", "deuda": 26752303, "municipios": "TOCAIMA", "color": "#388E3C", "kml_file": "06_MOTO-AM-05_GRIMALDO_EDWIN_MAURICIO.kml", "kml_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_Girardot\\Programacion_2026-12-11\\kml_mymaps\\06_MOTO-AM-05_GRIMALDO_EDWIN_MAURICIO.kml", "csv_file": "06_MOTO-AM-05_GRIMALDO_EDWIN_MAURICIO.csv", "csv_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_Girardot\\Programacion_2026-12-11\\csv_mymaps\\06_MOTO-AM-05_GRIMALDO_EDWIN_MAURICIO.csv", "html_file": "06_MOTO-AM-05_GRIMALDO_EDWIN_MAURICIO.html", "html_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_Girardot\\Programacion_2026-12-11\\mapas_chrome\\06_MOTO-AM-05_GRIMALDO_EDWIN_MAURICIO.html", "route_chunks": [{"label": "Tramo 1→10", "url": "https://www.google.com/maps/dir/?api=1&origin=4.4491713,-74.655153&destination=4.460373,-74.663464&waypoints=4.4622648,-74.705935|4.41506483,-74.763471|4.4514018,-74.737582|4.4511182,-74.7388|4.4245967,-74.700577|4.434308,-74.682589|4.4478772,-74.667681|4.460373,-74.663464"}, {"label": "Tramo 10→21", "url": "https://www.google.com/maps/dir/?api=1&origin=4.460373,-74.663464&destination=4.4591755,-74.6293513&waypoints=4.4497447,-74.654975|4.4535437,-74.649024|4.45665773,-74.64370622|4.45666905,-74.64369372|4.460373,-74.646255|4.46195233,-74.637065|4.4585294,-74.6368449|4.4585294,-74.6368449"}, {"label": "Tramo 21→27", "url": "https://www.google.com/maps/dir/?api=1&origin=4.4591755,-74.6293513&destination=4.5515203,-74.62608&waypoints=4.45647617,-74.622272|4.43034083,-74.630093|4.407501,-74.565198|4.40545667,-74.551386|4.5165078,-74.646307"}], "primary_gmaps_link": "https://www.google.com/maps/dir/?api=1&origin=4.4491713,-74.655153&destination=4.460373,-74.663464&waypoints=4.4622648,-74.705935|4.41506483,-74.763471|4.4514018,-74.737582|4.4511182,-74.7388|4.4245967,-74.700577|4.434308,-74.682589|4.4478772,-74.667681|4.460373,-74.663464", "web_url": "", "mymaps_url": "", "whatsapp_msg": "📍 *PROGRAMACIÓN SCR - 2026-12-11*\n👷 *Cuadrilla:* MOTO-AM-05 - GRIMALDO EDWIN MAURICIO (Moto)\n📋 *Órdenes:* 28 | 💰 *Deuda:* $26.752.303\n🏘️ *Sector:* TOCAIMA\n\n⚠️ _Activa o sube el mapa en la app de escritorio para obtener tu enlace web._\n\n⚠️ *Novedad GPS en Ruta (3):* Paso #16 (Cli 214016917: VD GUACANA); Paso #17 (Cli 254995214: VRDA EL COPO FINCA LA FLORIDA MPIO DE TOCAIMA); Paso #28 (Cli 4124427: VD COPO) _(Coord. no verídica/excluida del trazo; ubicar por dirección física)_"}, "orders": [{"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 1, "codigo_tdc": "1035306625", "tdc_externo": "333734306", "cliente": "4123003", "nombre": "SARA FLOREZ DE RAMIREZ", "cuenta": "5123003", "medidor": "22520084", "tipo_tdc": "Reconexión", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 2 CO-Reconexion Masiva", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "CARRET A GIRARDOT KM 273", "ciclo": "20", "grupo": "312", "deuda": 0, "visita_anterior": "411 [30/11] > 750 [29/10] > 418 [19/08]", "tipificacion": "HISTORIAL REGULAR (411)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.4491713, "lon": -74.655153, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.4491713, "disp_lon": -74.655153, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.4491713,-74.655153", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": true, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 2, "codigo_tdc": "1035315617", "tdc_externo": "333736582", "cliente": "4124235", "nombre": "JOSE RODRIGUEZ", "cuenta": "5124235", "medidor": "399721", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "VD EL VERDAL FCABRISA", "ciclo": "20", "grupo": "307", "deuda": 445394, "visita_anterior": "434 [03/12] > 418 [10/11] > 439 [31/10] > 418 [07/10]", "tipificacion": "HISTORIAL REGULAR (434)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.4622648, "lon": -74.705935, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.4622648, "disp_lon": -74.705935, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.4622648,-74.705935", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 3, "codigo_tdc": "1035315288", "tdc_externo": "333735714", "cliente": "4085173", "nombre": "IGNACIO HERMIDA GOMEZ", "cuenta": "5085173", "medidor": "31111040", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "VDA BERLIN FCA CALARCA", "ciclo": "20", "grupo": "303", "deuda": 696323, "visita_anterior": "434 [03/12] > 418 [10/11] > 439 [31/10] > 443 [07/10]", "tipificacion": "HISTORIAL REGULAR (434)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.41506483, "lon": -74.763471, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.41506483, "disp_lon": -74.763471, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.41506483,-74.763471", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 4, "codigo_tdc": "1035246839", "tdc_externo": "333669713", "cliente": "4123473", "nombre": "BERNABE GAMEZ URQUIJO", "cuenta": "5123473", "medidor": "36181841", "tipo_tdc": "Corte", "estado_tdc": "Pre-asignado", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "VD EL VERDAL LA CABA�A", "ciclo": "20", "grupo": "303", "deuda": 430532, "visita_anterior": "439 [26/11] > 418 [10/11] > 418 [19/10] > 418 [07/10]", "tipificacion": "HISTORIAL REGULAR (439)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.4514018, "lon": -74.737582, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.4514018, "disp_lon": -74.737582, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.4514018,-74.737582", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 5, "codigo_tdc": "1035316394", "tdc_externo": "333736587", "cliente": "4123482", "nombre": "LUIS ANTONIO GOMEZ URQUIJO", "cuenta": "5123482", "medidor": "36181858", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "VD LA CABANA EL VERDAL", "ciclo": "20", "grupo": "303", "deuda": 111890, "visita_anterior": "434 [03/12] > 418 [10/11] > 418 [19/10] > 434 [20/08]", "tipificacion": "HISTORIAL REGULAR (434)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.4511182, "lon": -74.7388, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.4511182, "disp_lon": -74.7388, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.4511182,-74.7388", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 6, "codigo_tdc": "1035315879", "tdc_externo": "333736584", "cliente": "4122462", "nombre": "LEONOR ESPINOSA", "cuenta": "5122462", "medidor": "44797", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "VD LA SALADA", "ciclo": "20", "grupo": "304", "deuda": 280049, "visita_anterior": "418 [24/11] > 750 [29/10] > 418 [14/05]", "tipificacion": "418-5: MEDIDOR CON CANDADO/REJA (MOTO O TOP DEUDA)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.4245967, "lon": -74.700577, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.4245967, "disp_lon": -74.700577, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.4245967,-74.700577", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 7, "codigo_tdc": "1035316253", "tdc_externo": "333736586", "cliente": "4212150", "nombre": "NOLASCO TAVERA NAVARRO", "cuenta": "5212150", "medidor": "43666337", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "VD MALBERTO FC LOS MANGOS", "ciclo": "20", "grupo": "310", "deuda": 134255, "visita_anterior": "434 [03/12] > 418 [10/11] > 418 [19/10] > 418 [20/08]", "tipificacion": "HISTORIAL REGULAR (434)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.434308, "lon": -74.682589, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.434308, "disp_lon": -74.682589, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.434308,-74.682589", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 8, "codigo_tdc": "1035315631", "tdc_externo": "333736588", "cliente": "4213207", "nombre": "EDUARDO RODRIGUEZ DAZA", "cuenta": "5213207", "medidor": "60015834", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "VD LA COLORADA", "ciclo": "20", "grupo": "309", "deuda": 43386, "visita_anterior": "422 [20/08]", "tipificacion": "PAGO TARDÍO HABITUAL (422)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.4478772, "lon": -74.667681, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.4478772, "disp_lon": -74.667681, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.4478772,-74.667681", "color": "#388E3C", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 9, "codigo_tdc": "1035247422", "tdc_externo": "333668282", "cliente": "283598754", "nombre": "", "cuenta": "SIN CUENTA EN MAESTRO", "medidor": "SIN MEDIDOR", "tipo_tdc": "Corte", "estado_tdc": "Pre-asignado", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "MP TOCAIMA VD TRIGO COPO CA 20", "ciclo": "19", "grupo": "301", "deuda": 1569356, "visita_anterior": "434 [01/12] > 418 [10/11] > 439 [31/10] > 434 [19/10]", "tipificacion": "HISTORIAL REGULAR (434)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.460373, "lon": -74.663464, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.460373, "disp_lon": -74.663419, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.460373,-74.663464", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 10, "codigo_tdc": "1035315411", "tdc_externo": "333737499", "cliente": "285000683", "nombre": "", "cuenta": "SIN CUENTA EN MAESTRO", "medidor": "20062410", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "MP TOCAIMA VD COPO FC LA PALMAS", "ciclo": "19", "grupo": "301", "deuda": 5969586, "visita_anterior": "439 [26/11] > 434 [27/08] > 434 [24/08]", "tipificacion": "HISTORIAL REGULAR (439)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.460373, "lon": -74.663464, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.460373, "disp_lon": -74.663509, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.460373,-74.663464", "color": "#388E3C", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 11, "codigo_tdc": "1035316224", "tdc_externo": "333735713", "cliente": "4122972", "nombre": "ISABEL FLOREZ DE DUQUE", "cuenta": "5122972", "medidor": "86605", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "CL 6 NO 21 07 EL VALLECI TO BRA ZARAGOZA", "ciclo": "20", "grupo": "312", "deuda": 1424942, "visita_anterior": "418 [17/11] > 418 [19/10] > 418 [21/09] > 443 [19/08]", "tipificacion": "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.4497447, "lon": -74.654975, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.4497447, "disp_lon": -74.654975, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.4497447,-74.654975", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 12, "codigo_tdc": "1035315656", "tdc_externo": "333736589", "cliente": "4122975", "nombre": "ISMAEL VALENZUELA", "cuenta": "5122975", "medidor": "86592", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "CARRE TOCAIMA GIRARDOT", "ciclo": "20", "grupo": "312", "deuda": 41647, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.4535437, "lon": -74.649024, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.4535437, "disp_lon": -74.649024, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.4535437,-74.649024", "color": "#388E3C", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 13, "codigo_tdc": "1035315828", "tdc_externo": "333737490", "cliente": "264204033", "nombre": "", "cuenta": "7743305", "medidor": "SIN MEDIDOR", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "SALD TOCAIMA A GIRARDOT ENTRADA AL B. LOS PANCHE", "ciclo": "26", "grupo": "305", "deuda": 3266787, "visita_anterior": "439 [07/12] > 439 [27/11] > 439 [13/11] > 439 [10/11]", "tipificacion": "HISTORIAL REGULAR (439)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.45665773, "lon": -74.64370622, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.45665773, "disp_lon": -74.64370622, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.45665773,-74.64370622", "color": "#388E3C", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 14, "codigo_tdc": "1035316077", "tdc_externo": "333737492", "cliente": "264203984", "nombre": "", "cuenta": "7743304", "medidor": "SIN MEDIDOR", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "SALIDA DE TOCAIMA A GIRARDOT ENTRADA AL BARRIO LO", "ciclo": "26", "grupo": "305", "deuda": 1839569, "visita_anterior": "439 [07/12] > 439 [27/11] > 418 [10/11] > 439 [31/10]", "tipificacion": "HISTORIAL REGULAR (439)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.45666905, "lon": -74.64369372, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.45666905, "disp_lon": -74.64369372, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.45666905,-74.64369372", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 15, "codigo_tdc": "1035315966", "tdc_externo": "333736585", "cliente": "300178770", "nombre": "", "cuenta": "SIN CUENTA EN MAESTRO", "medidor": "20061", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "LOTE UNO CANJILON VDA LA COLORADA", "ciclo": "20", "grupo": "309", "deuda": 219177, "visita_anterior": "434 [03/12] > 439 [31/10] > 418 [07/10] > 750 [28/09]", "tipificacion": "HISTORIAL REGULAR (434)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.460373, "lon": -74.646255, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.460373, "disp_lon": -74.646255, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.460373,-74.646255", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 16, "codigo_tdc": "1035316114", "tdc_externo": "333736630", "cliente": "214016917", "nombre": "", "cuenta": "7179604", "medidor": "18239178", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "VD GUACANA", "ciclo": "58", "grupo": "303", "deuda": 167287, "visita_anterior": "418 [30/11] > 418 [10/11] > 439 [31/10] > 750 [28/09]", "tipificacion": "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "alerta_gps": "NOVEDAD GPS: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:LEJOS_DE_BELTRAN(35.4km) (descartada en Maestro DELTEC; ir por dirección)", "desenrutada": true, "blindaje": false, "lat": 4.45647617, "lon": -74.646307, "gps_veridico": false, "gps_excluida_ruta": true, "gps_novedad": "NOVEDAD GPS: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:LEJOS_DE_BELTRAN(35.4km) (descartada en Maestro DELTEC; ir por dirección)", "disp_lat": 4.4564762, "disp_lon": -74.646262, "gps_url": "https://www.google.com/maps/search/?api=1&query=VD+GUACANA%2C+TOCAIMA%2C+Cundinamarca%2C+Colombia", "color": "#388E3C", "extreme_outlier": true, "alert_flags": ["NOVEDAD_GPS", "418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 17, "codigo_tdc": "1035247603", "tdc_externo": "333668288", "cliente": "254995214", "nombre": "", "cuenta": "7698476", "medidor": "21383760", "tipo_tdc": "Corte", "estado_tdc": "Pre-asignado", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "VRDA EL COPO FINCA LA FLORIDA MPIO DE TOCAIMA", "ciclo": "19", "grupo": "302", "deuda": 1126176, "visita_anterior": "434 [01/12] > 418 [10/11] > 439 [31/10] > 418 [07/10]", "tipificacion": "HISTORIAL REGULAR (434)", "alerta_gps": "NOVEDAD GPS: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:COORDENADA_GENERICA (descartada en Maestro DELTEC; ir por dirección)", "desenrutada": true, "blindaje": false, "lat": 4.45647617, "lon": -74.646307, "gps_veridico": false, "gps_excluida_ruta": true, "gps_novedad": "NOVEDAD GPS: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:COORDENADA_GENERICA (descartada en Maestro DELTEC; ir por dirección)", "disp_lat": 4.4565151, "disp_lon": -74.6463295, "gps_url": "https://www.google.com/maps/search/?api=1&query=VRDA+EL+COPO+FINCA+LA+FLORIDA+MPIO+DE+TOCAIMA%2C+TOCAIMA%2C+Cundinamarca%2C+Colombia", "color": "#388E3C", "extreme_outlier": true, "alert_flags": ["NOVEDAD_GPS", "418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 18, "codigo_tdc": "1035316401", "tdc_externo": "333736633", "cliente": "4123210", "nombre": "REBECA ZAMORA GARZON", "cuenta": "5123210", "medidor": "22568240", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "NUEVO", "direccion": "CL 1 A 11 11 B LA CONSOLATA", "ciclo": "58", "grupo": "301", "deuda": 111012, "visita_anterior": "443 [27/11]", "tipificacion": "NO HAY QUIEN ATIENDA (443)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.46195233, "lon": -74.637065, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.46195233, "disp_lon": -74.637065, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.46195233,-74.637065", "color": "#388E3C", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 19, "codigo_tdc": "1035315438", "tdc_externo": "333736624", "cliente": "300061456", "nombre": "", "cuenta": "SIN CUENTA EN MAESTRO", "medidor": "23560452", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "KR 7 A NO 1 25 TORRE 1 202", "ciclo": "25", "grupo": "307", "deuda": 577525, "visita_anterior": "418 [26/11] > 440 [29/10] > 439 [10/10] > 440 [07/10]", "tipificacion": "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.4585294, "lon": -74.6368449, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.4585294, "disp_lon": -74.6367999, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.4585294,-74.6368449", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 20, "codigo_tdc": "1035315444", "tdc_externo": "333736625", "cliente": "300061566", "nombre": "", "cuenta": "SIN CUENTA EN MAESTRO", "medidor": "23560274", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "KR 7 A NO 1 25 TORRE 5 504", "ciclo": "25", "grupo": "307", "deuda": 573582, "visita_anterior": "418 [26/11] > 440 [29/10] > 439 [10/10] > 440 [07/10]", "tipificacion": "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.4585294, "lon": -74.6368449, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.4585294, "disp_lon": -74.6368899, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.4585294,-74.6368449", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 21, "codigo_tdc": "1035315598", "tdc_externo": "333736626", "cliente": "300061599", "nombre": "", "cuenta": "SIN CUENTA EN MAESTRO", "medidor": "23609939", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "KR 7 A NO 1 25 TORRE 7 201", "ciclo": "25", "grupo": "307", "deuda": 457530, "visita_anterior": "418 [26/11] > 440 [29/10] > 439 [10/10] > 440 [07/10]", "tipificacion": "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.4591755, "lon": -74.6293513, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.4591755, "disp_lon": -74.6293513, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.4591755,-74.6293513", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 22, "codigo_tdc": "1035316471", "tdc_externo": "333736620", "cliente": "4123590", "nombre": "SINDICATO DE MUEBLES ARTECTO", "cuenta": "5123590", "medidor": "29844606", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "CL 4 00 68", "ciclo": "58", "grupo": "304", "deuda": 1022670, "visita_anterior": "443 [24/11] > 418 [04/11] > 418 [19/08] > 443 [22/07]", "tipificacion": "NO HAY QUIEN ATIENDA (443)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.45647617, "lon": -74.622272, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.45647617, "disp_lon": -74.622272, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.45647617,-74.622272", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 23, "codigo_tdc": "1035316074", "tdc_externo": "333737501", "cliente": "4124011", "nombre": "LUCRECIA RODRIGUEZ", "cuenta": "5124011", "medidor": "437726", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "VD SAN PABLO", "ciclo": "59", "grupo": "305", "deuda": 184999, "visita_anterior": "418 [30/11] > 418 [10/11]", "tipificacion": "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.43034083, "lon": -74.630093, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.43034083, "disp_lon": -74.630093, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.43034083,-74.630093", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 24, "codigo_tdc": "1035246965", "tdc_externo": "333669669", "cliente": "4124958", "nombre": "MARIA LEONOR RICO", "cuenta": "5124958", "medidor": "SIN MEDIDOR", "tipo_tdc": "Corte", "estado_tdc": "Pre-asignado", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "VDA. SANTO DOMINGO", "direccion": "VD STO DOMINGO F EL PALM", "ciclo": "58", "grupo": "309", "deuda": 3499898, "visita_anterior": "418 [10/11] > 439 [31/10] > 418 [07/10] > 750 [28/09]", "tipificacion": "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.407501, "lon": -74.565198, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.407501, "disp_lon": -74.565198, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.407501,-74.565198", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 25, "codigo_tdc": "1035315992", "tdc_externo": "333736629", "cliente": "4125143", "nombre": "MARIA TERESA ORTIZ MENDEZ", "cuenta": "5125143", "medidor": "178781", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "VDA. SANTO DOMINGO", "direccion": "VD SANTO DOMINGO FC VISTA HERMOSA", "ciclo": "58", "grupo": "309", "deuda": 213728, "visita_anterior": "434 [03/12] > 418 [10/11] > 418 [19/10] > 439 [10/10]", "tipificacion": "HISTORIAL REGULAR (434)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.40545667, "lon": -74.551386, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.40545667, "disp_lon": -74.551386, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.40545667,-74.551386", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 26, "codigo_tdc": "1035316087", "tdc_externo": "333737502", "cliente": "4139131", "nombre": "MANUEL ALFONSO SEGURA", "cuenta": "5139131", "medidor": "40507971", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "VD VASQUEZ CASA LATA", "ciclo": "19", "grupo": "311", "deuda": 178404, "visita_anterior": "418 [24/11] > 434 [22/08]", "tipificacion": "418-5: MEDIDOR CON CANDADO/REJA (MOTO O TOP DEUDA)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.5165078, "lon": -74.646307, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.5165078, "disp_lon": -74.646307, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.5165078,-74.646307", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 27, "codigo_tdc": "1035247592", "tdc_externo": "333668287", "cliente": "4222393", "nombre": "JOSE RAMIRO GOMEZ GIRALDO", "cuenta": "5222393", "medidor": "23581784", "tipo_tdc": "Corte", "estado_tdc": "Pre-asignado", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "VDA. VASQUEZ", "direccion": "VD VASQUEZ FC LA COMUNERA", "ciclo": "19", "grupo": "302", "deuda": 1151390, "visita_anterior": "434 [01/12] > 418 [10/11] > 439 [31/10] > 418 [07/10]", "tipificacion": "HISTORIAL REGULAR (434)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.5515203, "lon": -74.62608, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.5515203, "disp_lon": -74.62608, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.5515203,-74.62608", "color": "#388E3C", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-AM-05", "tecnico": "GRIMALDO EDWIN MAURICIO", "recurso": "Moto", "paso": 28, "codigo_tdc": "1035247665", "tdc_externo": "333668289", "cliente": "4124427", "nombre": "LUIS A CONTRERAS PEDREROS", "cuenta": "5124427", "medidor": "39651", "tipo_tdc": "Corte", "estado_tdc": "Pre-asignado", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "TOCAIMA", "barrio": "TOCAIMA", "direccion": "VD COPO", "ciclo": "19", "grupo": "301", "deuda": 1015209, "visita_anterior": "439 [26/11] > 418 [10/11] > 439 [31/10] > 434 [19/10]", "tipificacion": "HISTORIAL REGULAR (439)", "alerta_gps": "NOVEDAD GPS: No coincide con Ciclo 19 Grupo 301 (dista 14.6 km; ir por dirección) | GPS VERIFICADO (MAESTRO GIRARDOT DELTEC)", "desenrutada": true, "blindaje": false, "lat": 4.45647617, "lon": -74.646307, "gps_veridico": false, "gps_excluida_ruta": true, "gps_novedad": "NOVEDAD GPS: No coincide con Ciclo 19 Grupo 301 (dista 14.6 km; ir por dirección)", "disp_lat": 4.4564372, "disp_lon": -74.6463295, "gps_url": "https://www.google.com/maps/search/?api=1&query=VD+COPO%2C+TOCAIMA%2C+Cundinamarca%2C+Colombia", "color": "#388E3C", "extreme_outlier": true, "alert_flags": ["NOVEDAD_GPS", "418-ACCESO"], "is_recox": false, "is_alert": true}], "route_chunks": [{"label": "Tramo 1→10", "url": "https://www.google.com/maps/dir/?api=1&origin=4.4491713,-74.655153&destination=4.460373,-74.663464&waypoints=4.4622648,-74.705935|4.41506483,-74.763471|4.4514018,-74.737582|4.4511182,-74.7388|4.4245967,-74.700577|4.434308,-74.682589|4.4478772,-74.667681|4.460373,-74.663464"}, {"label": "Tramo 10→21", "url": "https://www.google.com/maps/dir/?api=1&origin=4.460373,-74.663464&destination=4.4591755,-74.6293513&waypoints=4.4497447,-74.654975|4.4535437,-74.649024|4.45665773,-74.64370622|4.45666905,-74.64369372|4.460373,-74.646255|4.46195233,-74.637065|4.4585294,-74.6368449|4.4585294,-74.6368449"}, {"label": "Tramo 21→27", "url": "https://www.google.com/maps/dir/?api=1&origin=4.4591755,-74.6293513&destination=4.5515203,-74.62608&waypoints=4.45647617,-74.622272|4.43034083,-74.630093|4.407501,-74.565198|4.40545667,-74.551386|4.5165078,-74.646307"}]};
+const DATA = {"meta": {"id": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "ordenes": 29, "cortes": 28, "recox": 1, "alertas": 1, "novedades_gps_cnt": 1, "novedades_gps_txt": "Paso #29 (Cli 300034565: MP GIRARDOT MZ A1 LOC ESQUIN A BR EL CEDRO AP 101)", "deuda": 11859165, "municipios": "GIRARDOT", "color": "#5D4037", "kml_file": "09_MOTO-AM-08_LOZANO.kml", "kml_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_Girardot\\Programacion_2026-12-14\\kml_mymaps\\09_MOTO-AM-08_LOZANO.kml", "csv_file": "09_MOTO-AM-08_LOZANO.csv", "csv_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_Girardot\\Programacion_2026-12-14\\csv_mymaps\\09_MOTO-AM-08_LOZANO.csv", "html_file": "09_MOTO-AM-08_LOZANO.html", "html_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_Girardot\\Programacion_2026-12-14\\mapas_chrome\\09_MOTO-AM-08_LOZANO.html", "route_chunks": [{"label": "Tramo 1→10", "url": "https://www.google.com/maps/dir/?api=1&origin=4.31806567,-74.789643&destination=4.31662817,-74.787643&waypoints=4.31777033,-74.789401|4.31546167,-74.790153|4.31567567,-74.789573|4.31527667,-74.788717|4.31448517,-74.787796|4.31598983,-74.787397|4.316016,-74.787498|4.31655333,-74.787633"}, {"label": "Tramo 10→19", "url": "https://www.google.com/maps/dir/?api=1&origin=4.31662817,-74.787643&destination=4.31443067,-74.78367&waypoints=4.31659567,-74.787515|4.31641433,-74.7874|4.31652017,-74.787004|4.31653567,-74.786892|4.31535417,-74.786037|4.31567717,-74.784851|4.31485267,-74.784689|4.31402067,-74.784367"}, {"label": "Tramo 19→28", "url": "https://www.google.com/maps/dir/?api=1&origin=4.31443067,-74.78367&destination=4.3162795,-74.782432&waypoints=4.31398233,-74.78352|4.31344083,-74.78296|4.31566833,-74.782591|4.315918,-74.782873|4.3159435,-74.783111|4.31596167,-74.783108|4.3162565,-74.783111|4.31629667,-74.782705"}], "primary_gmaps_link": "https://www.google.com/maps/dir/?api=1&origin=4.31806567,-74.789643&destination=4.31662817,-74.787643&waypoints=4.31777033,-74.789401|4.31546167,-74.790153|4.31567567,-74.789573|4.31527667,-74.788717|4.31448517,-74.787796|4.31598983,-74.787397|4.316016,-74.787498|4.31655333,-74.787633", "web_url": "https://fabi07calderon-lang.github.io/mapas-scr-girardot/09_MOTO-AM-08_LOZANO.html", "mymaps_url": "", "whatsapp_msg": "📍 *PROGRAMACIÓN SCR - 2026-12-14*\n👷 *Cuadrilla:* MOTO-AM-08 - LOZANO (Moto)\n📋 *Órdenes:* 29 | 💰 *Deuda:* $11.859.165\n🏘️ *Sector:* GIRARDOT\n\n🗺️ *Abre tu mapa en línea (1 solo enlace):*\nhttps://fabi07calderon-lang.github.io/mapas-scr-girardot/09_MOTO-AM-08_LOZANO.html\n_(Navega aquí tipo Google Maps o pulsa 🗺️ PREFIERO GOOGLE MAPS, con Titular, Medidor, Deuda, Marcar Ruta y 💾 Sin datos)_\n\n⚠️ *Novedad GPS en Ruta (1):* Paso #29 (Cli 300034565: MP GIRARDOT MZ A1 LOC ESQUIN A BR EL CEDRO AP 101) _(Coord. no verídica/excluida del trazo; ubicar por dirección física)_"}, "orders": [{"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 1, "codigo_tdc": "333741407", "tdc_externo": "333741407", "cliente": "198467179", "nombre": "EDID PRIETO CASTELLANO", "cuenta": "6931005", "medidor": "59109", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MPO GIRARDOT MNZ 75 CASA 1 APTO 2", "ciclo": "17", "grupo": "331", "deuda": 91772, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31806567, "lon": -74.789643, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31806567, "disp_lon": -74.789643, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31806567,-74.789643", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 2, "codigo_tdc": "333739600", "tdc_externo": "333739600", "cliente": "4097920", "nombre": "JULIO CESAR HERRERA SUAREZ", "cuenta": "5097920", "medidor": "22566923", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MNZ 75 CASA 18 KENNEDY", "ciclo": "17", "grupo": "331", "deuda": 262643, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31777033, "lon": -74.789401, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31777033, "disp_lon": -74.789401, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31777033,-74.789401", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 3, "codigo_tdc": "333741442", "tdc_externo": "333741442", "cliente": "4098688", "nombre": "PABLO EMILIO PERDOMO ALZATE", "cuenta": "5098688", "medidor": "1658", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "M Z No 66 - L 31", "ciclo": "17", "grupo": "331", "deuda": 82755, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31546167, "lon": -74.790153, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31546167, "disp_lon": -74.790153, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31546167,-74.790153", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 4, "codigo_tdc": "333740442", "tdc_externo": "333740442", "cliente": "4098541", "nombre": "OFELIA MORA DE DIAZ", "cuenta": "5098541", "medidor": "8314518", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "KR 7A 42A 8 MZ 65 LT 1 AP 1", "ciclo": "17", "grupo": "331", "deuda": 146648, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31567567, "lon": -74.789573, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31567567, "disp_lon": -74.789573, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31567567,-74.789573", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 5, "codigo_tdc": "333743285", "tdc_externo": "333743285", "cliente": "4098249", "nombre": "MARIA ALBA GUZMAN V.", "cuenta": "5098249", "medidor": "2841667", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "M. 61 C. 29 kennedy", "ciclo": "17", "grupo": "331", "deuda": 53043, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31527667, "lon": -74.788717, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31527667, "disp_lon": -74.788717, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31527667,-74.788717", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 6, "codigo_tdc": "333739635", "tdc_externo": "333739635", "cliente": "4097677", "nombre": "CARLOS ARIOSTO COMBITA SOLANO", "cuenta": "5097677", "medidor": "174984", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MNZ 52 CASA 11 KENNEDY", "ciclo": "17", "grupo": "331", "deuda": 150610, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31448517, "lon": -74.787796, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31448517, "disp_lon": -74.787796, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31448517,-74.787796", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 7, "codigo_tdc": "333739587", "tdc_externo": "333739587", "cliente": "4097727", "nombre": "FELICINDA ORTIZ DE BERMUDEZ", "cuenta": "5097727", "medidor": "39761", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MNZ 55 CASA 2 KENEDY", "ciclo": "17", "grupo": "331", "deuda": 386454, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31598983, "lon": -74.787397, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31598983, "disp_lon": -74.787397, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31598983,-74.787397", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 8, "codigo_tdc": "333739582", "tdc_externo": "333739582", "cliente": "4097979", "nombre": "JOSE VICENTE RUIZ", "cuenta": "5097979", "medidor": "39764", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MNZ 59 CASA 14 KENNEDY", "ciclo": "17", "grupo": "331", "deuda": 782987, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.316016, "lon": -74.787498, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.316016, "disp_lon": -74.787498, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.316016,-74.787498", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 9, "codigo_tdc": "333739589", "tdc_externo": "333739589", "cliente": "4098270", "nombre": "MARCO A RAMIREZ GARCIA", "cuenta": "5098270", "medidor": "22567235", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MZN 61 A CASA 17", "ciclo": "17", "grupo": "331", "deuda": 355374, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31655333, "lon": -74.787633, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31655333, "disp_lon": -74.787633, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31655333,-74.787633", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 10, "codigo_tdc": "333743322", "tdc_externo": "333743322", "cliente": "4098271", "nombre": "MARCO ANTONIO RAMIREZ GARC", "cuenta": "5098271", "medidor": "22567227", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MNZ 61A CASA 17 B/KENNEDY", "ciclo": "17", "grupo": "331", "deuda": 41602, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31662817, "lon": -74.787643, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31662817, "disp_lon": -74.787643, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31662817,-74.787643", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 11, "codigo_tdc": "333742451", "tdc_externo": "333742451", "cliente": "4427133", "nombre": "MARIA LUCIA LOSADA QUINTERO", "cuenta": "5295095", "medidor": "320285", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MP GIRARDOT MZ 58 CA1 P2 BR KENN", "ciclo": "17", "grupo": "331", "deuda": 55569, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31659567, "lon": -74.787515, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31659567, "disp_lon": -74.787515, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31659567,-74.787515", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 12, "codigo_tdc": "333743313", "tdc_externo": "333743313", "cliente": "4097836", "nombre": "MARIA LUCIA LOSADA QUINTERO", "cuenta": "5097836", "medidor": "22567171", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MZNA 58 CASA 1", "ciclo": "17", "grupo": "331", "deuda": 44623, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31641433, "lon": -74.7874, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31641433, "disp_lon": -74.7874, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31641433,-74.7874", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 13, "codigo_tdc": "333742391", "tdc_externo": "333742391", "cliente": "4238238", "nombre": "ELSA MARIA CHIQUIZA DE RODRIGU", "cuenta": "5238238", "medidor": "179497", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MZ 57 CA 5 PISO 2", "ciclo": "17", "grupo": "331", "deuda": 72001, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31652017, "lon": -74.787004, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31652017, "disp_lon": -74.787004, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31652017,-74.787004", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 14, "codigo_tdc": "333741411", "tdc_externo": "333741411", "cliente": "4097945", "nombre": "CENAIDA DE FUENTES", "cuenta": "5097945", "medidor": "74176", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MNZ 58 CASA 10 KENNEDY", "ciclo": "17", "grupo": "331", "deuda": 90903, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31653567, "lon": -74.786892, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31653567, "disp_lon": -74.786892, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31653567,-74.786892", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 15, "codigo_tdc": "333765404", "tdc_externo": "333765404", "cliente": "5046442", "nombre": "ANA CECILIA HERNANDEZ", "cuenta": "5610518", "medidor": "202508027426", "tipo_tdc": "RECORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 5 CO- Recorte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MPO GIRARDOT MZ 1 CASA 1 APTO O 101 BARRIO PRIMER", "ciclo": "17", "grupo": "332", "deuda": 1941060, "visita_anterior": "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA (9d)", "tipificacion": "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31535417, "lon": -74.786037, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31535417, "disp_lon": -74.786037, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31535417,-74.786037", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 16, "codigo_tdc": "333758143", "tdc_externo": "333758143", "cliente": "4098006", "nombre": "ANGELICA RAMIREZ TAPIA", "cuenta": "5098006", "medidor": "70112874", "tipo_tdc": "RECONEXION", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 2 CO-Reconexion Masiva", "municipio": "GIRARDOT", "barrio": "", "direccion": "MANZANA 3 C.3 BRR 1 DE ENE", "ciclo": "17", "grupo": "332", "deuda": 0, "visita_anterior": "SIN HISTORIAL", "tipificacion": "", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31567717, "lon": -74.784851, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31567717, "disp_lon": -74.784851, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31567717,-74.784851", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": true, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 17, "codigo_tdc": "333766204", "tdc_externo": "333766204", "cliente": "4097997", "nombre": "ALVARO AGUDELO S", "cuenta": "5097997", "medidor": "70909465", "tipo_tdc": "RECORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 5 CO- Recorte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MANZ 2 CASA 18 PRIM ENERO", "ciclo": "17", "grupo": "332", "deuda": 4739099, "visita_anterior": "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA (48d)", "tipificacion": "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31485267, "lon": -74.784689, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31485267, "disp_lon": -74.784689, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31485267,-74.784689", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 18, "codigo_tdc": "333739618", "tdc_externo": "333739618", "cliente": "4098715", "nombre": "EMILIO LEYVA F", "cuenta": "5098715", "medidor": "2925711", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MNZ 16 No 3 1 ENERO 4 ETAP", "ciclo": "17", "grupo": "332", "deuda": 194909, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31402067, "lon": -74.784367, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31402067, "disp_lon": -74.784367, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31402067,-74.784367", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 19, "codigo_tdc": "333741391", "tdc_externo": "333741391", "cliente": "4098598", "nombre": "ASCENCION SEGURA", "cuenta": "5098598", "medidor": "70115817", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MAZ 13 CASA 1 B/ 1RO. ENERO", "ciclo": "17", "grupo": "332", "deuda": 96846, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31443067, "lon": -74.78367, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31443067, "disp_lon": -74.78367, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31443067,-74.78367", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 20, "codigo_tdc": "333765405", "tdc_externo": "333765405", "cliente": "4098739", "nombre": "MARIA O TIQUE", "cuenta": "5098739", "medidor": "202508031434", "tipo_tdc": "RECORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 5 CO- Recorte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MZ 17 No 5 1 ENERO 4 ETAPA", "ciclo": "17", "grupo": "332", "deuda": 958424, "visita_anterior": "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA (2d)", "tipificacion": "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31398233, "lon": -74.78352, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31398233, "disp_lon": -74.78352, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31398233,-74.78352", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 21, "codigo_tdc": "333739621", "tdc_externo": "333739621", "cliente": "4098900", "nombre": "MIRYAM J DE MEDINA", "cuenta": "5098900", "medidor": "70109834", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MNZ 20 CASA 9 PRIM ENERO", "ciclo": "17", "grupo": "332", "deuda": 187975, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31344083, "lon": -74.78296, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31344083, "disp_lon": -74.78296, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31344083,-74.78296", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 22, "codigo_tdc": "333742404", "tdc_externo": "333742404", "cliente": "4495935", "nombre": "SANDRA PATRICIA OTAVO", "cuenta": "5306689", "medidor": "14208", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "KR 3 NO 46 B - 06 MZ C CA 1", "ciclo": "17", "grupo": "332", "deuda": 69905, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31566833, "lon": -74.782591, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31566833, "disp_lon": -74.782591, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31566833,-74.782591", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 23, "codigo_tdc": "333740455", "tdc_externo": "333740455", "cliente": "4102509", "nombre": "ALBERTO BUITRAGO N", "cuenta": "5102509", "medidor": "71201080", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MNZ D CASA B/VILLA OALR", "ciclo": "17", "grupo": "332", "deuda": 135252, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.315918, "lon": -74.782873, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.315918, "disp_lon": -74.782873, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.315918,-74.782873", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 24, "codigo_tdc": "333741418", "tdc_externo": "333741418", "cliente": "4245325", "nombre": "ZOILA ISABEL PRIETO RAMOS", "cuenta": "5245325", "medidor": "207467", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "VILLA OLARTE MZ A CS 6 PISO 2", "ciclo": "17", "grupo": "332", "deuda": 87895, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.3159435, "lon": -74.783111, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3159435, "disp_lon": -74.783111, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3159435,-74.783111", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 25, "codigo_tdc": "333740474", "tdc_externo": "333740474", "cliente": "4245324", "nombre": "ZOILA ISABEL PRIETO RAMOS", "cuenta": "5245324", "medidor": "207144", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MZ A CS 6 P.1 VILLA OLARTE", "ciclo": "17", "grupo": "332", "deuda": 118714, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31596167, "lon": -74.783108, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31596167, "disp_lon": -74.783108, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31596167,-74.783108", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 26, "codigo_tdc": "333740439", "tdc_externo": "333740439", "cliente": "4101867", "nombre": "MARIA DEISY CARVAJAL RODRIGUEZ", "cuenta": "5101867", "medidor": "1042057", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "TV 5 NO 47 - 18", "ciclo": "17", "grupo": "332", "deuda": 149142, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.3162565, "lon": -74.783111, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3162565, "disp_lon": -74.783111, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3162565,-74.783111", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 27, "codigo_tdc": "333766191", "tdc_externo": "333766191", "cliente": "4102515", "nombre": "MARIA RITA CORONADO RUIZ", "cuenta": "5102515", "medidor": "312583", "tipo_tdc": "RECORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 5 CO- Recorte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MZ E CASA 6 V/OLARTE", "ciclo": "17", "grupo": "332", "deuda": 340462, "visita_anterior": "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA (2d)", "tipificacion": "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.31629667, "lon": -74.782705, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.31629667, "disp_lon": -74.782705, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.31629667,-74.782705", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 28, "codigo_tdc": "333740472", "tdc_externo": "333740472", "cliente": "4102528", "nombre": "MARTHA LUCIA SANABRIA ROJAS", "cuenta": "5102528", "medidor": "8419851", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MZ H CASA 3 V OLARTE", "ciclo": "17", "grupo": "332", "deuda": 119629, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "", "desenrutada": false, "blindaje": false, "lat": 4.3162795, "lon": -74.782432, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3162795, "disp_lon": -74.782432, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3162795,-74.782432", "color": "#5D4037", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-AM-08", "tecnico": "LOZANO", "recurso": "Moto", "paso": 29, "codigo_tdc": "333740511", "tdc_externo": "333740511", "cliente": "300034565", "nombre": "EDGAR AMTONIO GARCIA MARTIN", "cuenta": "#N/A", "medidor": "23559011", "tipo_tdc": "CORTE", "estado_tdc": "ASIGNADO", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "GIRARDOT", "barrio": "", "direccion": "MP GIRARDOT MZ A1 LOC ESQUIN A BR EL CEDRO AP 101", "ciclo": "17", "grupo": "332", "deuda": 102869, "visita_anterior": "DEUDA PENDIENTE (1d)", "tipificacion": "DEUDA PENDIENTE", "alerta_gps": "NOVEDAD GPS: Sin coordenada verídica en Maestro (ir por dirección física)", "desenrutada": true, "blindaje": false, "lat": 4.31596167, "lon": -74.786037, "gps_veridico": false, "gps_excluida_ruta": true, "gps_novedad": "NOVEDAD GPS: Sin coordenada verídica en Maestro (ir por dirección física)", "disp_lat": 4.31596167, "disp_lon": -74.786037, "gps_url": "https://www.google.com/maps/search/?api=1&query=MP+GIRARDOT+MZ+A1+LOC+ESQUIN+A+BR+EL+CEDRO+AP+101%2C+GIRARDOT%2C+Cundinamarca%2C+Colombia", "color": "#5D4037", "extreme_outlier": true, "alert_flags": ["NOVEDAD_GPS"], "is_recox": false, "is_alert": true}], "route_chunks": [{"label": "Tramo 1→10", "url": "https://www.google.com/maps/dir/?api=1&origin=4.31806567,-74.789643&destination=4.31662817,-74.787643&waypoints=4.31777033,-74.789401|4.31546167,-74.790153|4.31567567,-74.789573|4.31527667,-74.788717|4.31448517,-74.787796|4.31598983,-74.787397|4.316016,-74.787498|4.31655333,-74.787633"}, {"label": "Tramo 10→19", "url": "https://www.google.com/maps/dir/?api=1&origin=4.31662817,-74.787643&destination=4.31443067,-74.78367&waypoints=4.31659567,-74.787515|4.31641433,-74.7874|4.31652017,-74.787004|4.31653567,-74.786892|4.31535417,-74.786037|4.31567717,-74.784851|4.31485267,-74.784689|4.31402067,-74.784367"}, {"label": "Tramo 19→28", "url": "https://www.google.com/maps/dir/?api=1&origin=4.31443067,-74.78367&destination=4.3162795,-74.782432&waypoints=4.31398233,-74.78352|4.31344083,-74.78296|4.31566833,-74.782591|4.315918,-74.782873|4.3159435,-74.783111|4.31596167,-74.783108|4.3162565,-74.783111|4.31629667,-74.782705"}]};
 
 function fmtCop(v) { return '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 function escHtml(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function getExtCodeVal(o) {
+  const e = String((o && o.tdc_externo) || '').replace(/\.0$/, '').trim();
+  if (e && e.toLowerCase() !== 'nan' && e.toLowerCase() !== 'none' && e !== '0') return e;
+  const t = String((o && o.codigo_tdc) || '').replace(/\.0$/, '').trim();
+  return (t && t.toLowerCase() !== 'nan' && t.toLowerCase() !== 'none') ? t : '';
+}
+function getCuentaVal(o) {
+  const c = String((o && o.cuenta) || '').replace(/\.0$/, '').trim();
+  if (!c || c === '-' || c === '0' || c.toLowerCase() === 'nan' || c.toLowerCase() === 'none') return '';
+  return c;
+}
 function isDoneVal(v) { return !!(v && (v === true || v.ok)); }
+let _doneFxTimer = null;
+window.showDoneCelebration = function(paso, doneCnt, totalCnt) {
+  try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate([24, 30, 50]); } catch (e) {}
+  const prev = document.getElementById('doneFxOverlay');
+  if (prev && prev.parentNode) prev.parentNode.removeChild(prev);
+  clearTimeout(_doneFxTimer);
+
+  const tot = Math.max(1, totalCnt || 1);
+  const doneN = Math.max(1, Math.min(tot, doneCnt || 1));
+  const prevPct = Math.round(((doneN - 1) / tot) * 100);
+  const nextPct = Math.round((doneN / tot) * 100);
+  const rem = tot - doneN;
+
+  let ico = '✓';
+  let title = '¡PASO #' + paso + ' REALIZADO!';
+  let msg = '¡Una menos! Excelente ritmo hoy 💪';
+  if (doneN === tot) {
+    ico = '🏆';
+    title = '¡RUTA 100% COMPLETADA!';
+    msg = '¡Campeón! Todas las paradas del día coronadas 🔥';
+  } else if (rem > 0 && rem <= 3) {
+    ico = '🏁';
+    msg = '¡Últimas ' + rem + ' parada' + (rem === 1 ? '' : 's') + '! ¡Ya coronas el día!';
+  } else if (doneN === Math.ceil(tot / 2) && tot >= 4) {
+    ico = '🔥';
+    msg = '¡Mitad de ruta lista! Vas volando en esa moto';
+  } else if (doneN === 1) {
+    ico = '🚀';
+    msg = '¡Primera del día coronada! Arrancamos con toda';
+  } else {
+    const frases = [
+      '¡Coronada! 🚀 ¡A por la siguiente!',
+      '¡Eso es! 🔥 ¡Sumando avance firme!',
+      '¡Brutal! ⚡ ¡Imparable en esa moto!',
+      '¡Bien hecha! 🎯 ¡Sigue sumando!',
+      '¡Excelente! 💪 ¡Cada parada cuenta!',
+      '¡De una! 🏍️ ¡Buen ritmo de ruta!'
+    ];
+    msg = frases[doneN % frases.length];
+  }
+
+  const ov = document.createElement('div');
+  ov.id = 'doneFxOverlay';
+  ov.className = 'done-fx-overlay';
+  const colors = ['#4ade80', '#facc15', '#38bdf8', '#22c55e', '#fb923c', '#fde047'];
+  let sparks = '';
+  for (let i = 0; i < 14; i++) {
+    const ang = (i / 14) * Math.PI * 2;
+    const dist = 78 + (i % 3) * 26;
+    const tx = Math.round(Math.cos(ang) * dist) + 'px';
+    const ty = Math.round(Math.sin(ang) * dist) + 'px';
+    const rot = ((i * 53) % 360) + 'deg';
+    sparks += `<span class="done-fx-spark" style="background:${colors[i % colors.length]};--tx:${tx};--ty:${ty};--rot:${rot}"></span>`;
+  }
+  ov.innerHTML = `
+    <div class="done-fx-burst">
+      <div class="done-fx-ring"></div>
+      <div class="done-fx-ring r2"></div>
+      ${sparks}
+      <div class="done-fx-card">
+        <div class="done-fx-ico">${ico}</div>
+        <div class="done-fx-title">${escHtml(title)}</div>
+        <div class="done-fx-msg">${escHtml(msg)}</div>
+        <div class="done-fx-prog">
+          <div class="done-fx-bar"><div class="done-fx-fill" id="doneFxFill" style="width:${prevPct}%"></div></div>
+          <div class="done-fx-cnt">${doneN}/${tot} · ${nextPct}%</div>
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(ov);
+  requestAnimationFrame(() => {
+    const f = document.getElementById('doneFxFill');
+    if (f) f.style.width = nextPct + '%';
+  });
+  _doneFxTimer = setTimeout(() => {
+    const cur = document.getElementById('doneFxOverlay');
+    if (cur && cur.parentNode) cur.parentNode.removeChild(cur);
+  }, 1320);
+};
 function doneTimeOf(v) { return (v && typeof v === 'object' && v.at) ? String(v.at) : ''; }
 function fmtTimeHHMM(d) {
   const dt = d || new Date();
@@ -1091,6 +1371,8 @@ function buildPopupHtml(o, allowDone, doneVal) {
   const st = orderMetaView(o, doneVal);
   const doneTag = st.done ? (' · ✓ VISITADA' + (st.doneAt ? (' ' + st.doneAt) : ' OK')) : '';
   const warnBox = st.warnTxt ? `<div class="pop-warn">⚠️ ${escHtml(st.warnTxt)}</div>` : '';
+  const extCod = getExtCodeVal(o);
+  const ctaVal = getCuentaVal(o);
   const navInPageBtn = (allowDone && typeof window.startInPageNavigation === 'function')
     ? `<button class="pop-btn" style="background:#1a73e8" onclick="startInPageNavigation(${o.paso})">▶ Navegar aquí</button>`
     : '';
@@ -1103,15 +1385,18 @@ function buildPopupHtml(o, allowDone, doneVal) {
       <div class="pop-head-sub">${escHtml(o.id_cuadrilla)} · ${escHtml(o.tecnico)} (${escHtml(o.recurso)})</div>
     </div>
     <div class="pop-body">
+      <div class="pop-key-strip ${ctaVal ? 'cols-3' : ''}">
+        <div class="pop-key-box med"><div class="pop-key-lbl">⚡ MEDIDOR</div><div class="pop-key-val">${escHtml(o.medidor)}</div></div>
+        <div class="pop-key-box"><div class="pop-key-lbl">🆔 CLIENTE</div><div class="pop-key-val">${escHtml(o.cliente)}</div></div>
+        ${ctaVal ? `<div class="pop-key-box cta"><div class="pop-key-lbl">🏦 CUENTA</div><div class="pop-key-val">${escHtml(ctaVal)}</div></div>` : ''}
+      </div>
       <table class="pop-grid">
         <tr><td class="pop-lbl">Titular</td><td class="pop-val"><b>${escHtml(o.nombre || 'Sin nombre en maestro')}</b></td></tr>
-        <tr><td class="pop-lbl">N° Cliente</td><td class="pop-val"><b>${escHtml(o.cliente)}</b> <span style="color:#5f6368;font-size:10.5px">(Cta: ${escHtml(o.cuenta)})</span></td></tr>
-        <tr><td class="pop-lbl">Medidor</td><td class="pop-val"><b>${escHtml(o.medidor)}</b></td></tr>
         <tr><td class="pop-lbl">Deuda</td><td class="pop-val deuda">${fmtCop(o.deuda)}</td></tr>
-        <tr><td class="pop-lbl">Tipo de TdC</td><td class="pop-val"><span class="tdc-badge ${st.tagCls}">${escHtml(o.tipo_tdc)}</span><div style="font-size:10.5px;color:#202124;font-weight:700;margin-top:3px">${escHtml(o.ciclo_trabajo)}</div></td></tr>
-        <tr><td class="pop-lbl">Visita Anterior</td><td class="pop-val"><b>${escHtml(o.visita_anterior)}</b><div style="font-size:10px;color:#5f6368;margin-top:2px">${escHtml(o.tipificacion)}</div></td></tr>
-        <tr><td class="pop-lbl">Dirección</td><td class="pop-val"><b>${escHtml(o.direccion)}</b><div style="font-size:10.5px;color:#5f6368">${escHtml(o.barrio)} · ${escHtml(o.municipio)}</div></td></tr>
-        <tr><td class="pop-lbl">TdC / Ruta</td><td class="pop-val" style="font-size:11px"><span class="tdc-code-pill">TdC ${escHtml(o.codigo_tdc)}</span> · <b>Ciclo ${escHtml(o.ciclo)} · Gpo ${escHtml(o.grupo)}</b></td></tr>
+        <tr><td class="pop-lbl">Tipo de TdC</td><td class="pop-val"><span class="tdc-badge ${st.tagCls}">${escHtml(o.tipo_tdc)}</span><div style="font-size:10.5px;color:#0f172a;font-weight:800;margin-top:3px">${escHtml(o.ciclo_trabajo)}</div></td></tr>
+        <tr><td class="pop-lbl">Visita Anterior</td><td class="pop-val"><b>${escHtml(o.visita_anterior)}</b><div style="font-size:10.2px;color:#1e293b;font-weight:700;margin-top:2px">${escHtml(o.tipificacion)}</div></td></tr>
+        <tr><td class="pop-lbl">Dirección</td><td class="pop-val"><b>${escHtml(o.direccion)}</b><div style="font-size:10.5px;color:#1e293b;font-weight:700">${escHtml(o.barrio)} · ${escHtml(o.municipio)}</div></td></tr>
+        <tr><td class="pop-lbl">Cód. Externo</td><td class="pop-val" style="font-size:11px"><span class="tdc-code-pill">Cód. Externo ${escHtml(extCod || '-')}</span> · <b>Ciclo ${escHtml(o.ciclo)} · Gpo ${escHtml(o.grupo)}</b></td></tr>
       </table>
       ${warnBox}
       ${doneAction}
@@ -1260,12 +1545,22 @@ function initRotateAndCompass(map, startAuto) {
   const arrow = document.getElementById('compassArrow');
   const chip = document.getElementById('btnAutoRotate');
   let autoRotate = false;
+  let savedAutoRotateForOverview = false;
   let compassBound = false;
   let smoothInited = false;
-  let lastRotateAt = 0;
+  let lastTargetDeg = null;
+  let lastMotionHeading = null;
   let lastGpsHeadingMs = 0;
   let filteredCompassDeg = null;
+  let rotAnimRaf = null;
   window.isAutoRotateActive = () => autoRotate;
+
+  const stopRotAnim = () => {
+    if (rotAnimRaf !== null) {
+      cancelAnimationFrame(rotAnimRaf);
+      rotAnimRaf = null;
+    }
+  };
 
   const updateNeedle = () => {
     if (!arrow || typeof map.getBearing !== 'function') return;
@@ -1280,21 +1575,60 @@ function initRotateAndCompass(map, startAuto) {
       chip.classList.toggle('auto-rot-on', autoRotate);
       chip.textContent = autoRotate ? '🧭 AUTO GIRO: ON' : '🧭 ACTIVAR AUTO GIRO';
     }
+    const miniRot = document.getElementById('btnMiniAutoRot');
+    if (miniRot) {
+      miniRot.classList.toggle('rot-on', autoRotate);
+      miniRot.textContent = autoRotate ? '🧭 ON' : '🧭 OFF';
+    }
   };
 
-  const smoothRotateToHeading = (headingDeg) => {
+  const animateBearingTo = (targetBearingDeg, immediate) => {
+    if (!autoRotate || typeof map.setBearing !== 'function' || !isFinite(targetBearingDeg)) return;
+    const target = ((targetBearingDeg % 360) + 360) % 360;
+    const cur = ((map.getBearing() || 0) % 360 + 360) % 360;
+    const delta = ((target - cur + 540) % 360) - 180;
+    if (Math.abs(delta) < 1.2) {
+      smoothInited = true;
+      return;
+    }
+    if (immediate) {
+      stopRotAnim();
+      smoothInited = true;
+      map.setBearing(target);
+      if (window._syncNavCamOnFrame) window._syncNavCamOnFrame();
+      return;
+    }
+    stopRotAnim();
+    smoothInited = true;
+    const dur = Math.min(680, Math.max(240, Math.round(Math.abs(delta) * 6.5)));
+    const startTs = performance.now();
+    const step = (now) => {
+      if (!autoRotate) { rotAnimRaf = null; return; }
+      const t = Math.min(1, (now - startTs) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = ((cur + delta * eased) % 360 + 360) % 360;
+      map.setBearing(val);
+      if (window._syncNavCamOnFrame) window._syncNavCamOnFrame();
+      if (t < 1) {
+        rotAnimRaf = requestAnimationFrame(step);
+      } else {
+        rotAnimRaf = null;
+      }
+    };
+    rotAnimRaf = requestAnimationFrame(step);
+  };
+
+  const smoothRotateToHeading = (headingDeg, immediate) => {
     if (!autoRotate || typeof map.setBearing !== 'function' || typeof headingDeg !== 'number' || !isFinite(headingDeg)) return;
-    const now = Date.now();
-    if (smoothInited && now - lastRotateAt < 340) return;
     const target = ((360 - headingDeg) % 360 + 360) % 360;
     const cur = ((map.getBearing() || 0) % 360 + 360) % 360;
-    const diff = ((target - cur + 540) % 360) - 180;
-    if (smoothInited && Math.abs(diff) < 10) return;
-    const rawStep = Math.max(-16, Math.min(16, diff * 0.18));
-    const next = smoothInited ? ((cur + rawStep + 360) % 360) : target;
-    smoothInited = true;
-    lastRotateAt = now;
-    map.setBearing(next);
+    const diffCur = ((target - cur + 540) % 360) - 180;
+    if (!immediate && smoothInited && lastTargetDeg !== null) {
+      const diffLast = Math.abs((((headingDeg - lastTargetDeg + 540) % 360) - 180));
+      if (diffLast < 6 && Math.abs(diffCur) < 7) return;
+    }
+    lastTargetDeg = headingDeg;
+    animateBearingTo(target, !!immediate || !smoothInited);
   };
 
   let didAbsOrient = false;
@@ -1319,24 +1653,24 @@ function initRotateAndCompass(map, startAuto) {
     filteredCompassDeg = (filteredCompassDeg + dC * 0.14 + 360) % 360;
     return filteredCompassDeg;
   };
+  // Moto Heading-Hold: compass updates only the blue direction cone while stopped; map never spins from pocket/handlebar wobble.
   const onDeviceOrientAbs = (e) => {
     const rawH = parseOrientHeading(e);
     if (rawH === null || !isFinite(rawH)) return;
     const h = filterCompass(rawH);
     didAbsOrient = true;
-    if (window._gpsSetHeading) window._gpsSetHeading(h);
-    if (autoRotate && (Date.now() - lastGpsHeadingMs > 4500)) {
-      smoothRotateToHeading(h);
+    if (Date.now() - lastGpsHeadingMs > 3000) {
+      if (window._gpsSetHeading) window._gpsSetHeading(h);
     }
   };
   const onDeviceOrientRel = (e) => {
+    if (e.absolute !== true && typeof e.webkitCompassHeading !== 'number') return;
     if (didAbsOrient && e.absolute !== true && typeof e.webkitCompassHeading !== 'number') return;
     const rawH = parseOrientHeading(e);
     if (rawH === null || !isFinite(rawH)) return;
     const h = filterCompass(rawH);
-    if (window._gpsSetHeading) window._gpsSetHeading(h);
-    if (autoRotate && (Date.now() - lastGpsHeadingMs > 4500)) {
-      smoothRotateToHeading(h);
+    if (Date.now() - lastGpsHeadingMs > 3000) {
+      if (window._gpsSetHeading) window._gpsSetHeading(h);
     }
   };
 
@@ -1352,40 +1686,80 @@ function initRotateAndCompass(map, startAuto) {
     }
   };
 
-  window.feedGpsHeading = function(headingDeg, speedMps) {
+  window.feedGpsHeading = function(headingDeg, speedMps, accMeters, isMotionStep) {
     if (typeof headingDeg !== 'number' || !isFinite(headingDeg) || headingDeg < 0) return;
-    if (window._gpsSetHeading) window._gpsSetHeading(headingDeg);
-    if (autoRotate && (speedMps === null || speedMps === undefined || !isFinite(speedMps) || speedMps >= 1.8)) {
-      lastGpsHeadingMs = Date.now();
-      smoothRotateToHeading(headingDeg);
+    if (typeof accMeters === 'number' && isFinite(accMeters) && accMeters > 55) return;
+    const hasSpd = (typeof speedMps === 'number' && isFinite(speedMps));
+    const isMoving = hasSpd ? (speedMps >= 1.1) : !!isMotionStep;
+    if (isMoving || lastGpsHeadingMs === 0) {
+      if (window._gpsSetHeading) window._gpsSetHeading(headingDeg);
     }
+    if (isMoving) {
+      lastMotionHeading = headingDeg;
+      lastGpsHeadingMs = Date.now();
+      if (autoRotate) {
+        smoothRotateToHeading(headingDeg, false);
+      }
+    }
+  };
+
+  window.suspendAutoRotateForOverview = function() {
+    if (autoRotate) {
+      savedAutoRotateForOverview = true;
+      stopRotAnim();
+      autoRotate = false;
+      updateAutoUi();
+      if (window._updateAutoWakeLock) window._updateAutoWakeLock();
+    }
+    if (typeof map.setBearing === 'function') map.setBearing(0);
+  };
+
+  window.restoreAutoRotateIfSaved = function() {
+    if (!savedAutoRotateForOverview) return;
+    savedAutoRotateForOverview = false;
+    window.setAutoRotate(true, true);
   };
 
   window.setAutoRotate = async function(enable, silent) {
     if (!enable) {
+      stopRotAnim();
       autoRotate = false;
+      if (!silent) savedAutoRotateForOverview = false;
       updateAutoUi();
+      if (window._updateAutoWakeLock) window._updateAutoWakeLock();
       if (!silent) showOfflineToast('✋ Giro libre con 2 dedos (toca 🧭 para volver a rotar solo).', 2600);
       return;
     }
+    savedAutoRotateForOverview = false;
     if (!silent) {
       try {
         if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
           const perm = await DeviceOrientationEvent.requestPermission();
           if (perm !== 'granted') {
-            showOfflineToast('Permiso de brújula no concedido; puedes girar el mapa con 2 dedos.', 3000);
+            showOfflineToast('Permiso de brújula no concedido; la ruta girará al rodar la moto.', 3000);
           }
         }
       } catch (e) {}
     }
     autoRotate = true;
     smoothInited = false;
+    lastTargetDeg = null;
     if (map.compassBearing && map.compassBearing.enabled()) map.compassBearing.disable();
     if (map.touchRotate) map.touchRotate.enable();
     ensureCompassListener();
     updateAutoUi();
-    if (window._onAutoRotateActivated) window._onAutoRotateActivated();
-    if (!silent) showOfflineToast('🧭 Giro + Autocentrado ACTIVO: el mapa rota y centra hacia donde vas.', 3200);
+    if (!silent && window.ensureGpsFollowAndRotate) {
+      window.ensureGpsFollowAndRotate();
+    } else if (window._onAutoRotateActivated) {
+      window._onAutoRotateActivated();
+    }
+    if (lastGpsHeadingMs > 0 && lastMotionHeading !== null && (Date.now() - lastGpsHeadingMs < 180000)) {
+      smoothRotateToHeading(lastMotionHeading, true);
+    } else if (typeof window._alignBearingToActiveRoute === 'function') {
+      window._alignBearingToActiveRoute();
+    }
+    if (window._updateAutoWakeLock) window._updateAutoWakeLock();
+    if (!silent) showOfflineToast('🧭 Auto-giro Moto ACTIVO: endereza la ruta al rodar y no baila al parar.', 3200);
   };
 
   window.toggleAutoRotate = function() {
@@ -1468,10 +1842,39 @@ function initLiveGps(map, autoStart, opts) {
   let watchId = null, userMarker = null, accCircle = null, followMe = false, gpsWanted = false, everFocused = false, userDraggedOffCenter = false;
   let lastHeading = null, lastFix = null, lastCamUserLL = null, lastCamBearing = null, prevMotionLL = null;
   let rotateCenterTimer = null, dragAutoRecenterTimer = null, explicitOverview = false;
+  let dragAnchorLL = null, dragStartedAt = 0, wakeSentinel = null;
   let userPreferredZoom = null, programmaticZoom = false;
   const fab = document.getElementById('gpsFab');
   const sbBtn = document.getElementById('btnGpsSb');
   const recenterEl = document.getElementById('recenterPill');
+
+  window._isGpsFollowActive = () => followMe;
+  window._withProgrammaticZoom = (fn) => {
+    programmaticZoom = true;
+    try { return fn(); } finally { programmaticZoom = false; }
+  };
+  const updateWakeLock = async () => {
+    const wantWake = !document.hidden && (
+      !!window._isNavigatingActive ||
+      (gpsWanted && followMe && typeof window.isAutoRotateActive === 'function' && window.isAutoRotateActive())
+    );
+    try {
+      if (wantWake) {
+        if (!wakeSentinel && navigator.wakeLock && typeof navigator.wakeLock.request === 'function') {
+          wakeSentinel = await navigator.wakeLock.request('screen');
+          if (wakeSentinel) {
+            wakeSentinel.addEventListener('release', () => { wakeSentinel = null; });
+          }
+        }
+      } else if (wakeSentinel) {
+        const s = wakeSentinel;
+        wakeSentinel = null;
+        await s.release();
+      }
+    } catch (e) { wakeSentinel = null; }
+  };
+  window._updateAutoWakeLock = updateWakeLock;
+
   const syncRecenter = () => {
     if (!window._isNavigatingActive && !gpsWanted) userDraggedOffCenter = false;
     if (!recenterEl) return;
@@ -1519,12 +1922,23 @@ function initLiveGps(map, autoStart, opts) {
   const computeNavCameraCenter = (ll, targetZ) => {
     const lat = Array.isArray(ll) ? ll[0] : ll.lat;
     const lon = Array.isArray(ll) ? ll[1] : ll.lng;
-    if (!window._isNavigatingActive) return [lat, lon];
+    const autoOn = (typeof window.isAutoRotateActive === 'function' && window.isAutoRotateActive());
+    if (!window._isNavigatingActive && !(followMe && autoOn)) return [lat, lon];
     const mapB = (typeof map.getBearing === 'function') ? (map.getBearing() || 0) : 0;
     const upDeg = ((360 - mapB) % 360 + 360) % 360;
     const rad = upDeg * Math.PI / 180;
     const hPx = (map.getSize && map.getSize().y) ? map.getSize().y : 720;
-    const pxAhead = Math.min(180, Math.max(75, Math.round(hPx * 0.17)));
+    const topEl = document.getElementById('gmapsTopWrap') || document.querySelector('.gmaps-top-wrap');
+    const sheetEl = document.getElementById('gmapsSheet');
+    const wrapEl = document.querySelector('.map-wrap');
+    const topH = topEl ? Math.min(250, topEl.offsetHeight + 10) : 115;
+    const sheetOpen = sheetEl && wrapEl && !wrapEl.classList.contains('sheet-is-closed');
+    const sheetH = sheetOpen ? Math.min(Math.round(hPx * 0.48), sheetEl.offsetHeight || 0) : 0;
+    const visibleH = Math.max(180, hPx - topH - sheetH);
+    const botMargin = sheetH > 0 ? Math.max(50, Math.round(visibleH * 0.18)) : Math.max(64, Math.round(visibleH * 0.22));
+    const desiredDotY = Math.max(topH + Math.round(visibleH * 0.34), (hPx - sheetH) - botMargin);
+    const rawAhead = Math.round(desiredDotY - (hPx / 2));
+    const pxAhead = Math.min(185, Math.max(48, window._isNavigatingActive ? rawAhead : Math.round(rawAhead * 0.78)));
     const mPerPx = (156543.03392 * Math.cos(lat * Math.PI / 180)) / Math.pow(2, targetZ);
     const distAheadM = pxAhead * mPerPx;
     const dLat = (distAheadM * Math.cos(rad)) / 111320;
@@ -1550,12 +1964,18 @@ function initLiveGps(map, autoStart, opts) {
       programmaticZoom = false;
     }
   };
+  window._syncNavCamOnFrame = () => {
+    if (!followMe || !userMarker) return;
+    const autoOn = (typeof window.isAutoRotateActive === 'function' && window.isAutoRotateActive());
+    if (!window._isNavigatingActive && !autoOn) return;
+    snapCameraToUser(userMarker.getLatLng(), false, false);
+  };
   const centerMapOnUser = (ll) => {
-    if (!lastCamUserLL || haversineMeters(lastCamUserLL[0], lastCamUserLL[1], ll[0], ll[1]) >= 6) {
+    if (!lastCamUserLL || haversineMeters(lastCamUserLL[0], lastCamUserLL[1], ll[0], ll[1]) >= 5) {
       snapCameraToUser(ll, false, false);
     }
   };
-  // Re-center ahead automatically whenever the phone/map rotates in place (> 8 deg)
+  // Re-center ahead automatically after manual map rotation in place (> 8 deg)
   map.on('rotate', () => {
     if (!followMe || !userMarker || !window._isNavigatingActive) return;
     const curB = (typeof map.getBearing === 'function') ? (map.getBearing() || 0) : 0;
@@ -1588,15 +2008,16 @@ function initLiveGps(map, autoStart, opts) {
         const ll = [pos.coords.latitude, pos.coords.longitude];
         const acc = Math.min(pos.coords.accuracy || 25, 250);
         lastFix = { lat: pos.coords.latitude, lon: pos.coords.longitude, acc, heading: pos.coords.heading, speed: pos.coords.speed };
+        const dispFromPrev = prevMotionLL ? haversineMeters(prevMotionLL[0], prevMotionLL[1], ll[0], ll[1]) : 0;
         if (typeof pos.coords.heading === 'number' && isFinite(pos.coords.heading) && pos.coords.heading >= 0) {
-          if (window.feedGpsHeading) window.feedGpsHeading(pos.coords.heading, pos.coords.speed);
+          if (window.feedGpsHeading) window.feedGpsHeading(pos.coords.heading, pos.coords.speed, acc, dispFromPrev >= 5);
           else lastHeading = pos.coords.heading;
-        } else if (prevMotionLL && haversineMeters(prevMotionLL[0], prevMotionLL[1], ll[0], ll[1]) >= 4) {
+        } else if (prevMotionLL && dispFromPrev >= 5 && acc <= 55) {
           const moveBrg = bearingDeg(prevMotionLL[0], prevMotionLL[1], ll[0], ll[1]);
-          if (window.feedGpsHeading) window.feedGpsHeading(moveBrg, (typeof pos.coords.speed === 'number' && isFinite(pos.coords.speed)) ? pos.coords.speed : 1.5);
+          if (window.feedGpsHeading) window.feedGpsHeading(moveBrg, (typeof pos.coords.speed === 'number' && isFinite(pos.coords.speed)) ? pos.coords.speed : null, acc, true);
           else lastHeading = moveBrg;
         }
-        if (!prevMotionLL || haversineMeters(prevMotionLL[0], prevMotionLL[1], ll[0], ll[1]) >= 4) {
+        if (!prevMotionLL || (dispFromPrev >= 5 && acc <= 55)) {
           prevMotionLL = ll;
         }
         if (!userMarker) {
@@ -1607,16 +2028,34 @@ function initLiveGps(map, autoStart, opts) {
           accCircle.setLatLng(ll).setRadius(acc);
         }
         updateCone();
+        // Auto-resume follow as soon as motorcycle starts moving again after a stop-and-look drag
+        const canAutoFollowBack = !followMe && !explicitOverview && userDraggedOffCenter &&
+          (Date.now() - dragStartedAt >= 2500) &&
+          (window._isNavigatingActive || (gpsWanted && everFocused && typeof window.isAutoRotateActive === 'function' && window.isAutoRotateActive()));
+        if (canAutoFollowBack) {
+          const spd = (typeof pos.coords.speed === 'number' && isFinite(pos.coords.speed)) ? pos.coords.speed : 0;
+          const movedSinceDrag = (dragAnchorLL && acc <= 45) ? haversineMeters(dragAnchorLL[0], dragAnchorLL[1], ll[0], ll[1]) : 0;
+          if (spd >= 2.2 || movedSinceDrag >= 18) {
+            clearTimeout(dragAutoRecenterTimer);
+            followMe = true;
+            userDraggedOffCenter = false;
+            dragAnchorLL = null;
+            syncRecenter();
+            snapCameraToUser(ll, false, false);
+            updateWakeLock();
+            showOfflineToast('🏍️ En marcha · Vista re-centrada en tu ruta', 1800);
+          }
+        }
         if (followMe) centerMapOnUser(ll);
         if (opts && typeof opts.onFix === 'function') {
           opts.onFix(pos.coords.latitude, pos.coords.longitude, acc, pos.coords.heading, pos.coords.speed);
         }
       },
       (err) => {
-        gpsWanted = false; stopWatchOnly(); followMe = false; setUi(false);
+        gpsWanted = false; stopWatchOnly(); followMe = false; setUi(false); updateWakeLock();
         if (!silentErr) showOfflineToast('📍 Activa el GPS del celular y permite ubicación en Chrome para verte en vivo.', 3400);
       },
-      { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
+      { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 }
     );
   };
   window.snapNavCameraBearing = function() {
@@ -1629,14 +2068,18 @@ function initLiveGps(map, autoStart, opts) {
       followMe = true;
       everFocused = true;
       userDraggedOffCenter = false;
+      dragAnchorLL = null;
       syncRecenter();
       if (userMarker) snapCameraToUser(userMarker.getLatLng(), false);
+      updateWakeLock();
     }
   };
   window.pauseGpsFollowForOverview = function() {
     clearTimeout(dragAutoRecenterTimer);
     explicitOverview = true;
     followMe = false;
+    dragAnchorLL = null;
+    updateWakeLock();
     if (window._isNavigatingActive || (gpsWanted && everFocused)) {
       userDraggedOffCenter = true;
       syncRecenter();
@@ -1650,9 +2093,11 @@ function initLiveGps(map, autoStart, opts) {
     followMe = true;
     everFocused = true;
     userDraggedOffCenter = false;
+    dragAnchorLL = null;
     setUi(true);
     if (userMarker) snapCameraToUser(userMarker.getLatLng(), true, true);
     startWatch(true);
+    updateWakeLock();
     return true;
   };
   window.recenterNavigation = function() {
@@ -1663,9 +2108,15 @@ function initLiveGps(map, autoStart, opts) {
     followMe = true;
     everFocused = true;
     userDraggedOffCenter = false;
+    dragAnchorLL = null;
+    if (typeof window._resetDestPreviewState === 'function') window._resetDestPreviewState();
+    if (typeof window.restoreAutoRotateIfSaved === 'function') window.restoreAutoRotateIfSaved();
     setUi(true);
     if (userMarker) {
       snapCameraToUser(userMarker.getLatLng(), true, true);
+      if (typeof window.isAutoRotateActive === 'function' && window.isAutoRotateActive() && typeof window._alignBearingToActiveRoute === 'function') {
+        window._alignBearingToActiveRoute();
+      }
       showOfflineToast((window.isAutoRotateActive && window.isAutoRotateActive()) ? '⌖ Centrado con auto-giro activo.' : '⌖ Vista centrada en tu ubicación.', 2000);
     } else if (opts && typeof opts.getNavFallbackLatLng === 'function' && opts.getNavFallbackLatLng()) {
       const fb = opts.getNavFallbackLatLng();
@@ -1677,18 +2128,24 @@ function initLiveGps(map, autoStart, opts) {
       startWatch(false);
       showOfflineToast('📍 Centrando tu ubicación GPS...', 2000);
     }
+    updateWakeLock();
   };
   // Auto-pause GPS whenever phone screen locks or technician switches apps (saves battery!)
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       stopWatchOnly();
+      updateWakeLock();
     } else if (gpsWanted) {
       startWatch(true);
+      updateWakeLock();
     }
   });
   map.on('dragstart', () => {
     followMe = false;
+    dragStartedAt = Date.now();
+    dragAnchorLL = lastFix ? [lastFix.lat, lastFix.lon] : null;
     clearTimeout(dragAutoRecenterTimer);
+    updateWakeLock();
     if (window._isNavigatingActive || (gpsWanted && everFocused)) {
       userDraggedOffCenter = true;
       syncRecenter();
@@ -1697,10 +2154,12 @@ function initLiveGps(map, autoStart, opts) {
           if (window._isNavigatingActive && !explicitOverview && !followMe) {
             followMe = true;
             userDraggedOffCenter = false;
+            dragAnchorLL = null;
             syncRecenter();
             if (userMarker) snapCameraToUser(userMarker.getLatLng(), false);
+            updateWakeLock();
           }
-        }, 8000);
+        }, 18000);
       }
     }
   });
@@ -1711,10 +2170,12 @@ function initLiveGps(map, autoStart, opts) {
       followMe = false;
       everFocused = false;
       userDraggedOffCenter = false;
+      dragAnchorLL = null;
       stopWatchOnly();
       if (userMarker) { map.removeLayer(userMarker); userMarker = null; }
       if (accCircle) { map.removeLayer(accCircle); accCircle = null; }
       setUi(false);
+      updateWakeLock();
       showOfflineToast('🔋 GPS apagado para ahorrar batería.');
       return;
     }
@@ -1762,7 +2223,55 @@ function initTopSearch(onFilter, onEnter) {
 // =====================================================================
 // OFFLINE MODE ("Guardar sin datos") — Service Worker + Tile Cache
 // =====================================================================
-const OFFLINE_CACHE = 'deltec-scr-girardot-offline-v6';
+const OFFLINE_CACHE = 'deltec-scr-girardot-offline-v10';
+function syncOfflineMiniBtn(saved) {
+  const mp = document.getElementById('btnMiniOffline');
+  if (!mp) return;
+  mp.classList.toggle('saved', !!saved);
+  mp.textContent = saved ? '✅ Sin datos OK' : '📥 Sin datos';
+}
+window.syncTopLayerControlPos = function() {
+  const topEl = document.getElementById('gmapsTopWrap') || document.querySelector('.gmaps-top-wrap');
+  const ctrl = document.querySelector('.leaflet-top.leaflet-right');
+  if (!ctrl) return;
+  if (!topEl) { ctrl.style.top = ''; return; }
+  const mapEl = document.getElementById('map');
+  const mapW = mapEl ? mapEl.offsetWidth : window.innerWidth;
+  if (mapW > 640 && topEl.offsetWidth + 72 < mapW) {
+    ctrl.style.top = '10px';
+    return;
+  }
+  const topPx = Math.max(54, (topEl.offsetTop || 8) + (topEl.offsetHeight || 56) + 8);
+  ctrl.style.top = topPx + 'px';
+};
+window.toggleTopMenuCollapse = function(forceRetract) {
+  const topWrap = document.getElementById('gmapsTopWrap') || document.querySelector('.gmaps-top-wrap');
+  const mapWrap = document.querySelector('.map-wrap');
+  const btn = document.getElementById('btnToggleTopMenu');
+  if (!topWrap) return;
+  const nextRetract = (typeof forceRetract === 'boolean') ? forceRetract : !topWrap.classList.contains('top-retracted');
+  topWrap.classList.toggle('top-retracted', nextRetract);
+  if (mapWrap) mapWrap.classList.toggle('top-retracted', nextRetract);
+  if (btn) {
+    btn.textContent = nextRetract ? '🔽 VER MENÚ' : '🔼 OCULTAR MENÚ';
+    btn.title = nextRetract ? 'Expandir todo el menú superior' : 'Ocultar botones superiores para ver mejor el mapa';
+  }
+  requestAnimationFrame(() => {
+    if (window.syncTopLayerControlPos) window.syncTopLayerControlPos();
+    if (window._syncNavCamOnFrame) window._syncNavCamOnFrame();
+  });
+};
+function bindTopAndSheetObservers() {
+  if (window._topObsBound) return;
+  window._topObsBound = true;
+  const topEl = document.getElementById('gmapsTopWrap') || document.querySelector('.gmaps-top-wrap');
+  if (typeof ResizeObserver !== 'undefined' && topEl) {
+    new ResizeObserver(() => window.syncTopLayerControlPos()).observe(topEl);
+  }
+  window.addEventListener('resize', () => window.syncTopLayerControlPos());
+  requestAnimationFrame(() => window.syncTopLayerControlPos());
+}
+setTimeout(bindTopAndSheetObservers, 40);
 function showOfflineToast(msg, ms) {
   const t = document.getElementById('offlineToast');
   if (!t) return;
@@ -1823,10 +2332,13 @@ function collectOfflineTileUrls(orders) {
 function initOfflineSupport() {
   const btn = document.getElementById('btnOffline');
   const savedKey = 'deltec_girardot_offline_ok_' + window.location.pathname;
-  if (btn && localStorage.getItem(savedKey)) {
+  const isSaved = !!localStorage.getItem(savedKey);
+  if (btn && isSaved) {
     btn.classList.add('saved');
-    btn.textContent = '✅ MAPA GUARDADO SIN CONEXIÓN';
+    btn.textContent = '✅ GUARDADO SIN DATOS';
   }
+  syncOfflineMiniBtn(isSaved);
+  bindTopAndSheetObservers();
   if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').then(r => { if (r && r.update) r.update(); }).catch(() => {});
   }
@@ -1896,22 +2408,29 @@ async function saveMapOffline(orders) {
     if (btn) {
       btn.disabled = false;
       btn.classList.add('saved');
-      btn.textContent = '✅ MAPA GUARDADO SIN CONEXIÓN';
+      btn.textContent = '✅ GUARDADO SIN DATOS';
     }
+    syncOfflineMiniBtn(true);
+    if (window.syncTopLayerControlPos) window.syncTopLayerControlPos();
     showOfflineToast(`✅ Mapa guardado (${tiles.length} zonas de calles). Puedes usarlo sin señal; tu avance se guarda automático.`, 6000);
   } catch (err) {
-    if (btn) { btn.disabled = false; btn.textContent = '💾 GUARDAR MAPA PARA VER SIN CONEXIÓN'; }
+    if (btn) { btn.disabled = false; btn.textContent = '📥 GUARDAR PARA VER SIN DATOS'; }
+    syncOfflineMiniBtn(false);
     alert('No se pudo guardar sin internet: ' + err.message);
   }
 }
 
 function panMarkerForSheet(map, lat, lon, zoom) {
   const z = zoom || 17;
-  map.setView([lat, lon], z, { animate: false });
-  if (window.innerWidth <= 720) {
-    const offY = Math.round((map.getSize().y || 800) * 0.21);
-    map.panBy([0, offY], { animate: false });
-  }
+  const run = () => {
+    map.setView([lat, lon], z, { animate: false });
+    if (window.innerWidth <= 720) {
+      const offY = Math.round((map.getSize().y || 800) * 0.21);
+      map.panBy([0, offY], { animate: false });
+    }
+  };
+  if (typeof window._withProgrammaticZoom === 'function') window._withProgrammaticZoom(run);
+  else run();
 }
 
 function attachMarkerInteraction(m, onMobileSelect) {
@@ -1943,7 +2462,7 @@ function initMobileSheet(cfg) {
     const legEl = document.getElementById('legendBox');
     const tstEl = document.getElementById('offlineToast');
     const recEl = document.getElementById('recenterPill');
-    const h = (mode === 'closed') ? 0 : (sheet.offsetHeight || (mode === 'peek' ? 98 : 370));
+    const h = (mode === 'closed') ? 0 : (sheet.offsetHeight || (mode === 'mini' ? 50 : (mode === 'peek' ? 98 : 370)));
     const b = (mode === 'closed' ? 24 : (h + 12));
     if (gpsEl) gpsEl.style.bottom = b + 'px';
     if (cmpEl) cmpEl.style.bottom = (b + 50) + 'px';
@@ -1952,10 +2471,13 @@ function initMobileSheet(cfg) {
     if (tstEl) tstEl.style.bottom = b + 'px';
     if (recEl) recEl.style.bottom = b + 'px';
   };
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => syncFabsToSheet()).observe(sheet);
+  }
 
   const setMode = (newMode) => {
     mode = newMode;
-    wrap.classList.remove('sheet-is-peek', 'sheet-is-half', 'sheet-is-list', 'sheet-is-closed');
+    wrap.classList.remove('sheet-is-mini', 'sheet-is-peek', 'sheet-is-half', 'sheet-is-list', 'sheet-is-closed');
     wrap.classList.add('sheet-is-' + newMode);
     requestAnimationFrame(syncFabsToSheet);
   };
@@ -1980,18 +2502,65 @@ function initMobileSheet(cfg) {
     return `<div class="gms-step-arrows">${prevBtn}${nextBtn}</div>`;
   };
 
+  const renderMini = (ord, isNavActive, isPaused, allOrders, doneMap) => {
+    if (!ord) {
+      const nDone = allOrders ? allOrders.filter(x => isDoneVal((doneMap || {})[x.paso])).length : 0;
+      const tot = allOrders ? allOrders.length : 0;
+      sheet.innerHTML = `
+        <div class="gms-mini-bar" onclick="window._gmsCtrl.expandFromMini()" title="Toca para expandir el menú inferior">
+          <div class="gms-mini-left">
+            <div class="gms-mini-t1" style="color:#137333">✅ Ruta completada (${nDone}/${tot})</div>
+          </div>
+          <div class="gms-mini-acts">
+            <button type="button" class="gms-mini-qbtn" onclick="event.stopPropagation(); window._gmsCtrl.expandList()">📋 Lista</button>
+            <button type="button" class="gms-mini-expand-btn" onclick="event.stopPropagation(); window._gmsCtrl.expandFromMini()">🔼 MENÚ</button>
+          </div>
+        </div>`;
+      requestAnimationFrame(syncFabsToSheet);
+      return;
+    }
+    const ico = isNavActive ? (isPaused ? '⏸️' : '🧭') : '📍';
+    const dirS = ord.direccion || ord.barrio || ('Cliente ' + ord.cliente);
+    const userLL = cfg.getUserLatLng ? cfg.getUserLatLng() : null;
+    const dTag = (userLL && typeof haversineMeters === 'function')
+      ? ` · ${formatDist(haversineMeters(userLL[0], userLL[1], ord.disp_lat, ord.disp_lon))}`
+      : '';
+    const quickAct = (isNavActive && !isPaused)
+      ? `<button type="button" class="gms-mini-qbtn" onclick="event.stopPropagation(); if(typeof openProgressModal==='function'){openProgressModal('all', ${ord.paso});}else{window._gmsCtrl.markOrder(${ord.paso}, true);}" title="Marcar Paso #${ord.paso} realizada">✅ OK</button>`
+      : `<button type="button" class="gms-mini-qbtn nav" onclick="event.stopPropagation(); window._gmsCtrl.navigateOrder(${ord.paso})" title="Iniciar ruta al Paso #${ord.paso}">▶ IR</button>`;
+    sheet.innerHTML = `
+      <div class="gms-mini-bar" onclick="window._gmsCtrl.expandFromMini()" title="Toca para expandir el menú inferior">
+        <div class="gms-mini-left">
+          <div class="gms-mini-t1">
+            <span>${ico} <b>#${ord.paso}</b> · ${escHtml(dirS)}</span>
+          </div>
+          <div class="gms-mini-t2">${escHtml(ord.cliente)}${ord.nombre ? (' · ' + escHtml(ord.nombre)) : ''}${dTag} · <span class="gms-mini-deuda">${fmtCop(ord.deuda)}</span></div>
+        </div>
+        <div class="gms-mini-acts">
+          ${quickAct}
+          <button type="button" class="gms-mini-expand-btn" onclick="event.stopPropagation(); window._gmsCtrl.expandFromMini()" title="Expandir botones del paso">🔼 MENÚ</button>
+        </div>
+      </div>`;
+    requestAnimationFrame(syncFabsToSheet);
+  };
+
   const renderNavPeek = (navO, isPaused) => {
     const nom = navO.nombre ? (' · ' + navO.nombre) : '';
     const isRecox = (navO.tipo_tdc || '').toUpperCase().includes('RECONEX');
     const tipoShort = navO.tipo_tdc || (isRecox ? 'Reconexión' : 'Corte');
-    const tdcPill = `<span class="tdc-badge ${isRecox ? 'recox' : 'corte'}">${escHtml(tipoShort)}</span>${navO.codigo_tdc ? (' <span class="tdc-code-pill">TdC ' + escHtml(navO.codigo_tdc) + '</span>') : ''}`;
+    const extNav = getExtCodeVal(navO);
+    const tdcPill = `<span class="tdc-badge ${isRecox ? 'recox' : 'corte'}">${escHtml(tipoShort)}</span>${extNav ? (' <span class="tdc-code-pill">Cód. Ext. ' + escHtml(extNav) + '</span>') : ''}`;
     const titlePrefix = isPaused ? '⏸️ Guardada' : '🧭 En ruta';
     const titleCol = isPaused ? '#1967d2' : '#0f9d58';
     const pausedActions = isPaused
       ? `<div class="gms-peek-acts2"><button class="gms-mini-pill primary" style="flex:1;font-weight:900" onclick="window._gmsCtrl.navigateOrder(${navO.paso})" title="Retomar navegación en curso">▶ RETOMAR</button><button class="gms-mini-pill" style="flex:1.2;background:#111827;color:#fff;border:1.5px solid #fbbc04;font-weight:900" onclick="openTargetInGoogleMapsApp(${navO.paso})" title="Prefiero navegar en Google Maps">🗺️ GOOGLE MAPS</button><button class="gms-mini-pill" onclick="if(typeof clearSavedNavigation==='function')clearSavedNavigation()" title="Quitar navegación guardada">✕</button></div>`
       : '';
     sheet.innerHTML = `
-      <div class="gms-handle-bar" onclick="window._gmsCtrl.openOrder(${navO.paso})"><div class="gms-handle-pill"></div></div>
+      <div class="gms-handle-bar" onclick="window._gmsCtrl.openOrder(${navO.paso})" title="Ver ficha completa o Ocultar">
+        <span class="gms-handle-hint">▲ Ficha #${navO.paso}</span>
+        <div class="gms-handle-pill"></div>
+        <button type="button" class="gms-retract-pill" onclick="event.stopPropagation(); window._gmsCtrl.retractToMini()" title="Ocultar menú inferior">🔽 Ocultar</button>
+      </div>
       <div class="gms-peek-box" style="background:#f8fbff">
         <div class="gms-peek-r1" onclick="window._gmsCtrl.openOrder(${navO.paso})" style="cursor:pointer">
           <div class="gms-peek-title" style="color:${titleCol}">${titlePrefix} · #${navO.paso} · ${escHtml(navO.cliente)}${escHtml(nom)}</div>
@@ -2023,8 +2592,12 @@ function initMobileSheet(cfg) {
 
   const renderPeek = (nextOrder, allOrders, doneMap) => {
     const activeNav = cfg.getActiveNavOrder ? cfg.getActiveNavOrder() : null;
+    const paused = activeNav && cfg.isNavPaused ? !!cfg.isNavPaused() : false;
+    if (mode === 'mini') {
+      renderMini(activeNav || nextOrder, !!activeNav, paused, allOrders, doneMap);
+      return;
+    }
     if (activeNav) {
-      const paused = cfg.isNavPaused ? !!cfg.isNavPaused() : false;
       renderNavPeek(activeNav, paused);
       return;
     }
@@ -2032,7 +2605,11 @@ function initMobileSheet(cfg) {
       const nDone = allOrders ? allOrders.filter(x => isDoneVal((doneMap || {})[x.paso])).length : 0;
       const tot = allOrders ? allOrders.length : 0;
       sheet.innerHTML = `
-        <div class="gms-handle-bar" onclick="window._gmsCtrl.expandList()"><div class="gms-handle-pill"></div></div>
+        <div class="gms-handle-bar" onclick="window._gmsCtrl.expandList()">
+          <span class="gms-handle-hint">📋 Lista</span>
+          <div class="gms-handle-pill"></div>
+          <button type="button" class="gms-retract-pill" onclick="event.stopPropagation(); window._gmsCtrl.retractToMini()" title="Ocultar menú inferior">🔽 Ocultar</button>
+        </div>
         <div class="gms-peek-box">
           <div class="gms-peek-r1">
             <div class="gms-peek-title" style="color:#137333">✅ ¡Ruta completada! (${nDone}/${tot} visitadas)</div>
@@ -2051,7 +2628,8 @@ function initMobileSheet(cfg) {
     const nom = nextOrder.nombre ? (' · ' + nextOrder.nombre) : '';
     const isRecox = (nextOrder.tipo_tdc || '').toUpperCase().includes('RECONEX');
     const tipoShort = nextOrder.tipo_tdc || (isRecox ? 'Reconexión' : 'Corte');
-    const tdcPill = `<span class="tdc-badge ${isRecox ? 'recox' : 'corte'}">${escHtml(tipoShort)}</span>${nextOrder.codigo_tdc ? (' <span class="tdc-code-pill">TdC ' + escHtml(nextOrder.codigo_tdc) + '</span>') : ''}`;
+    const extPeek = getExtCodeVal(nextOrder);
+    const tdcPill = `<span class="tdc-badge ${isRecox ? 'recox' : 'corte'}">${escHtml(tipoShort)}</span>${extPeek ? (' <span class="tdc-code-pill">Cód. Ext. ' + escHtml(extPeek) + '</span>') : ''}`;
     const userLL = cfg.getUserLatLng ? cfg.getUserLatLng() : null;
     const distTag = (userLL && typeof haversineMeters === 'function')
       ? `<span class="dist-near-tag">📍 ${formatDist(haversineMeters(userLL[0], userLL[1], nextOrder.disp_lat, nextOrder.disp_lon))}</span>`
@@ -2061,7 +2639,11 @@ function initMobileSheet(cfg) {
       ? `<button type="button" id="btnSheetStartNav" class="gms-big-start-btn" onclick="window._gmsCtrl.navigateOrder(${nextOrder.paso})" title="Iniciar navegación tipo Google Maps">▶ INICIAR #${nextOrder.paso}</button>`
       : '';
     sheet.innerHTML = `
-      <div class="gms-handle-bar" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})"><div class="gms-handle-pill"></div></div>
+      <div class="gms-handle-bar" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" title="Ver ficha completa o Ocultar">
+        <span class="gms-handle-hint">▲ Ficha #${nextOrder.paso}</span>
+        <div class="gms-handle-pill"></div>
+        <button type="button" class="gms-retract-pill" onclick="event.stopPropagation(); window._gmsCtrl.retractToMini()" title="Ocultar menú inferior">🔽 Ocultar</button>
+      </div>
       <div class="gms-peek-box">
         <div class="gms-peek-r1" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" style="cursor:pointer">
           <div class="gms-peek-title">#${nextOrder.paso} · ${escHtml(nextOrder.cliente)}${escHtml(nom)}${distTag}</div>
@@ -2123,15 +2705,21 @@ function initMobileSheet(cfg) {
       ? `<div class="gms-sub" style="margin-top:2px">👷 <b>${escHtml(o.id_cuadrilla)}</b> · ${escHtml(o.tecnico)} (${escHtml(o.recurso)})</div>`
       : '';
     const doneBadgeTxt = isDone ? (' ✓ ' + (doneAt || 'OK')) : '';
+    const extCod = getExtCodeVal(o);
+    const ctaVal = getCuentaVal(o);
 
     sheet.innerHTML = `
-      <div class="gms-handle-bar" onclick="${closeAction}" title="Minimizar ficha"><div class="gms-handle-pill"></div></div>
+      <div class="gms-handle-bar" onclick="${closeAction}" title="Minimizar ficha">
+        <span class="gms-handle-hint">▼ Minimizar</span>
+        <div class="gms-handle-pill"></div>
+        ${cfg.allowDone ? `<button type="button" class="gms-retract-pill" onclick="event.stopPropagation(); window._gmsCtrl.retractToMini()" title="Ocultar menú inferior">🔽 Ocultar</button>` : ''}
+      </div>
       <div class="gms-detail-head">
         <div class="gms-head-left">
           <div class="gms-head-top">
             <span class="gms-step-badge" style="background:${st.headColor}">Paso #${o.paso}${doneBadgeTxt}</span>
             <span class="gms-cli-txt">Cliente ${escHtml(o.cliente)}</span>
-            <span class="gms-cta-txt">(Cta: ${escHtml(o.cuenta)})</span>
+            ${ctaVal ? `<span class="gms-cta-txt">Cta: ${escHtml(ctaVal)}</span>` : ''}
           </div>
           <div class="gms-titular-big">👤 ${escHtml(o.nombre || 'Sin titular en maestro')}</div>
           ${cuadSub}
@@ -2151,31 +2739,42 @@ function initMobileSheet(cfg) {
       </div>
       ${dayRouteBar}
       <div class="gms-body-scroll">
-        ${st.warnTxt ? `<div class="pop-warn" style="margin-bottom:7px;margin-top:0">⚠️ ${escHtml(st.warnTxt)}</div>` : ''}
+        ${st.warnTxt ? `<div class="pop-warn" style="margin-bottom:7px;margin-top:0;border:1.5px solid #d97706;color:#78350f;background:#fef3c7">⚠️ ${escHtml(st.warnTxt)}</div>` : ''}
+        <div class="gms-key-nums ${ctaVal ? 'cols-3' : 'cols-2'}">
+          <div class="gms-key-box med">
+            <div class="gms-key-lbl">⚡ N° MEDIDOR</div>
+            <div class="gms-key-val">${escHtml(o.medidor)}</div>
+          </div>
+          <div class="gms-key-box cli">
+            <div class="gms-key-lbl">🆔 CÓD. CLIENTE</div>
+            <div class="gms-key-val">${escHtml(o.cliente)}</div>
+          </div>
+          ${ctaVal ? `<div class="gms-key-box cta"><div class="gms-key-lbl">🏦 CUENTA</div><div class="gms-key-val">${escHtml(ctaVal)}</div></div>` : ''}
+        </div>
         <div class="gms-info-grid">
-          <div class="gms-info-card">
-            <div class="gms-lbl">Deuda</div>
+          <div class="gms-info-card deuda-hi-card">
+            <div class="gms-lbl" style="color:#7f1d1d">Deuda</div>
             <div class="gms-val deuda">${fmtCop(o.deuda)}</div>
-            <div class="gms-sub">${escHtml(o.ciclo_trabajo)}</div>
+            <div class="gms-sub" style="color:#111827">${escHtml(o.ciclo_trabajo)}</div>
           </div>
           <div class="gms-info-card tdc-hi-card ${st.tagCls}">
-            <div class="gms-lbl" style="color:${st.isRecox ? '#137333' : '#b71c1c'}">Tipo de TdC</div>
+            <div class="gms-lbl" style="color:${st.isRecox ? '#065f46' : '#991b1b'}">Tipo de TdC</div>
             <div class="gms-val"><span class="tdc-badge ${st.tagCls}">${escHtml(o.tipo_tdc)}</span></div>
-            <div class="gms-sub" style="color:#202124;font-weight:700;margin-top:4px">Medidor: <b>${escHtml(o.medidor)}</b></div>
+            <div class="gms-sub" style="color:#000000;font-weight:800;margin-top:4px">${o.estado_tdc ? escHtml(o.estado_tdc) : ('Paso #' + o.paso)}</div>
           </div>
           <div class="gms-info-card full">
             <div class="gms-lbl">Dirección</div>
-            <div class="gms-val">📍 ${escHtml(o.direccion)}</div>
+            <div class="gms-val" style="font-size:13.5px">📍 ${escHtml(o.direccion)}</div>
             <div class="gms-sub">${escHtml(o.barrio)} · ${escHtml(o.municipio)}</div>
           </div>
-          <div class="gms-info-card full" style="${hc === 'alert' ? 'border-color:#f28b82;background:#fce8e6' : (hc === 'pago' ? 'border-color:#81c995;background:#e6f4ea' : '')}">
-            <div class="gms-lbl">Resultado Visita Anterior y Tipificación</div>
-            <div class="gms-val">${escHtml(o.visita_anterior)}</div>
-            <div class="gms-sub">${escHtml(o.tipificacion || 'Sin detalle')}</div>
+          <div class="gms-info-card full" style="${hc === 'alert' ? 'border:2px solid #dc2626;background:#fee2e2' : (hc === 'pago' ? 'border:2px solid #16a34a;background:#dcfce7' : 'border:1.5px solid #475569;background:#ffffff')}">
+            <div class="gms-lbl" style="color:${hc === 'alert' ? '#7f1d1d' : (hc === 'pago' ? '#064e3b' : '#0f172a')}">Resultado Visita Anterior y Tipificación</div>
+            <div class="gms-val" style="color:${hc === 'alert' ? '#7f1d1d' : (hc === 'pago' ? '#064e3b' : '#000000')}">${escHtml(o.visita_anterior)}</div>
+            <div class="gms-sub" style="color:${hc === 'alert' ? '#991b1b' : (hc === 'pago' ? '#065f46' : '#1e293b')}">${escHtml(o.tipificacion || 'Sin detalle')}</div>
           </div>
-          <div class="gms-info-card full" style="background:#f0f4f8;border:1.5px solid #9fb3c8">
-            <div class="gms-lbl" style="color:#102a43">Datos Técnicos TdC / Ruta</div>
-            <div class="gms-val" style="font-size:11.5px;margin-top:3px"><span class="tdc-code-pill">TdC ${escHtml(o.codigo_tdc)}</span> · <b>Ciclo ${escHtml(o.ciclo)} · Grupo ${escHtml(o.grupo)}</b></div>
+          <div class="gms-info-card full ext-hi-card">
+            <div class="gms-lbl" style="color:#0f172a">Código Externo y Ruta</div>
+            <div class="gms-val" style="font-size:12px;margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="tdc-code-pill">Cód. Externo ${escHtml(extCod || '-')}</span> · <b>Ciclo ${escHtml(o.ciclo)} · Grupo ${escHtml(o.grupo)}</b></div>
           </div>
         </div>
       </div>`;
@@ -2214,6 +2813,7 @@ function initMobileSheet(cfg) {
         ? `<span class="dist-near-tag">${listFilter === 'nearest' && idxOrd === 0 ? '⭐ ' : '📍 '}${formatDist(dM)}</span>`
         : '';
       const hc = histClass(o);
+      const extLst = getExtCodeVal(o);
       const bCol = (o.desenrutada || o.extreme_outlier) ? '#f9a825' : (o.is_recox ? '#188038' : o.color);
       return `
         <div class="stop-card ${isDone ? 'done' : ''} ${(o.desenrutada || o.extreme_outlier) ? 'warn' : ''}" style="border-left-color:${bCol}" onclick="window._gmsCtrl.pickFromSheet('${escHtml(o.id_cuadrilla)}', ${o.paso})">
@@ -2221,7 +2821,7 @@ function initMobileSheet(cfg) {
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <input type="checkbox" ${isDone ? 'checked' : ''} onclick="event.stopPropagation(); window._gmsCtrl.markOrder(${o.paso}, this.checked)"/>
               <span class="stop-num ${o.is_recox ? 'recox' : ((o.desenrutada || o.extreme_outlier) ? 'warn' : '')}" style="${(!o.is_recox && !o.desenrutada && !o.extreme_outlier) ? 'background:'+o.color : ''}">Paso #${o.paso} · ${escHtml(o.tipo_tdc)}</span>
-              ${o.codigo_tdc ? `<span class="tdc-code-pill">TdC ${escHtml(o.codigo_tdc)}</span>` : ''}
+              ${extLst ? `<span class="tdc-code-pill">Cód. Ext. ${escHtml(extLst)}</span>` : ''}
               ${isDone ? `<span style="font-size:10px;font-weight:800;color:#137333">✓ ${escHtml(dAt || 'OK')}</span>` : distBadge}
             </div>
             <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
@@ -2287,7 +2887,8 @@ function initMobileSheet(cfg) {
       if (t && cfg.onFocusOrder) cfg.onFocusOrder(t.id_cuadrilla, t.paso);
     },
     triggerFullRoute() {
-      this.collapseToPeek();
+      if (cfg.allowDone) this.retractToMini();
+      else this.collapseToPeek();
       if (cfg.onFullRoute) cfg.onFullRoute();
     },
     markOrder(paso, val, keepOpen) {
@@ -2325,6 +2926,25 @@ function initMobileSheet(cfg) {
         cfg.onModeClose(prevMode);
       }
     },
+    retractToMini(skipPop) {
+      const prevMode = mode;
+      activeOrder = null;
+      if (!cfg.allowDone) {
+        if (cfg.onClearSelection) cfg.onClearSelection();
+        this.closeSheet(skipPop);
+        return;
+      }
+      setMode('mini');
+      this.refreshPeek();
+      if (!skipPop && cfg.onModeClose && (prevMode === 'half' || prevMode === 'list')) {
+        cfg.onModeClose(prevMode);
+      }
+    },
+    expandFromMini() {
+      if (!cfg.allowDone) return;
+      setMode('peek');
+      this.refreshPeek();
+    },
     closeSheet(fromPop) {
       const prevMode = mode;
       activeOrder = null;
@@ -2336,7 +2956,7 @@ function initMobileSheet(cfg) {
       }
     },
     refreshPeek() {
-      if (!cfg.allowDone || mode !== 'peek') return;
+      if (!cfg.allowDone || (mode !== 'peek' && mode !== 'mini')) return;
       const doneMap = cfg.getDoneMap ? cfg.getDoneMap() : {};
       let next = null;
       if (cfg.getNearestPending) next = cfg.getNearestPending();
@@ -2346,7 +2966,7 @@ function initMobileSheet(cfg) {
     syncIfDetailOrList() {
       if (mode === 'half' && activeOrder) renderDetail(activeOrder);
       else if (mode === 'list') renderList();
-      else if (mode === 'peek') this.refreshPeek();
+      else if (mode === 'peek' || mode === 'mini') this.refreshPeek();
     },
     getMode() { return mode; }
   };
@@ -2356,17 +2976,17 @@ function initMobileSheet(cfg) {
   return window._gmsCtrl;
 }
 
-const STORAGE_KEY = 'deltec_done_2026-12-11_' + DATA.meta.id;
-const TRAIL_KEY = 'deltec_trail_2026-12-11_' + DATA.meta.id;
-const NAV_KEY = 'deltec_nav_2026-12-11_' + DATA.meta.id;
-const VIEW_KEY = 'deltec_view_2026-12-11_' + DATA.meta.id;
-const GMAPS_EXT_KEY = 'deltec_ext_gmaps_2026-12-11_' + DATA.meta.id;
+const STORAGE_KEY = 'deltec_done_2026-12-14_' + DATA.meta.id;
+const TRAIL_KEY = 'deltec_trail_2026-12-14_' + DATA.meta.id;
+const NAV_KEY = 'deltec_nav_2026-12-14_' + DATA.meta.id;
+const VIEW_KEY = 'deltec_view_2026-12-14_' + DATA.meta.id;
+const GMAPS_EXT_KEY = 'deltec_ext_gmaps_2026-12-14_' + DATA.meta.id;
 let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
 let trailPts = JSON.parse(localStorage.getItem(TRAIL_KEY) || '[]');
 const map = L.map('map', { preferCanvas: true, zoomControl: false, rotate: true, touchRotate: true, shiftKeyRotate: true, rotateControl: false, touchZoom: true, bounceAtZoomLimits: false, zoomSnap: 0.25, zoomDelta: 0.5 }).setView([4.30857, -74.80276], 14);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 const appHistory = initAppHistory(map);
-initRotateAndCompass(map, false);
+initRotateAndCompass(map, true);
 
 const corteLayer = L.layerGroup().addTo(map);
 const recoxLayer = L.layerGroup().addTo(map);
@@ -2458,6 +3078,7 @@ window.toggleTopMoreTools = function(forceState) {
     btn.classList.toggle('open', next);
     btn.textContent = next ? '⚙️ MENOS ▴' : '⚙️ MÁS ▾';
   }
+  if (window.syncTopLayerControlPos) requestAnimationFrame(() => window.syncTopLayerControlPos());
 };
 map.on('moveend', () => {
   const now = Date.now();
@@ -2745,6 +3366,50 @@ function updateLiveTurnHud() {
   if (subEl) subEl.textContent = `📍 ${activeNavOrder.direccion || ''}${activeNavOrder.barrio ? (' · ' + activeNavOrder.barrio) : ''} · ${activeNavOrder.cliente}`;
 }
 
+const _setDestBtnUi = (stNum) => {
+  const btnDest = document.getElementById('btnSheetVerDest');
+  if (!btnDest) return;
+  btnDest.classList.toggle('v-stage2', stNum === 2);
+  const txtEl = btnDest.querySelector('.act-txt');
+  if (txtEl) {
+    txtEl.textContent = stNum === 2 ? 'DESTINO (2/3)' : (stNum === 3 ? 'VOLVER (3/3)' : 'VER DESTINO (1/3)');
+  }
+};
+
+window._resetDestPreviewState = function() {
+  destViewStage = 0;
+  _setDestBtnUi(1);
+};
+
+window._alignBearingToActiveRoute = function() {
+  if (!window.isAutoRotateActive || !window.isAutoRotateActive() || typeof map.setBearing !== 'function') return false;
+  const from = (window.getLastGpsLatLng && window.getLastGpsLatLng()) || null;
+  if (!from) return false;
+  if (navOsrmRoute && Array.isArray(navOsrmRoute.coords) && navOsrmRoute.coords.length >= 2) {
+    let aheadPt = navOsrmRoute.coords[navOsrmRoute.coords.length - 1];
+    for (let i = 1; i < navOsrmRoute.coords.length; i++) {
+      if (haversineMeters(from[0], from[1], navOsrmRoute.coords[i][0], navOsrmRoute.coords[i][1]) >= 25) {
+        aheadPt = navOsrmRoute.coords[i];
+        break;
+      }
+    }
+    const initBrg = bearingDeg(from[0], from[1], aheadPt[0], aheadPt[1]);
+    map.setBearing(((360 - initBrg) % 360 + 360) % 360);
+    if (window.snapNavCameraBearing) window.snapNavCameraBearing();
+    return true;
+  }
+  if (activeNavOrder) {
+    const dM = haversineMeters(from[0], from[1], activeNavOrder.disp_lat, activeNavOrder.disp_lon);
+    if (dM >= 15) {
+      const brg = bearingDeg(from[0], from[1], activeNavOrder.disp_lat, activeNavOrder.disp_lon);
+      map.setBearing(((360 - brg) % 360 + 360) % 360);
+      if (window.snapNavCameraBearing) window.snapNavCameraBearing();
+      return true;
+    }
+  }
+  return false;
+};
+
 window.previewNavRouteOverview = function(pasoOverride) {
   const pUse = (pasoOverride !== undefined && pasoOverride !== null)
     ? pasoOverride
@@ -2758,32 +3423,27 @@ window.previewNavRouteOverview = function(pasoOverride) {
   const stage = (destViewStage % 3) + 1;
   destViewStage = stage;
 
-  const btnDest = document.getElementById('btnSheetVerDest');
-  const setDestBtnState = (stNum) => {
-    if (!btnDest) return;
-    btnDest.classList.toggle('v-stage2', stNum === 2);
-    const txtEl = btnDest.querySelector('.act-txt');
-    if (txtEl) {
-      txtEl.textContent = stNum === 2 ? 'DESTINO (2/3)' : (stNum === 3 ? 'VOLVER (3/3)' : 'VER DESTINO (1/3)');
-    }
-  };
-
   const cur = (window.getLastGpsLatLng && window.getLastGpsLatLng()) || null;
   if (stage === 1) {
     if (window.pauseGpsFollowForOverview) window.pauseGpsFollowForOverview();
-    if (window.setAutoRotate) window.setAutoRotate(false, true);
-    if (typeof map.setBearing === 'function') map.setBearing(0);
+    if (window.suspendAutoRotateForOverview) window.suspendAutoRotateForOverview();
+    else {
+      if (window.setAutoRotate) window.setAutoRotate(false, true);
+      if (typeof map.setBearing === 'function') map.setBearing(0);
+    }
     if (cur) {
       const pts = [cur];
       if (navOsrmRoute && navOsrmRoute.paso === ord.paso && navOsrmRoute.coords && navOsrmRoute.coords.length > 1) {
         navOsrmRoute.coords.forEach((c, idx) => { if (idx % 6 === 0) pts.push(c); });
       }
       pts.push([ord.disp_lat, ord.disp_lon]);
-      map.fitBounds(pts, { paddingTopLeft: [28, 175], paddingBottomRight: [28, 165], maxZoom: 17, animate: false });
+      const doFit = () => map.fitBounds(pts, { paddingTopLeft: [28, 175], paddingBottomRight: [28, 165], maxZoom: 17, animate: false });
+      if (typeof window._withProgrammaticZoom === 'function') window._withProgrammaticZoom(doFit);
+      else doFit();
     } else {
       panMarkerForSheet(map, ord.disp_lat, ord.disp_lon, 16);
     }
-    setDestBtnState(2);
+    _setDestBtnUi(2);
     showOfflineToast(`🎯 Vista 1/3: Ruta hasta Paso #${ord.paso} · Toca otra vez para acercar al punto`, 2800);
     return;
   }
@@ -2791,16 +3451,17 @@ window.previewNavRouteOverview = function(pasoOverride) {
     if (window.pauseGpsFollowForOverview) window.pauseGpsFollowForOverview();
     if (typeof map.setBearing === 'function') map.setBearing(0);
     panMarkerForSheet(map, ord.disp_lat, ord.disp_lon, 18.5);
-    setDestBtnState(3);
+    _setDestBtnUi(3);
     showOfflineToast(`📍 Vista 2/3: Punto exacto #${ord.paso} · ${ord.direccion || ''} · Toca otra vez para volver`, 2800);
     return;
   }
   destViewStage = 0;
-  setDestBtnState(1);
+  _setDestBtnUi(1);
   if (cur && window.recenterNavigation) {
     window.recenterNavigation();
     showOfflineToast('🧭 Vista 3/3: De vuelta a tu ubicación y ruta', 2200);
   } else {
+    if (typeof window.restoreAutoRotateIfSaved === 'function') window.restoreAutoRotateIfSaved();
     fitRoute();
     showOfflineToast('🛣️ Vista 3/3: Vista general de la ruta', 2200);
   }
@@ -2886,10 +3547,7 @@ async function refreshInPageNavRoute(fromLat, fromLon, forceFetch) {
       const curHead = window.getLastGpsHeading ? window.getLastGpsHeading() : null;
       const mapB = (typeof map.getBearing === 'function') ? Math.abs(map.getBearing() || 0) : 0;
       if ((curHead === null || curHead === undefined) && mapB < 1 && window.isAutoRotateActive && window.isAutoRotateActive() && typeof map.setBearing === 'function') {
-        const aheadPt = routeCoords[Math.min(routeCoords.length - 1, 2)];
-        const initBrg = bearingDeg(fromLat, fromLon, aheadPt[0], aheadPt[1]);
-        map.setBearing(((360 - initBrg) % 360 + 360) % 360);
-        if (window.snapNavCameraBearing) window.snapNavCameraBearing();
+        window._alignBearingToActiveRoute();
       }
     }
     updateLiveTurnHud();
@@ -3126,6 +3784,7 @@ window.openTargetInGoogleMapsApp = function(pasoOverride) {
 
 function updateQuickNavBtn() {
   const btn = document.getElementById('btnQuickNav');
+  const miniNav = document.getElementById('btnMiniStartNav');
   const nearPill = document.getElementById('nearSuggestPill');
   const gappSub = document.getElementById('gappSubLbl');
   if (!btn) return;
@@ -3141,6 +3800,7 @@ function updateQuickNavBtn() {
     if (lbl) lbl.textContent = `▶ RETOMAR · #${activeNavOrder.paso}`;
     if (sub) sub.textContent = dirP;
     if (tag) tag.textContent = 'SEGUIR';
+    if (miniNav) miniNav.textContent = `▶ #${activeNavOrder.paso}`;
     if (gappSub) gappSub.textContent = `Paso #${activeNavOrder.paso} · Ir allá (Atrás vuelve) ▶`;
     if (nearPill) nearPill.classList.remove('show');
     syncStepCasillero();
@@ -3153,6 +3813,7 @@ function updateQuickNavBtn() {
     if (lbl) lbl.textContent = '🏁 RUTA COMPLETADA';
     if (sub) sub.textContent = 'Todas marcadas OK';
     if (tag) tag.textContent = 'VER';
+    if (miniNav) miniNav.textContent = '🏁 OK';
     if (gappSub) gappSub.textContent = 'Abrir en App Maps ▶';
     if (nearPill) nearPill.classList.remove('show');
     syncStepCasillero();
@@ -3173,6 +3834,7 @@ function updateQuickNavBtn() {
       if (sub) sub.textContent = dirShort + (near.hasGps ? '' : ' · En este mapa');
     }
     if (tag) tag.textContent = 'IR ▶';
+    if (miniNav) miniNav.textContent = `▶ #${p}`;
     if (gappSub) gappSub.textContent = `Paso #${p} · Ir allá (Atrás vuelve) ▶`;
   }
   if (nearPill) nearPill.classList.remove('show');
@@ -3180,6 +3842,7 @@ function updateQuickNavBtn() {
   refreshSmartNearestVisuals(false);
 }
 
+let _navAutoRetractedTop = false;
 window.startQuickNavigation = function() {
   if (activeNavOrder && activeNavPaused) {
     startInPageNavigation(activeNavOrder.paso, false);
@@ -3217,7 +3880,7 @@ window.startInPageNavigation = function(paso, fromResume) {
   setSelectedPaso(paso);
   if (window.innerWidth <= 720) {
     document.getElementById('sidebar').classList.add('collapsed');
-    if (window._gmsCtrl) window._gmsCtrl.collapseToPeek(true);
+    if (window._gmsCtrl) window._gmsCtrl.retractToMini(true);
     else if (m.closePopup) m.closePopup();
   } else {
     if (m.closePopup) m.closePopup();
@@ -3247,10 +3910,17 @@ window.startInPageNavigation = function(paso, fromResume) {
   if (hud) hud.classList.add('open');
   if (topWrap) topWrap.classList.add('navigating');
   if (mapWrap) mapWrap.classList.add('is-navigating');
+  if (topWrap && !topWrap.classList.contains('top-retracted')) {
+    _navAutoRetractedTop = true;
+    if (typeof toggleTopMenuCollapse === 'function') toggleTopMenuCollapse(true);
+  }
+  if (window.syncTopLayerControlPos) requestAnimationFrame(() => window.syncTopLayerControlPos());
   updateQuickNavBtn();
   if (window._gmsCtrl) window._gmsCtrl.refreshPeek();
 
+  if (window.restoreAutoRotateIfSaved) window.restoreAutoRotateIfSaved();
   if (window.ensureGpsFollowAndRotate) window.ensureGpsFollowAndRotate();
+  if (window._updateAutoWakeLock) window._updateAutoWakeLock();
   const curGps = window.getLastGpsLatLng ? window.getLastGpsLatLng() : null;
   if (curGps) {
     if (window.snapNavCameraBearing) window.snapNavCameraBearing();
@@ -3289,15 +3959,24 @@ window.stopInPageNavigation = function(fromPop) {
     try { localStorage.setItem(NAV_KEY, JSON.stringify({ paso: activeNavOrder.paso, active: false, at: fmtTimeHHMM() })); } catch (e) {}
   }
   window._isNavigatingActive = false;
+  if (window._updateAutoWakeLock) window._updateAutoWakeLock();
   const hud = document.getElementById('navHud');
   const topWrap = document.getElementById('gmapsTopWrap');
   const mapWrap = document.querySelector('.map-wrap');
   if (hud) hud.classList.remove('open');
   if (topWrap) topWrap.classList.remove('navigating');
   if (mapWrap) mapWrap.classList.remove('is-navigating');
+  if (_navAutoRetractedTop) {
+    _navAutoRetractedTop = false;
+    if (typeof toggleTopMenuCollapse === 'function') toggleTopMenuCollapse(false);
+  }
+  if (window.syncTopLayerControlPos) requestAnimationFrame(() => window.syncTopLayerControlPos());
   updateQuickNavBtn();
   if (window.syncRecenterPill) window.syncRecenterPill();
-  if (window._gmsCtrl) window._gmsCtrl.refreshPeek();
+  if (window._gmsCtrl) {
+    if (window._gmsCtrl.getMode() === 'mini') window._gmsCtrl.expandFromMini();
+    else window._gmsCtrl.refreshPeek();
+  }
   if (!fromPop) {
     const snap = appHistory.popFromUi('nav');
     if (snap) appHistory.applySnap(snap);
@@ -3312,6 +3991,7 @@ window.clearSavedNavigation = function() {
   activeNavOrder = null;
   activeNavPaused = false;
   window._isNavigatingActive = false;
+  if (window._updateAutoWakeLock) window._updateAutoWakeLock();
   lastOsrmFrom = null;
   navOsrmRoute = null;
   navSpokenMap = {};
@@ -3323,6 +4003,10 @@ window.clearSavedNavigation = function() {
   if (hud) hud.classList.remove('open');
   if (topWrap) topWrap.classList.remove('navigating');
   if (mapWrap) mapWrap.classList.remove('is-navigating');
+  if (_navAutoRetractedTop) {
+    _navAutoRetractedTop = false;
+    if (typeof toggleTopMenuCollapse === 'function') toggleTopMenuCollapse(false);
+  }
   appHistory.popFromUi('nav');
   updateQuickNavBtn();
   if (window.syncRecenterPill) window.syncRecenterPill();
@@ -3337,9 +4021,13 @@ function setPanoramicMode(on, fromPop) {
   if (mapWrap) mapWrap.classList.toggle('is-panoramic', !!on);
   if (on) {
     if (!fromPop) appHistory.push('panoramic', () => setPanoramicMode(false, true));
-  } else if (!fromPop) {
-    appHistory.popFromUi('panoramic');
+  } else {
+    if (!fromPop) appHistory.popFromUi('panoramic');
+    if (!window._isNavigatingActive && window._gmsCtrl && window._gmsCtrl.getMode() === 'mini') {
+      window._gmsCtrl.expandFromMini();
+    }
   }
+  if (window.syncTopLayerControlPos) requestAnimationFrame(() => window.syncTopLayerControlPos());
 }
 
 window.exitPanoramicAndNav = function() {
@@ -3349,8 +4037,11 @@ window.exitPanoramicAndNav = function() {
 
 function showFullRouteOverview() {
   if (activeNavOrder && !activeNavPaused) stopInPageNavigation();
-  if (window.setAutoRotate) window.setAutoRotate(false, true);
-  if (typeof map.setBearing === 'function') map.setBearing(0);
+  if (window.suspendAutoRotateForOverview) window.suspendAutoRotateForOverview();
+  else {
+    if (window.setAutoRotate) window.setAutoRotate(false, true);
+    if (typeof map.setBearing === 'function') map.setBearing(0);
+  }
   forceLabelsAtLowZoom = false;
   setPanoramicMode(true);
   const sb = document.getElementById('sidebar');
@@ -3358,7 +4049,7 @@ function showFullRouteOverview() {
   const lr = document.getElementById('lyRoute'); if (lr && !lr.checked) lr.checked = true;
   const lt = document.getElementById('lyTrail'); if (lt && !lt.checked) lt.checked = true;
   const lh = document.getElementById('lyHideDone'); if (lh && lh.checked) lh.checked = false;
-  if (window._gmsCtrl) window._gmsCtrl.collapseToPeek(true);
+  if (window._gmsCtrl) window._gmsCtrl.retractToMini(true);
   syncLayers();
   requestAnimationFrame(() => {
     fitRoute();
@@ -3548,6 +4239,7 @@ function syncLayers() {
     }
 
     const hc = histClass(o);
+    const extSb = getExtCodeVal(o);
     const card = document.createElement('div');
     card.className = 'stop-card' + (isDone ? ' done' : '') + ((o.desenrutada || o.extreme_outlier) ? ' warn' : '');
     card.style.borderLeftColor = (o.desenrutada || o.extreme_outlier) ? '#f9a825' : (o.is_recox ? '#188038' : DATA.meta.color);
@@ -3556,7 +4248,7 @@ function syncLayers() {
         <div style="display:flex;align-items:center;gap:6px;">
           <input type="checkbox" ${isDone ? 'checked' : ''} onclick="event.stopPropagation(); toggleDone(${o.paso}, this.checked)"/>
           <span class="stop-num ${o.is_recox ? 'recox' : ((o.desenrutada || o.extreme_outlier) ? 'warn' : '')}" style="${(!o.is_recox && !o.desenrutada && !o.extreme_outlier) ? 'background:'+DATA.meta.color : ''}">Paso #${o.paso} · ${escHtml(o.tipo_tdc)}</span>
-          ${o.codigo_tdc ? `<span class="tdc-code-pill">TdC ${escHtml(o.codigo_tdc)}</span>` : ''}
+          ${extSb ? `<span class="tdc-code-pill">Cód. Ext. ${escHtml(extSb)}</span>` : ''}
           ${isDone ? `<span style="font-size:10px;font-weight:800;color:#137333">✓ ${escHtml(doneAt || 'OK')}</span>` : ''}
         </div>
         <span class="stop-deuda">${fmtCop(o.deuda)}</span>
@@ -3644,6 +4336,10 @@ function toggleDone(paso, val) {
   const pm = document.getElementById('progressModal');
   if (pm && pm.classList.contains('open')) renderProgressModal();
   if (val) {
+    const doneCntNow = DATA.orders.filter(o => isDoneVal(doneMap[o.paso])).length;
+    if (typeof window.showDoneCelebration === 'function') {
+      window.showDoneCelebration(paso, doneCntNow, DATA.orders.length);
+    }
     const nextNear = window.getNearestPendingInfo ? window.getNearestPendingInfo() : null;
     if (nextNear && nextNear.hasGps && nextNear.order) {
       showOfflineToast(`✅ Paso #${paso} ejecutado · Más cercano ahora: #${nextNear.order.paso} (${formatDist(nextNear.distM)})`, 3400);
@@ -3663,7 +4359,9 @@ function fitRoute() {
   const padB = isMob ? Math.min(210, (sheetEl ? sheetEl.offsetHeight : 145) + 24) : 40;
   const padL = isMob ? 34 : 36;
   const padR = isMob ? 58 : 40;
-  map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [padL, padT], paddingBottomRight: [padR, padB], maxZoom: 16, animate: false });
+  const runFit = () => map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [padL, padT], paddingBottomRight: [padR, padB], maxZoom: 16, animate: false });
+  if (typeof window._withProgrammaticZoom === 'function') window._withProgrammaticZoom(runFit);
+  else runFit();
 }
 
 let progressTab = 'all';
@@ -3860,13 +4558,14 @@ function renderDataTable() {
   const tbody = document.getElementById('tblBody');
   tbody.innerHTML = '';
   DATA.orders.forEach(o => {
-    if (q && !`${o.paso} ${o.cliente} ${o.nombre || ''} ${o.medidor} ${o.direccion} ${o.barrio} ${o.tipo_tdc} ${o.visita_anterior}`.toLowerCase().includes(q)) return;
+    const extC = getExtCodeVal(o), ctaC = getCuentaVal(o);
+    if (q && !`${o.paso} ${o.cliente} ${ctaC} ${extC} ${o.nombre || ''} ${o.medidor} ${o.direccion} ${o.barrio} ${o.tipo_tdc} ${o.visita_anterior}`.toLowerCase().includes(q)) return;
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td><b>#${o.paso}</b></td>
-      <td><b>${escHtml(o.cliente)}</b></td>
+      <td><b>#${o.paso}</b>${extC ? `<div style="font-size:10px;color:#0f172a;font-weight:800">Ext: ${escHtml(extC)}</div>` : ''}</td>
+      <td><b>${escHtml(o.cliente)}</b>${ctaC ? `<div style="font-size:10px;color:#065f46;font-weight:800">Cta: ${escHtml(ctaC)}</div>` : ''}</td>
       <td>${escHtml(o.nombre || '-')}</td>
-      <td>${escHtml(o.medidor)}</td>
+      <td><b>${escHtml(o.medidor)}</b></td>
       <td style="color:#c62828;font-weight:700;white-space:nowrap">${fmtCop(o.deuda)}</td>
       <td><span class="pop-tag ${o.is_recox ? 'recox' : 'corte'}">${escHtml(o.tipo_tdc)}</span></td>
       <td><b>${escHtml(o.visita_anterior)}</b><div style="font-size:10px;color:#5f6368">${escHtml(o.tipificacion)}</div></td>

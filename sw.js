@@ -1,5 +1,5 @@
 /* Service Worker - Deltec S.A. SCR Girardot Offline Map & Tiles Cache */
-const CACHE_NAME = 'deltec-scr-girardot-offline-v9';
+const CACHE_NAME = 'deltec-scr-girardot-offline-v10';
 
 const APP_SHELL = [
   './',
