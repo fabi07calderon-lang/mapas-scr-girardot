@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-AM-03 · GODOY FELIPE DAVID · 2026-12-17</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #00897B">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-AM-03 - GODOY FELIPE DAVID</div>
+        <div class="xl-sub">Moto · 2026-12-17 · GIRARDOT · 23 órdenes · Deuda: $68.841.612</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="03_MOTO-AM-03_GODOY_FELIPE_DAVID.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="03_MOTO-AM-03_GODOY_FELIPE_DAVID_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (23)</button>
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/23 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-AM-03)</span>
+    <span id="lblVisibleCount">23 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2026-12-17_MOTO-AM-03";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "is_recox": true, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "MP GIRRADOT VD AGUABLANCA", "cliente": "300071969", "medidor": "21072404", "has_gps": false, "maps_url": "", "cells": ["MP  GIRRADOT  VD  AGUABLANCA", "300071969", "21072404", "SIN CUENTA EN MAESTRO", "Reconexión", "$0", "AGUA BLANCA", "GIRARDOT", "34", "303", "Ciclo 2 CO-Reconexion Masiva", "1035375627", "333803865", "Programable", "411 [15/12] > 666 [11/11] > 411 [09/11] > 462 [20/08]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "0", "75", "Reconexión Efectiva (Corte previo 411 411 - SUSPENSIÒN EFECTIVA)", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSGIU00733", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "is_recox": true, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 34 Grupo 308 (dista 3.2 km vs radio 0.2 km) (ir por dirección física)", "direccion": "MPO GIRARDOT MZ 10 CASA 16 URB TALISMAN BARZALOZA", "cliente": "4944366", "medidor": "408087", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MPO+GIRARDOT+MZ+10+CASA+16+URB+TALISMAN+BARZALOZA%2C+GIRARDOT%2C+Colombia", "cells": ["MPO GIRARDOT MZ 10 CASA 16 URB TALISMAN BARZALOZA", "4944366", "408087", "5581012", "Reconexión", "$0", "GUABINAL", "GIRARDOT", "34", "308", "Ciclo 2 CO-Reconexion Masiva", "1035375628", "333803880", "Programable", "411 [15/12]", "HISTORIAL REGULAR (411)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 34 Grupo 308 (dista 3.2 km vs radio 0.2 km) (ir por dirección física)", "False", "False", "", "0", "54", "Reconexión Efectiva (Corte previo 411 411 - SUSPENSIÒN EFECTIVA)", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU13794", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 15 NO 14 10", "cliente": "4494545", "medidor": "293609", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2963485,-74.811992", "cells": ["KR 15 NO 14 10", "4494545", "293609", "5306496", "Corte", "$102.790", "SANTA HELENA", "GIRARDOT", "33", "304", "Ciclo 4 CO-Corte Masivo", "1035356680", "333781526", "Pre-asignado", "750 [08/10] > 433 [07/09] > 422 [06/08]", "PAGO TARDÍO HABITUAL (433/422)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "105", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "GODOY FELIPE DAVID", "15/12/2026", "📍 Abrir GPS", "4.2963485", "-74.811992", "MSGIU24", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 4, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE (Origen Excel: CENTROIDE GRUPO LECTURA): Solo centroide aproximado, confirmar dirección física", "direccion": "TO11 APT202 TV 26 NO 5 - 02", "cliente": "285015591", "medidor": "23932718", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=TO11+APT202+TV+26+NO+5+-+02%2C+GIRARDOT%2C+Colombia", "cells": ["TO11 APT202 TV 26 NO 5 - 02", "285015591", "23932718", "SIN CUENTA EN MAESTRO", "Corte", "$52.498", "10 DE MAYO", "GIRARDOT", "34", "311", "Ciclo 4 CO-Corte Masivo", "1035300494", "333727421", "Pre-asignado", "460 [18/09] > 411 [10/09] > 460 [03/08] > 411 [23/07]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "COORD. NO FIABLE (Origen Excel: CENTROIDE GRUPO LECTURA): Solo centroide aproximado, confirmar dirección física", "False", "False", "", "1", "563", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "GODOY FELIPE DAVID", "10/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU00", "CENTROIDE GRUPO LECTURA"]}, {"paso": 5, "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "TO11 APT904 TV 26 NO 5 - 02", "cliente": "300042300", "medidor": "23932872", "has_gps": false, "maps_url": "", "cells": ["TO11 APT904 TV 26 NO 5 - 02", "300042300", "23932872", "SIN CUENTA EN MAESTRO", "Corte", "$72.308", "10 DE MAYO", "GIRARDOT", "34", "311", "Ciclo 4 CO-Corte Masivo", "1035300406", "333726797", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "552", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "GODOY FELIPE DAVID", "10/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSGIU00", "GPS REAL DE SCAR"]}, {"paso": 6, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ J CA 4 PI 1 CORAZON DE CUNDINAMARCA", "cliente": "4250861", "medidor": "230591", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.323722,-74.807994", "cells": ["MZ J CA 4 PI 1 CORAZON DE CUNDINAMARCA", "4250861", "230591", "5250861", "Corte", "$150.881", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "34", "305", "Ciclo 4 CO-Corte Masivo", "1035369086", "333792163", "Programable", "428 [15/12] > 418 [30/11] > 418 [07/11] > 439 [30/10]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "4", "160", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "4.323722", "-74.807994", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 7, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ G CA 16 PI 1 CORAZON DE CUNDINAMARCA", "cliente": "4245830", "medidor": "215166", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.32406333,-74.806807", "cells": ["MZ G CA 16 PI 1 CORAZON DE CUNDINAMARCA", "4245830", "215166", "5245830", "Corte", "$1.155.659", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "34", "305", "Ciclo 4 CO-Corte Masivo", "1035369155", "333799915", "Programable", "418 [02/12] > 418 [23/10] > 439 [21/10] > 418 [26/09]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "35", "252", "418 Genérico sin tipificación específica. Seguir regla estándar.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "4.32406333", "-74.806807", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 311 (dista 3.0 km vs radio 0.5 km) (ir por dirección física)", "direccion": "CRA 4 CLL 35 CASA 1 MIRADOR SA", "cliente": "4084895", "medidor": "23613051", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=CRA+4+CLL+35+CASA+1+MIRADOR+SA%2C+GIRARDOT%2C+Colombia", "cells": ["CRA 4 CLL 35 CASA 1 MIRADOR SA", "4084895", "23613051", "5084895", "Corte", "$568.575", "OBRERO", "GIRARDOT", "33", "311", "Ciclo 5 CO- Recorte Masivo", "1035368745", "333795246", "Programable", "411 [27/11] > 411 [09/11] > 439 [31/10] > 411 [06/10]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 311 (dista 3.0 km vs radio 0.5 km) (ir por dirección física)", "False", "False", "", "8", "60", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU19", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 9, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 311 (dista 2.9 km vs radio 0.5 km) (ir por dirección física)", "direccion": "DIR CR 2 N 34 02 A B OBRE", "cliente": "4083521", "medidor": "2934698", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=DIR+CR+2+N+34+02+A+B+OBRE%2C+GIRARDOT%2C+Colombia", "cells": ["DIR CR 2 N 34 02 A B OBRE", "4083521", "2934698", "5083521", "Corte", "$2.795.503", "OBRERO", "GIRARDOT", "33", "311", "Ciclo 5 CO- Recorte Masivo", "1035368899", "333794061", "Programable", "418 [06/11] > 439 [31/10] > 439 [09/10] > 418 [23/09]", "418-5: MEDIDOR CON CANDADO/REJA (MOTO O TOP DEUDA)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 311 (dista 2.9 km vs radio 0.5 km) (ir por dirección física)", "False", "True", "Sector Conflictivo - Precaución Extrema", "88", "125", "418 Tipo 5: Medidor con candado o reja. Camioneta solo si clasifica en Top Deuda.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU19", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "direccion": "MZ F CA 7 ACACIAS 2", "cliente": "4085651", "medidor": "208507", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MZ+F+CA+7+ACACIAS+2%2C+GIRARDOT%2C+Colombia", "cells": ["MZ F CA 7 ACACIAS 2", "4085651", "208507", "5085651", "Corte", "$6.960.236", "ACACIAS", "GIRARDOT", "33", "312", "Ciclo 4 CO-Corte Masivo", "1035368706", "333799058", "Programable", "418 [27/11] > 418 [04/11] > 439 [31/10] > 418 [03/10]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "False", "True", "Sector Conflictivo - Precaución Extrema", "116", "350", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 11, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "direccion": "MNZ G CASA 7 ACACIAS II", "cliente": "4085544", "medidor": "36736435", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MNZ+G+CASA+7+ACACIAS+II%2C+GIRARDOT%2C+Colombia", "cells": ["MNZ G CASA 7 ACACIAS II", "4085544", "36736435", "5085544", "Corte", "$3.020.958", "ACACIAS", "GIRARDOT", "33", "312", "Ciclo 4 CO-Corte Masivo", "1035368882", "333799082", "Programable", "418 [27/11] > 418 [04/11] > 439 [31/10] > 418 [03/10]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "False", "True", "Sector Conflictivo - Precaución Extrema", "116", "342", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.5 km vs radio 1.5 km) (ir por dirección física)", "direccion": "MNZ H CASA 8 ACACIAS II", "cliente": "4085752", "medidor": "36737698", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MNZ+H+CASA+8+ACACIAS+II%2C+GIRARDOT%2C+Colombia", "cells": ["MNZ H CASA 8 ACACIAS II", "4085752", "36737698", "5085752", "Corte", "$7.772.093", "ACACIAS", "GIRARDOT", "33", "312", "Ciclo 4 CO-Corte Masivo", "1035368674", "333799057", "Programable", "418 [27/11] > 418 [04/11] > 439 [31/10] > 418 [03/10]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.5 km vs radio 1.5 km) (ir por dirección física)", "False", "True", "Sector Conflictivo - Precaución Extrema", "142", "327", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "direccion": "MNZ K CASA 3 ACACIAS II", "cliente": "4085665", "medidor": "175717", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MNZ+K+CASA+3+ACACIAS+II%2C+GIRARDOT%2C+Colombia", "cells": ["MNZ K CASA 3 ACACIAS II", "4085665", "175717", "5085665", "Corte", "$4.948.303", "ACACIAS", "GIRARDOT", "33", "312", "Ciclo 4 CO-Corte Masivo", "1035368775", "333799065", "Programable", "418 [27/11] > 418 [04/11] > 439 [31/10] > 418 [03/10]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "False", "True", "Sector Conflictivo - Precaución Extrema", "24", "319", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 14, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "direccion": "MNZ C CASA 3 LAS ACACIAS II", "cliente": "4085575", "medidor": "36737675", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MNZ+C+CASA+3+LAS+ACACIAS+II%2C+GIRARDOT%2C+Colombia", "cells": ["MNZ C CASA 3 LAS ACACIAS II", "4085575", "36737675", "5085575", "Corte", "$10.310.548", "ACACIAS", "GIRARDOT", "33", "312", "Ciclo 4 CO-Corte Masivo", "1035369193", "333799051", "Programable", "418 [27/11] > 418 [05/11] > 418 [04/11] > 418 [03/10]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "False", "True", "Sector Conflictivo - Precaución Extrema", "94", "169", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 15, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "direccion": "MNZ E CASA 1 ACACIAS II", "cliente": "4085682", "medidor": "36736345", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MNZ+E+CASA+1+ACACIAS+II%2C+GIRARDOT%2C+Colombia", "cells": ["MNZ E CASA 1 ACACIAS II", "4085682", "36736345", "5085682", "Corte", "$2.046.035", "ACACIAS", "GIRARDOT", "33", "312", "Ciclo 4 CO-Corte Masivo", "1035368992", "333799098", "Programable", "418 [27/11] > 418 [04/11] > 439 [31/10] > 418 [03/10]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "False", "True", "Sector Conflictivo - Precaución Extrema", "48", "198", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 16, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "direccion": "MNZ Q CASA 8 ACACIAS II", "cliente": "4085770", "medidor": "36736327", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MNZ+Q+CASA+8+ACACIAS+II%2C+GIRARDOT%2C+Colombia", "cells": ["MNZ Q CASA 8 ACACIAS II", "4085770", "36736327", "5085770", "Corte", "$2.328.928", "ACACIAS", "GIRARDOT", "33", "312", "Ciclo 4 CO-Corte Masivo", "1035368958", "333799095", "Programable", "418 [27/11] > 418 [04/11] > 439 [31/10] > 418 [03/10]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "False", "True", "Sector Conflictivo - Precaución Extrema", "135", "295", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 17, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "direccion": "MNZ N CASA 2 ACACIAS II", "cliente": "4085866", "medidor": "36736395", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MNZ+N+CASA+2+ACACIAS+II%2C+GIRARDOT%2C+Colombia", "cells": ["MNZ N CASA 2 ACACIAS II", "4085866", "36736395", "5085866", "Corte", "$8.833.048", "ACACIAS", "GIRARDOT", "33", "312", "Ciclo 4 CO-Corte Masivo", "1035368623", "333799054", "Programable", "418 [27/11] > 418 [04/11] > 439 [31/10] > 418 [03/10]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "False", "True", "Sector Conflictivo - Precaución Extrema", "144", "278", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 18, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "direccion": "MNZ CH CASA 16 ACACIAS II", "cliente": "4085655", "medidor": "230529", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MNZ+CH+CASA+16+ACACIAS+II%2C+GIRARDOT%2C+Colombia", "cells": ["MNZ CH CASA 16 ACACIAS II", "4085655", "230529", "5085655", "Corte", "$4.676.131", "ACACIAS", "GIRARDOT", "33", "312", "Ciclo 4 CO-Corte Masivo", "1035368791", "333799069", "Programable", "418 [27/11] > 418 [04/11] > 439 [31/10] > 418 [29/09]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "False", "True", "Sector Conflictivo - Precaución Extrema", "125", "196", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 19, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "direccion": "MNZ CH CASA 14 LAS ACACIAS II", "cliente": "4085677", "medidor": "36736315", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MNZ+CH+CASA+14+LAS+ACACIAS+II%2C+GIRARDOT%2C+Colombia", "cells": ["MNZ CH CASA 14 LAS ACACIAS II", "4085677", "36736315", "5085677", "Corte", "$1.640.438", "ACACIAS", "GIRARDOT", "33", "312", "Ciclo 4 CO-Corte Masivo", "1035369056", "333799906", "Programable", "418 [27/11] > 418 [04/11] > 439 [31/10] > 418 [03/10]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "False", "True", "Sector Conflictivo - Precaución Extrema", "74", "194", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 20, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "direccion": "MNZ CH CASA 11 LAS ACACIAS II", "cliente": "4085670", "medidor": "36736316", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MNZ+CH+CASA+11+LAS+ACACIAS+II%2C+GIRARDOT%2C+Colombia", "cells": ["MNZ CH CASA 11 LAS ACACIAS II", "4085670", "36736316", "5085670", "Corte", "$4.772.351", "ACACIAS", "GIRARDOT", "33", "312", "Ciclo 4 CO-Corte Masivo", "1035368787", "333799067", "Programable", "418 [27/11] > 418 [04/11] > 439 [31/10] > 418 [03/10]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.6 km vs radio 1.5 km) (ir por dirección física)", "False", "True", "Sector Conflictivo - Precaución Extrema", "101", "192", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 21, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.7 km vs radio 1.5 km) (ir por dirección física)", "direccion": "MNZ D CASA 9 LAS ACACIAS II", "cliente": "4085553", "medidor": "36736433", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MNZ+D+CASA+9+LAS+ACACIAS+II%2C+GIRARDOT%2C+Colombia", "cells": ["MNZ D CASA 9 LAS ACACIAS II", "4085553", "36736433", "5085553", "Corte", "$5.665.219", "ACACIAS", "GIRARDOT", "33", "312", "Ciclo 4 CO-Corte Masivo", "1035368751", "333799062", "Programable", "418 [27/11] > 418 [04/11] > 439 [31/10] > 418 [03/10]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 33 Grupo 312 (dista 2.7 km vs radio 1.5 km) (ir por dirección física)", "False", "True", "Sector Conflictivo - Precaución Extrema", "147", "209", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 22, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MP GIRARDOT LOTE 181 COND LAGOS DEL PENON", "cliente": "4341036", "medidor": "25080373", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.31929017,-74.77282", "cells": ["MP GIRARDOT LOTE 181 COND LAGOS DEL PENON", "4341036", "25080373", "5280191", "Corte", "$792.422", "PORTACHUELO", "GIRARDOT", "33", "308", "Ciclo 4 CO-Corte Masivo", "1035368668", "333793010", "Programable", "418 [06/10] > 418 [14/09] > 418 [19/06] > 418 [21/05]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "129", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "4.31929017", "-74.77282", "MSGIU20", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 23, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:LEJOS_DE_GIRARDOT(17.4km) (descartada en Maestro DELTEC; ir por dirección)", "direccion": "MPO GIRARDOT MZ K CA 14 PI 1 CORAZON DE CUNDINAMA", "cliente": "217657451", "medidor": "18334108", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MPO+GIRARDOT+MZ+K+CA+14+PI+1+CORAZON+DE+CUNDINAMA%2C+GIRARDOT%2C+Colombia", "cells": ["MPO GIRARDOT MZ K CA 14 PI 1 CORAZON DE CUNDINAMA", "217657451", "18334108", "7254103", "Corte", "$176.688", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "34", "305", "Ciclo 4 CO-Corte Masivo", "1035369030", "333792146", "Programable", "428 [15/12] > 418 [30/11] > 418 [07/11] > 439 [30/10]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "COORD. NO FIABLE: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:LEJOS_DE_GIRARDOT(17.4km) (descartada en Maestro DELTEC; ir por dirección)", "False", "True", "Alerta Histórica: Zona de Orden Público (428)", "4", "140", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "GODOY FELIPE DAVID", "16/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : ''),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${safeV}</td>`;
+    }).join('');
+
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${r.is_nueva
+        ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>

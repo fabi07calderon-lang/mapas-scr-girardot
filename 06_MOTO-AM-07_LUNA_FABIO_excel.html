@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-AM-07 · LUNA FABIO · 2026-12-17</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #388E3C">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-AM-07 - LUNA FABIO</div>
+        <div class="xl-sub">Moto · 2026-12-17 · GIRARDOT · 25 órdenes · Deuda: $42.710.789</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="06_MOTO-AM-07_LUNA_FABIO.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="06_MOTO-AM-07_LUNA_FABIO_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (25)</button>
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/25 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-AM-07)</span>
+    <span id="lblVisibleCount">25 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2026-12-17_MOTO-AM-07";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 2A TR 4 APTO 304 URB VALLE DE", "cliente": "4461042", "medidor": "22256540", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3180168,-74.802058", "cells": ["MZ 2A TR 4 APTO 304 URB VALLE DE", "4461042", "22256540", "5300737", "Corte", "$153.399", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035369084", "333798211", "Programable", "418 [17/10] > 418 [15/07]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "272", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.306763", "-74.800837", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 2A TR 4 APTO 404 URB VALLE DE", "cliente": "4461054", "medidor": "22256544", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.318026,-74.801962", "cells": ["MZ 2A TR 4 APTO 404 URB VALLE DE", "4461054", "22256544", "5300741", "Corte", "$88.861", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368618", "333798214", "Programable", "439 [30/10] > 428 [27/08] > 439 [27/07] > 418 [15/07]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "1", "276", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.307238", "-74.800832", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 1C TORRE 1 APTO 403 URB VALLE DEL SOL", "cliente": "4463944", "medidor": "22264514", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3214798,-74.806264", "cells": ["MZ 1C TORRE 1 APTO 403 URB VALLE DEL SOL", "4463944", "22264514", "5301188", "Corte", "$138.334", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035369100", "333798244", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "122", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.305912", "-74.795985", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 4, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 2A TR 1 APTO 404 URB VALLE DE", "cliente": "4460841", "medidor": "22256492", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3179738,-74.801972", "cells": ["MZ 2A TR 1 APTO 404 URB VALLE DE", "4460841", "22256492", "5300670", "Corte", "$540.025", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368761", "333798236", "Programable", "418 [05/12] > 418 [18/11] > 428 [26/09] > 428 [23/09]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "10", "225", "418 Genérico sin tipificación específica. Seguir regla estándar.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.31427", "-74.789993", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 5, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 1D TORRE 3 APTO 203 URB VALLE DEL SOL", "cliente": "4464025", "medidor": "21484838", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3215323,-74.805814", "cells": ["MZ 1D TORRE 3 APTO 203 URB VALLE DEL SOL", "4464025", "21484838", "5301207", "Corte", "$44.410", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368798", "333798242", "Programable", "428 [26/09] > 418 [12/09] > 418 [29/08] > 418 [30/06]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "1", "165", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.312892", "-74.79816", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 6, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 1C TR 2 APTO 403 URB VALLE DE", "cliente": "4464686", "medidor": "21484811", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3179417,-74.802029", "cells": ["MZ 1C TR 2 APTO 403 URB VALLE DE", "4464686", "21484811", "5301322", "Corte", "$8.181.571", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368649", "333798197", "Programable", "418 [05/12] > 418 [07/11] > 439 [30/10] > 439 [21/10]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "94", "139", "418 Genérico sin tipificación específica. Seguir regla estándar.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.326187", "-74.805113", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 7, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 1C TR 2 APTO 303 URB VALLE DE", "cliente": "4464674", "medidor": "21484807", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3179395,-74.80204", "cells": ["MZ 1C TR 2 APTO 303 URB VALLE DE", "4464674", "21484807", "5301318", "Corte", "$50.578", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368771", "333798202", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "11", "135", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.32615", "-74.805237", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 2A TR 1 APTO 104 URB VALLE DE", "cliente": "4460898", "medidor": "22256414", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3179403,-74.802023", "cells": ["MZ 2A TR 1 APTO 104 URB VALLE DE", "4460898", "22256414", "5300689", "Corte", "$187.030", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035369014", "333798237", "Programable", "439 [27/07] > 418 [15/07] > 418 [21/05]", "HISTORIAL REGULAR (439)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "1", "213", "Última visita registrada con resultado 439. Seguir criterio estándar de deuda/altura.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.321932", "-74.806365", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 9, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 2A TR 1 APTO 202 URB VALLE DE", "cliente": "4460904", "medidor": "22256416", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3179455,-74.801961", "cells": ["MZ 2A TR 1 APTO 202 URB VALLE DE", "4460904", "22256416", "5300691", "Corte", "$76.538", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368675", "333798238", "Programable", "439 [18/06]", "HISTORIAL REGULAR (439)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "215", "Última visita registrada con resultado 439. Seguir criterio estándar de deuda/altura.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.32192", "-74.806372", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 2A TR 1 APTO 102 URB VALLE DE", "cliente": "4460892", "medidor": "22256412", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3179717,-74.802085", "cells": ["MZ 2A TR 1 APTO 102 URB VALLE DE", "4460892", "22256412", "5300687", "Corte", "$58.034", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368738", "333798239", "Programable", "439 [30/10] > 418 [01/08] > 439 [27/07] > 418 [15/07]", "HISTORIAL REGULAR (439)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "211", "Última visita registrada con resultado 439. Seguir criterio estándar de deuda/altura.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.321878", "-74.806348", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 11, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "AREA COMUN MZ 1C TR 2 URB VALLE", "cliente": "4467475", "medidor": "21484813", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3179738,-74.802122", "cells": ["AREA COMUN MZ 1C TR 2 URB VALLE", "4467475", "21484813", "5301792", "Corte", "$788.001", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368670", "333799924", "Programable", "418 [05/12] > 439 [30/10] > 428 [08/09] > 428 [21/07]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "84", "141", "418 Genérico sin tipificación específica. Seguir regla estándar.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.321585", "-74.8065", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 1C TR 2 APTO 202 URB VALLE DE", "cliente": "4464659", "medidor": "21484822", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3215262,-74.806117", "cells": ["MZ 1C TR 2 APTO 202 URB VALLE DE", "4464659", "21484822", "5301313", "Corte", "$1.641.447", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035369054", "333798200", "Programable", "418 [30/11] > 418 [07/11] > 439 [30/10] > 439 [21/10]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "90", "130", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.321339", "-74.806523", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 2A TR 3 APTO 101 URB VALLE DE", "cliente": "4460577", "medidor": "22256450", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3180657,-74.802004", "cells": ["MZ 2A TR 3 APTO 101 URB VALLE DE", "4460577", "22256450", "5300582", "Corte", "$95.545", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368597", "333792735", "Programable", "418 [15/07] > 439 [18/06]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "244", "418 Genérico sin tipificación específica. Seguir regla estándar.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.321988", "-74.806057", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 14, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 2A TR 3 AP 303 URB VALLE DEL", "cliente": "4460607", "medidor": "22256381", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3180182,-74.802036", "cells": ["MZ 2A TR 3 AP 303 URB VALLE DEL", "4460607", "22256381", "5300592", "Corte", "$1.938.839", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035369009", "333799901", "Programable", "418 [05/12] > 418 [07/11] > 439 [30/10] > 439 [21/10]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "20", "254", "418 Genérico sin tipificación específica. Seguir regla estándar.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.32198", "-74.805878", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 15, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 1D TORRE 3 APTO 201 URB VALLE DEL SOL", "cliente": "4464019", "medidor": "21484836", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3215385,-74.805848", "cells": ["MZ 1D TORRE 3 APTO 201 URB VALLE DEL SOL", "4464019", "21484836", "5301205", "Corte", "$41.175", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368808", "333798243", "Programable", "428 [24/09] > 418 [01/08] > 439 [27/07] > 418 [15/07]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Alerta Histórica: Zona de Orden Público (428)", "1", "163", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.321725", "-74.805785", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 16, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 1C TR 2 APTO 104 URB VALLE DE", "cliente": "4464653", "medidor": "21484844", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3215213,-74.806115", "cells": ["MZ 1C TR 2 APTO 104 URB VALLE DE", "4464653", "21484844", "5301311", "Corte", "$264.878", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368915", "333798199", "Programable", "428 [23/09] > 418 [15/07] > 439 [18/06] > 418 [21/05]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "1", "128", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.3216", "-74.806105", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 17, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 1C TR 2 APTO 201 URB VALLE DE", "cliente": "4464656", "medidor": "21484821", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3179748,-74.802058", "cells": ["MZ 1C TR 2 APTO 201 URB VALLE DE", "4464656", "21484821", "5301312", "Corte", "$3.313.840", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368863", "333798198", "Programable", "418 [30/11] > 418 [06/11] > 418 [17/10] > 418 [26/09]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "78", "129", "418 Genérico sin tipificación específica. Seguir regla estándar.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.3216", "-74.806105", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 18, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 1C TORRE 3 APTO 201 URB VALLE", "cliente": "4465835", "medidor": "21484985", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.321224,-74.805882", "cells": ["MZ 1C TORRE 3 APTO 201 URB VALLE", "4465835", "21484985", "5301510", "Corte", "$7.161.528", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368692", "333798247", "Programable", "418 [30/11] > 418 [06/11] > 418 [26/09] > 418 [29/08]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "70", "146", "418 Genérico sin tipificación específica. Seguir regla estándar.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.321224", "-74.805882", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 19, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "AREA COMUN MZ 2A TR 2 URB VALLE", "cliente": "4467433", "medidor": "22256336", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.317967,-74.80204", "cells": ["AREA COMUN MZ 2A TR 2 URB VALLE", "4467433", "22256336", "5301778", "Corte", "$1.966.811", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035369007", "333799900", "Programable", "418 [05/12] > 418 [07/11] > 439 [30/10] > 439 [21/10]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 5.1 km del centroide de su Ciclo/Grupo", "False", "True", "Sector Conflictivo - Precaución Extrema", "41", "243", "418 Genérico sin tipificación específica. Seguir regla estándar.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.278177", "-74.821397", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 20, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 1D TORRE 2 APTO 302 URB VALLE DEL SOL", "cliente": "4463884", "medidor": "21484814", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3215553,-74.806003", "cells": ["MZ 1D TORRE 2 APTO 302 URB VALLE DEL SOL", "4463884", "21484814", "5301168", "Corte", "$5.479.069", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368757", "333798240", "Programable", "418 [30/11] > 418 [06/11] > 439 [30/10] > 418 [26/09]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 5.1 km del centroide de su Ciclo/Grupo", "False", "True", "Sector Conflictivo - Precaución Extrema", "76", "185", "418 Genérico sin tipificación específica. Seguir regla estándar.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.278177", "-74.821397", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 21, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 1D TORRE 2 APTO 304 URB VALLE DEL SOL", "cliente": "4463890", "medidor": "21484816", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3180328,-74.801944", "cells": ["MZ 1D TORRE 2 APTO 304 URB VALLE DEL SOL", "4463890", "21484816", "5301170", "Corte", "$3.178.596", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368877", "333798241", "Programable", "418 [30/11] > 418 [06/11] > 418 [17/10] > 439 [09/10]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 5.1 km del centroide de su Ciclo/Grupo", "False", "True", "Sector Conflictivo - Precaución Extrema", "32", "187", "418 Genérico sin tipificación específica. Seguir regla estándar.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.278177", "-74.821397", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 22, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 1D TORRE 2 APTO 402 URB VALLE DEL SOL", "cliente": "4463896", "medidor": "21484920", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3180398,-74.801924", "cells": ["MZ 1D TORRE 2 APTO 402 URB VALLE DEL SOL", "4463896", "21484920", "5301172", "Corte", "$64.079", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035356295", "333779361", "Pre-asignado", "418 [30/11] > 428 [28/08] > 418 [18/08] > 418 [25/07]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 5.1 km del centroide de su Ciclo/Grupo", "False", "True", "Sector Conflictivo - Precaución Extrema", "2", "189", "418 Genérico sin tipificación específica. Seguir regla estándar.", "LUNA FABIO", "15/12/2026", "📍 Abrir GPS", "4.278177", "-74.821397", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 23, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 2A TR 4 APTO 104 URB VALLE DE", "cliente": "4461009", "medidor": "22256393", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3180157,-74.802013", "cells": ["MZ 2A TR 4 APTO 104 URB VALLE DE", "4461009", "22256393", "5300726", "Corte", "$71.610", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368694", "333798215", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 5.1 km del centroide de su Ciclo/Grupo", "False", "False", "", "1", "264", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.278177", "-74.821397", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 24, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 2A TR 2 APTO 202 URB VALLE DE", "cliente": "4460805", "medidor": "22256477", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3180062,-74.802015", "cells": ["MZ 2A TR 2 APTO 202 URB VALLE DE", "4460805", "22256477", "5300658", "Corte", "$131.560", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035369123", "333792684", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 5.1 km del centroide de su Ciclo/Grupo", "False", "True", "Sector Conflictivo - Precaución Extrema", "1", "232", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.278177", "-74.821397", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 25, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 2A TR 4 APTO 103 URB VALLE DE", "cliente": "4461006", "medidor": "22256392", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3179823,-74.80202", "cells": ["MZ 2A TR 4 APTO 103 URB VALLE DE", "4461006", "22256392", "5300725", "Corte", "$7.055.031", "CORAZON DE CUNDINAMARCA", "GIRARDOT", "20", "335", "Ciclo 4 CO-Corte Masivo", "1035368702", "333798212", "Programable", "418 [05/12] > 418 [07/11] > 439 [30/10] > 439 [21/10]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 5.1 km del centroide de su Ciclo/Grupo", "False", "True", "Sector Conflictivo - Precaución Extrema", "68", "263", "418 Genérico sin tipificación específica. Seguir regla estándar.", "LUNA FABIO", "16/12/2026", "📍 Abrir GPS", "4.278118", "-74.821357", "MSGIU34", "MAESTRO COORDENADAS UNIFICADO"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : ''),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${safeV}</td>`;
+    }).join('');
+
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${r.is_nueva
+        ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>

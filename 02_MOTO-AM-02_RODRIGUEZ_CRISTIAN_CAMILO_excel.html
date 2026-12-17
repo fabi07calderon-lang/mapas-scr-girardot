@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-AM-02 · RODRIGUEZ CRISTIAN CAMILO · 2026-12-17</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #1976D2">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-AM-02 - RODRIGUEZ CRISTIAN CAMILO</div>
+        <div class="xl-sub">Moto · 2026-12-17 · RICAURTE · 19 órdenes · Deuda: $13.260.065</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="02_MOTO-AM-02_RODRIGUEZ_CRISTIAN_CAMILO.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="02_MOTO-AM-02_RODRIGUEZ_CRISTIAN_CAMILO_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (19)</button>
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/19 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-AM-02)</span>
+    <span id="lblVisibleCount">19 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2026-12-17_MOTO-AM-02";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: Dista 3.0 km de su Transformador E2097TR1 (radio 0.2 km) (ir por dirección física)", "direccion": "MZ B LT 1 URB ISLA DEL SOL", "cliente": "4704631", "medidor": "44844", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MZ+B+LT+1+URB+ISLA+DEL+SOL%2C+RICAURTE%2C+Colombia", "cells": ["MZ B LT 1 URB ISLA DEL SOL", "4704631", "44844", "5340224", "Corte", "$4.402.230", "ISLA DEL SOL", "RICAURTE", "33", "301", "Ciclo 4 CO-Corte Masivo", "1035356433", "333775666", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: Dista 3.0 km de su Transformador E2097TR1 (radio 0.2 km) (ir por dirección física)", "False", "False", "", "1", "64", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSRTU04", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 4 A # 2 - 06", "cliente": "4219405", "medidor": "2841197", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.289658,-74.794514", "cells": ["CL 4 A # 2 - 06", "4219405", "2841197", "5219405", "Corte", "$65.278", "ALTO MAGDALENA", "RICAURTE", "33", "303", "Ciclo 4 CO-Corte Masivo", "1035356282", "333783088", "Pre-asignado", "460 [06/07] > 411 [06/07] > 433 [11/06] > 750 [05/06]", "PAGO TARDÍO HABITUAL (433/422)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "42", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "4.289658", "-74.794514", "MSRTU08", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 10 NO 11 110", "cliente": "4147781", "medidor": "50439871", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28696267,-74.775718", "cells": ["CL 10 NO 11 110", "4147781", "50439871", "5147781", "Corte", "$2.926.849", "ALTO MAGDALENA", "RICAURTE", "33", "303", "Ciclo 4 CO-Corte Masivo", "1035356504", "333785560", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "150", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "4.28696267", "-74.775718", "MSRTU08", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 4, "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "CL 14 C NO 12 - 247 TO5 PFPF", "cliente": "300211710", "medidor": "9096", "has_gps": false, "maps_url": "", "cells": ["CL 14 C NO 12 - 247 TO5 PFPF", "300211710", "9096", "SIN CUENTA EN MAESTRO", "Corte", "$250.942", "RICAURTE", "RICAURTE", "32", "309", "Ciclo 4 CO-Corte Masivo", "1035356534", "333784777", "Pre-asignado", "418 [28/08]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "256", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSRTU09", "CENTROIDE BARRIO"]}, {"paso": 5, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "BARBADOS 26", "cliente": "4131444", "medidor": "20323211", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.27078383,-74.76356", "cells": ["BARBADOS 26", "4131444", "20323211", "5131444", "Corte", "$1.154.942", "URB. BARBADOS", "RICAURTE", "32", "317", "Ciclo 4 CO-Corte Masivo", "1035356663", "333784757", "Pre-asignado", "418 [12/11] > 460 [08/08] > 411 [05/08] > 418 [13/05]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "2", "26", "418 Genérico sin tipificación específica. Seguir regla estándar.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "4.27078383", "-74.76356", "MSRTU07", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 6, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CN PTO PE�ALISA LT BARBADOS CA 12", "cliente": "4131431", "medidor": "50434616", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.26915367,-74.765305", "cells": ["CN PTO PE�ALISA LT BARBADOS CA 12", "4131431", "50434616", "5131431", "Corte", "$546.784", "URB. BARBADOS", "RICAURTE", "32", "317", "Ciclo 4 CO-Corte Masivo", "1035356393", "333784762", "Pre-asignado", "422 [04/09] > 422 [05/08] > 433 [18/06] > 422 [13/05]", "PAGO TARDÍO HABITUAL (422)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "12", "Cliente con 4 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "4.26915367", "-74.765305", "MSRTU07", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 7, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "GIBRALTAR 4", "cliente": "4132791", "medidor": "18667094", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2659595,-74.762379", "cells": ["GIBRALTAR 4", "4132791", "18667094", "5132791", "Corte", "$93.170", "RICAURTE", "RICAURTE", "32", "316", "Ciclo 4 CO-Corte Masivo", "1035356105", "333785540", "Pre-asignado", "462 [07/09] > 411 [04/09]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "115", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "4.2659595", "-74.762379", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "URB GIBRALTAR CASA 24", "cliente": "4132034", "medidor": "4352299", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.26451417,-74.763603", "cells": ["URB GIBRALTAR CASA 24", "4132034", "4352299", "5132034", "Corte", "$447.027", "RICAURTE", "RICAURTE", "32", "316", "Ciclo 4 CO-Corte Masivo", "1035356429", "333784767", "Pre-asignado", "462 [24/09] > 411 [04/09]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "127", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "4.26451417", "-74.763603", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 9, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "URB CADIZ # 31", "cliente": "4131636", "medidor": "16412334", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.26009117,-74.769649", "cells": ["URB CADIZ # 31", "4131636", "16412334", "5131636", "Corte", "$335.976", "RICAURTE", "RICAURTE", "32", "316", "Ciclo 4 CO-Corte Masivo", "1035356474", "333784775", "Pre-asignado", "433 [11/11] > 433 [04/09] > 422 [05/08] > 460 [18/06]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "80", "Cliente con 3 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "4.26009117", "-74.769649", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "FIGUEIRA 32", "cliente": "4130330", "medidor": "120412667", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.253539,-74.766195", "cells": ["FIGUEIRA 32", "4130330", "120412667", "5130330", "Corte", "$165.635", "RICAURTE", "RICAURTE", "32", "315", "Ciclo 4 CO-Corte Masivo", "1035356590", "333785533", "Pre-asignado", "433 [11/11] > 443 [04/09] > 422 [05/08] > 460 [22/06]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "148", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "4.253539", "-74.766195", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 11, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "FIGUEIRA 8", "cliente": "4132058", "medidor": "23527138", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2552165,-74.763207", "cells": ["FIGUEIRA 8", "4132058", "23527138", "5132058", "Corte", "$503.251", "RICAURTE", "RICAURTE", "32", "315", "Ciclo 4 CO-Corte Masivo", "1035356411", "333784764", "Pre-asignado", "443 [04/09]", "NO HAY QUIEN ATIENDA (443)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "129", "No hay quien atienda (443). Seguir regla estándar de visita.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "4.2552165", "-74.763207", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "FENICIA 8", "cliente": "4130339", "medidor": "21440926", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.25668567,-74.761766", "cells": ["FENICIA 8", "4130339", "21440926", "5130339", "Corte", "$130.814", "RICAURTE", "RICAURTE", "32", "315", "Ciclo 4 CO-Corte Masivo", "1035356630", "333785537", "Pre-asignado", "433 [11/11] > 418 [16/09] > 443 [04/09] > 422 [05/08]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "92", "Cliente con 3 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "4.25668567", "-74.761766", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "URB DELFOS #9", "cliente": "4131664", "medidor": "4352286", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2589265,-74.763806", "cells": ["URB DELFOS #9", "4131664", "4352286", "5131664", "Corte", "$79.053", "RICAURTE", "RICAURTE", "32", "315", "Ciclo 4 CO-Corte Masivo", "1035356180", "333785544", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "10", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "4.2589265", "-74.763806", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 14, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CN CLUB PE�ALISA EFESO CA 32", "cliente": "4132017", "medidor": "45153494", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2620295,-74.762522", "cells": ["CN CLUB PE�ALISA EFESO CA 32", "4132017", "45153494", "5132017", "Corte", "$449.850", "RICAURTE", "RICAURTE", "32", "315", "Ciclo 4 CO-Corte Masivo", "1035356425", "333784766", "Pre-asignado", "422 [05/08] > 418 [07/07]", "PAGO TARDÍO HABITUAL (422)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "75", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "4.2620295", "-74.762522", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 15, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "HAWAI 53 PENALIZA", "cliente": "4131715", "medidor": "18304652", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.26035233,-74.759587", "cells": ["HAWAI 53 PENALIZA", "4131715", "18304652", "5131715", "Corte", "$531.727", "PUERTO PEÑALIZA", "RICAURTE", "32", "317", "Ciclo 4 CO-Corte Masivo", "1035356403", "333784763", "Pre-asignado", "422 [05/08] > 422 [18/06] > 422 [13/05]", "PAGO TARDÍO HABITUAL (422)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "101", "Cliente con 3 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "4.26035233", "-74.759587", "MSRTU06", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 16, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "REVISAR", "coord_alerta": "REVISAR CICLO/SECTOR: Dirección indica 'PENALIZA' (a 4.4 km), pero figura en Barrio 'RICAURTE'", "direccion": "FENICIA 22 PENALIZA", "cliente": "4131875", "medidor": "22353728", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.25779083,-74.757302", "cells": ["FENICIA 22 PENALIZA", "4131875", "22353728", "5131875", "Corte", "$365.150", "RICAURTE", "RICAURTE", "32", "315", "Ciclo 4 CO-Corte Masivo", "1035356456", "333784770", "Pre-asignado", "418 [16/09] > 460 [22/07] > 411 [21/07]", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "DEUDA PENDIENTE", "REVISAR CICLO/SECTOR: Dirección indica 'PENALIZA' (a 4.4 km), pero figura en Barrio 'RICAURTE'", "False", "False", "", "1", "104", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO). Camioneta no sería efectiva por afectación a terceros o acceso cerrado. Asignar moto.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "4.25779083", "-74.757302", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 17, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: Dista 1.8 km de su Transformador E3943TR1 (radio 0.4 km) (ir por dirección física)", "direccion": "LT 19 LISBOA CN PUERTO PE�ALIZA", "cliente": "4240666", "medidor": "21817807", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=LT+19+LISBOA+CN+PUERTO+PE%EF%BF%BDALIZA%2C+RICAURTE%2C+Colombia", "cells": ["LT 19 LISBOA CN PUERTO PE�ALIZA", "4240666", "21817807", "5240666", "Corte", "$414.088", "CONJ. PUERTO PEÑALIZA", "RICAURTE", "32", "317", "Ciclo 4 CO-Corte Masivo", "1035356441", "333784769", "Pre-asignado", "422 [05/08]", "PAGO TARDÍO HABITUAL (422)", "DEUDA PENDIENTE", "COORD. NO FIABLE: Dista 1.8 km de su Transformador E3943TR1 (radio 0.4 km) (ir por dirección física)", "False", "False", "", "1", "135", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSRTU03", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 18, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "IBIZA 11 PE�ALIZA", "cliente": "4131869", "medidor": "44646", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.26805583,-74.758606", "cells": ["IBIZA 11 PE�ALIZA", "4131869", "44646", "5131869", "Corte", "$343.921", "PUERTO PEÑALIZA", "RICAURTE", "32", "317", "Ciclo 4 CO-Corte Masivo", "1035356472", "333784774", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "158", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "RODRIGUEZ CRISTIAN CAMILO", "15/12/2026", "📍 Abrir GPS", "4.26805583", "-74.758606", "MSRTU06", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 19, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 17 A NO 17 - 15 TO2 AP 116", "cliente": "212712910", "medidor": "17997137", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2879828,-74.76363725", "cells": ["KR 17 A NO 17 - 15 TO2 AP 116", "212712910", "17997137", "7173270", "Corte", "$53.378", "COND. SAN MARCOS", "RICAURTE", "02", "334", "Ciclo 4 CO-Corte Masivo", "1035368763", "333794792", "Programable", "418 [28/10] > 460 [27/08] > 411 [25/08]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "267", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "RODRIGUEZ CRISTIAN CAMILO", "16/12/2026", "📍 Abrir GPS", "4.2879828", "-74.76363725", "MSRTU02", "MAESTRO COORDENADAS UNIFICADO"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : ''),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${safeV}</td>`;
+    }).join('');
+
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${r.is_nueva
+        ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>
