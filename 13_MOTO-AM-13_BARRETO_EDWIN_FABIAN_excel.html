@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-AM-13 · BARRETO EDWIN FABIAN · 2026-12-18</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .chip.chip-danger { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .chip.chip-danger.active { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .xl-noasig-banner { background: #fef2f2; border-bottom: 2px solid #dc2626; color: #991b1b; padding: 7px 12px; font-size: 11.5px; line-height: 1.35; flex-shrink: 0; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-no-asig { background: #fef2f2 !important; color: #7f1d1d; }
+  table.xl-grid tbody tr.row-no-asig td.col-fix0, table.xl-grid tbody tr.row-no-asig td.col-fix1 { background: #fecaca !important; color: #991b1b; }
+  .badge-no-asig { display: inline-block; background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+  .badge-ok-asig { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #0288D1">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-AM-13 - BARRETO EDWIN FABIAN</div>
+        <div class="xl-sub">Moto · 2026-12-18 · GIRARDOT · 24 órdenes · Deuda: $10.957.196</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="13_MOTO-AM-13_BARRETO_EDWIN_FABIAN.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="13_MOTO-AM-13_BARRETO_EDWIN_FABIAN_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+  
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (24)</button>
+      
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/24 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-AM-13)</span>
+    <span id="lblVisibleCount">24 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2026-12-18_MOTO-AM-13";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 16 NO 4 - 59", "cliente": "4040043", "medidor": "99981", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.292567,-74.802831", "cells": ["CL 16 NO 4 - 59", "4040043", "99981", "5040043", "Corte", "$443.050", "ALTO DE LA CRUZ", "GIRARDOT", "08", "335", "Ciclo 5 CO- Recorte Masivo", "1035383526", "333813267", "Programable", "411 [01/12] > 460 [17/10] > 411 [16/10] > 411 [28/09]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "1", "559", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.292567", "-74.802831", "MSGIU01", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 15 NO 3 - 64 AP", "cliente": "4039463", "medidor": "74340", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29136517,-74.80261", "cells": ["CL 15 NO 3 - 64 AP", "4039463", "74340", "5039463", "Corte", "$407.339", "ALTO DE LA CRUZ", "GIRARDOT", "08", "335", "Ciclo 4 CO-Corte Masivo", "1035383560", "333810057", "Programable", "433 [01/12] > 636 [25/08] > 420 [06/08] > 420 [14/07]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "477", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.29136517", "-74.80261", "MSGIU01", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 4 NO 14 78 AP 2 AP 0", "cliente": "300002488", "medidor": "23925148", "has_gps": false, "maps_url": "", "cells": ["KR 4 NO 14 78 AP 2 AP 0", "300002488", "23925148", "SIN CUENTA EN MAESTRO", "Corte", "$151.722", "ALTO DE LA CRUZ", "GIRARDOT", "08", "335", "Ciclo 5 CO- Recorte Masivo", "1035383803", "333813265", "Programable", "418 [05/12] > 418 [23/11] > 411 [04/11] > 418 [19/10]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "3", "408", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSGIU01", "CENTROIDE GRUPO LECTURA"]}, {"paso": 4, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 20 B NO 2 A - 39", "cliente": "4033544", "medidor": "81002963", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29295567,-74.798961", "cells": ["CL 20 B NO 2 A - 39", "4033544", "81002963", "5033544", "Corte", "$78.643", "LAS ROSAS", "GIRARDOT", "08", "334", "Ciclo 4 CO-Corte Masivo", "1035383330", "333810876", "Programable", "428 [16/12] > 427 [02/12] > 418 [30/10] > 418 [01/08]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Alerta Histórica: Zona de Orden Público (428)", "1", "391", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.29295567", "-74.798961", "MSGIU16", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 5, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 20 C NO 2 - 25", "cliente": "4033560", "medidor": "71210094", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29243917,-74.798317", "cells": ["CL 20 C NO 2 - 25", "4033560", "71210094", "5033560", "Corte", "$61.680", "LAS ROSAS", "GIRARDOT", "08", "334", "Ciclo 4 CO-Corte Masivo", "1035383406", "333810906", "Programable", "428 [16/12] > 428 [02/12] > 428 [03/10] > 439 [14/08]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Alerta Histórica: Zona de Orden Público (428)", "1", "363", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.29243917", "-74.798317", "MSGIU16", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 6, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 1 E NO 20 A - 90", "cliente": "4029043", "medidor": "71209946", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29146967,-74.798686", "cells": ["KR 1 E NO 20 A - 90", "4029043", "71209946", "5029043", "Corte", "$78.643", "LAS ROSAS", "GIRARDOT", "08", "334", "Ciclo 4 CO-Corte Masivo", "1035383327", "333810874", "Programable", "428 [16/12] > 428 [02/12] > 460 [05/09] > 428 [27/08]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Alerta Histórica: Zona de Orden Público (428)", "1", "220", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.29146967", "-74.798686", "MSGIU16", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 7, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 21 NO 1 D - 11", "cliente": "4035407", "medidor": "71214437", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29153233,-74.796979", "cells": ["CL 21 NO 1 D - 11", "4035407", "71214437", "5035407", "Corte", "$81.727", "LAS BOCAS", "GIRARDOT", "08", "334", "Ciclo 4 CO-Corte Masivo", "1035383312", "333810870", "Programable", "428 [16/12] > 428 [02/12] > 439 [29/09] > 422 [01/07]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "1", "457", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.29153233", "-74.796979", "MSGIU16", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 20 C BIS NO 1 B - 20", "cliente": "4035404", "medidor": "83616", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29020867,-74.797521", "cells": ["CL 20 C BIS NO 1 B - 20", "4035404", "83616", "5035404", "Corte", "$69.905", "LAS BOCAS", "GIRARDOT", "08", "334", "Ciclo 4 CO-Corte Masivo", "1035383371", "333810890", "Programable", "428 [16/12] > 428 [02/12] > 428 [08/10] > 428 [28/08]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "1", "58", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.29020867", "-74.797521", "MSGIU16", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 9, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MNZ A CASA 4 P/BOCAS BOGOTA", "cliente": "4034964", "medidor": "22584385", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29005467,-74.796815", "cells": ["MNZ A CASA 4 P/BOCAS BOGOTA", "4034964", "22584385", "5034964", "Corte", "$67.437", "LAS BOCAS", "GIRARDOT", "08", "334", "Ciclo 4 CO-Corte Masivo", "1035383381", "333810895", "Programable", "428 [16/12] > 428 [02/12] > 428 [08/10] > 428 [28/08]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "1", "92", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.29005467", "-74.796815", "MSGIU16", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MNZ A CASA 10 P/BOCAS BOGOT", "cliente": "4034808", "medidor": "22264552", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28967167,-74.796705", "cells": ["MNZ A CASA 10 P/BOCAS BOGOT", "4034808", "22264552", "5034808", "Corte", "$60.192", "LAS BOCAS", "GIRARDOT", "08", "334", "Ciclo 4 CO-Corte Masivo", "1035383412", "333810909", "Programable", "428 [16/12] > 428 [02/12] > 439 [14/08] > 428 [08/05]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Alerta Histórica: Zona de Orden Público (428)", "1", "75", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.28967167", "-74.796705", "MSGIU16", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 11, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 20KR 1 BOCAS BTA", "cliente": "4034653", "medidor": "50321", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28935233,-74.797111", "cells": ["CL 20KR 1 BOCAS BTA", "4034653", "50321", "5034653", "Corte", "$57.979", "LAS BOCAS", "GIRARDOT", "08", "334", "Ciclo 4 CO-Corte Masivo", "1035383420", "333810910", "Programable", "428 [16/12] > 428 [02/12] > 428 [26/08] > 439 [14/08]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Alerta Histórica: Zona de Orden Público (428)", "1", "17", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.28935233", "-74.797111", "MSGIU16", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 20 A NO 1 - 18", "cliente": "4035222", "medidor": "19603965", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28885917,-74.798643", "cells": ["CL 20 A NO 1 - 18", "4035222", "19603965", "5035222", "Corte", "$157.198", "LAS BOCAS", "GIRARDOT", "08", "335", "Ciclo 4 CO-Corte Masivo", "1035383790", "333810071", "Programable", "428 [16/12] > 418 [01/12] > 418 [07/11] > 418 [16/10]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "46", "123", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.28885917", "-74.798643", "MSGIU16", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 20 B NO 1 A - BIS - 29", "cliente": "4218789", "medidor": "20354135", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2894565,-74.798924", "cells": ["CL 20 B NO 1 A - BIS - 29", "4218789", "20354135", "5218789", "Corte", "$43.195", "LAS BOCAS", "GIRARDOT", "08", "335", "Ciclo 4 CO-Corte Masivo", "1035383535", "333811682", "Programable", "418 [03/12] > 428 [03/10] > 439 [14/08]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "132", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.2894565", "-74.798924", "MSGIU16", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 14, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 16 NO 1 - 77", "cliente": "4583252", "medidor": "12134434", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28913517,-74.799363", "cells": ["CL 16 NO 1 - 77", "4583252", "12134434", "5320277", "Corte", "$49.756", "PUERTO MONGUI", "GIRARDOT", "08", "335", "Ciclo 4 CO-Corte Masivo", "1035383483", "333811664", "Programable", "418 [04/12] > 428 [09/09]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "235", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.28913517", "-74.799363", "MSGIU22", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 15, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 1 NO 14 - 93", "cliente": "4028482", "medidor": "21520722", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2885955,-74.800077", "cells": ["KR 1 NO 14 - 93", "4028482", "21520722", "5028482", "Corte", "$120.665", "LAS BOCAS", "GIRARDOT", "08", "335", "Ciclo 4 CO-Corte Masivo", "1035383838", "333810080", "Programable", "428 [16/12] > 418 [01/12] > 428 [03/10] > 418 [18/08]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Alerta Histórica: Zona de Orden Público (428)", "1", "297", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.2885955", "-74.800077", "MSGIU16", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 16, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 2 NO 10 - 53", "cliente": "4029074", "medidor": "80036349", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28808517,-74.803426", "cells": ["KR 2 NO 10 - 53", "4029074", "80036349", "5029074", "Corte", "$38.036", "10 DE MAYO", "GIRARDOT", "09", "335", "Ciclo 4 CO-Corte Masivo", "1035383586", "333811699", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "281", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.28808517", "-74.803426", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 17, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 9 NO 2 - 20", "cliente": "4035930", "medidor": "10008909", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28790083,-74.803855", "cells": ["CL 9 NO 2 - 20", "4035930", "10008909", "5035930", "Corte", "$5.331.687", "10 DE MAYO", "GIRARDOT", "09", "335", "Ciclo 5 CO- Recorte Masivo", "1035383459", "333813302", "Programable", "420 [14/07] > 439 [22/06] > 411 [11/05] > 439 [05/05]", "REITERATIVO 420: SE ENCONTRÓ SUSPENDIDO (1x)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "97", "286", "El predio ya fue cortado y en 1 visitas recientes se constató 420 (Sigue suspendido). Asignar moto para toma de soporte y foto; libera cupo de camioneta.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.28790083", "-74.803855", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 18, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 9 NO 3 - 71", "cliente": "4035953", "medidor": "84680", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28789717,-74.805251", "cells": ["CL 9 NO 3 - 71", "4035953", "84680", "5035953", "Corte", "$557.417", "PUERTO CABRERA", "GIRARDOT", "09", "335", "Ciclo 5 CO- Recorte Masivo", "1035383434", "333813288", "Programable", "411 [01/12] > 460 [19/10] > 411 [19/10] > 411 [14/09]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "1", "481", "Histórico con 4 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.28789717", "-74.805251", "MSGIU22", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 19, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 4 NO 8 - 36", "cliente": "4027013", "medidor": "202508015467", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2871955,-74.805623", "cells": ["KR 4 NO 8 - 36", "4027013", "202508015467", "5027013", "Corte", "$48.229", "PUERTO MONTERO", "GIRARDOT", "09", "335", "Ciclo 4 CO-Corte Masivo", "1035383497", "333811671", "Programable", "418 [03/12]", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "12", "395", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO). Camioneta no sería efectiva por afectación a terceros o acceso cerrado. Asignar moto.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.2871955", "-74.805623", "MSGIU22", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 20, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 8 NO 1 - 27", "cliente": "4038483", "medidor": "25660386", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28630233,-74.805154", "cells": ["CL 8 NO 1 - 27", "4038483", "25660386", "5038483", "Corte", "$71.138", "PUERTO CABRERA", "GIRARDOT", "09", "335", "Ciclo 4 CO-Corte Masivo", "1035383358", "333810887", "Programable", "428 [16/12] > 418 [01/12] > 428 [29/09]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Alerta Histórica: Zona de Orden Público (428)", "1", "367", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.28630233", "-74.805154", "MSGIU22", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 21, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 7 NO 5 - 80", "cliente": "4038278", "medidor": "21482733", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28791317,-74.807742", "cells": ["CL 7 NO 5 - 80", "4038278", "21482733", "5038278", "Corte", "$996.827", "PUERTO MONTERO", "GIRARDOT", "09", "335", "Ciclo 5 CO- Recorte Masivo", "1035383216", "333813299", "Programable", "411 [27/11] > 411 [04/11] > 428 [19/09] > 428 [30/07]", "ORDEN PÚBLICO (428)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "True", "Alerta Histórica: Zona de Orden Público (428)", "5", "581", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.28791317", "-74.807742", "MSGIU22", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 22, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 7 NO 6 - 26", "cliente": "4038283", "medidor": "4682", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2881015,-74.808038", "cells": ["CL 7 NO 6 - 26", "4038283", "4682", "5038283", "Corte", "$956.385", "SAN MIGUEL", "GIRARDOT", "09", "335", "Ciclo 5 CO- Recorte Masivo", "1035383238", "333813298", "Programable", "420 [27/11] > 411 [05/11] > 418 [20/10] > 411 [25/09]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "7", "590", "Histórico con 3 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.2881015", "-74.808038", "MSGIU24", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 23, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 5 NO 10 - 51", "cliente": "4219585", "medidor": "70905113", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28967067,-74.805428", "cells": ["KR 5 NO 10 - 51", "4219585", "70905113", "5219585", "Corte", "$153.359", "SAN MIGUEL", "GIRARDOT", "09", "335", "Ciclo 4 CO-Corte Masivo", "1035383801", "333810070", "Programable", "462 [04/12] > 411 [01/12] > 462 [02/10] > 411 [30/09]", "CLIENTE AUTORECONECTADO (462 - FRAUDE) (3x)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "120", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.28967067", "-74.805428", "MSGIU24", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 24, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 11 NO 5 - 45", "cliente": "4039538", "medidor": "71201141", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29022433,-74.805546", "cells": ["CL 11 NO 5 - 45", "4039538", "71201141", "5039538", "Corte", "$874.987", "ALTO DE LA CRUZ", "GIRARDOT", "09", "335", "Ciclo 5 CO- Recorte Masivo", "1035383267", "333813297", "Programable", "411 [23/11] > 411 [04/11] > 411 [16/10] > 411 [25/09]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "4", "108", "Histórico con 5 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "BARRETO EDWIN FABIAN", "17/12/2026", "📍 Abrir GPS", "4.29022433", "-74.805546", "MSGIU01", "MAESTRO COORDENADAS UNIFICADO"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'noasig' && !r.no_asignada) return;
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + (r.motivo_no_asignada || '') + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.no_asignada ? 'row-no-asig' : (r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : '')),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      let cellHtml = safeV;
+      if (hLow === 'estado despacho') {
+        cellHtml = r.no_asignada
+          ? `<span class="badge-no-asig">${safeV}</span>`
+          : `<span class="badge-ok-asig">${safeV || '✅ Asignada'}</span>`;
+      }
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${cellHtml}</td>`;
+    }).join('');
+
+    const noAsigPillGps = r.no_asignada ? '<span class="badge-no-asig" style="margin-right:4px" title="Orden NO ASIGNADA: Posible motivo anulada o ya ejecutada">🚫 No Asignada</span>' : '';
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${noAsigPillGps}${r.is_nueva
+        ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>
