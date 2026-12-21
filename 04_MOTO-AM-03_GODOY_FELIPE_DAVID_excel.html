@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-AM-03 · GODOY FELIPE DAVID · 2026-12-21</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .chip.chip-danger { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .chip.chip-danger.active { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .xl-noasig-banner { background: #fef2f2; border-bottom: 2px solid #dc2626; color: #991b1b; padding: 7px 12px; font-size: 11.5px; line-height: 1.35; flex-shrink: 0; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-no-asig { background: #fef2f2 !important; color: #7f1d1d; }
+  table.xl-grid tbody tr.row-no-asig td.col-fix0, table.xl-grid tbody tr.row-no-asig td.col-fix1 { background: #fecaca !important; color: #991b1b; }
+  .badge-no-asig { display: inline-block; background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+  .badge-ok-asig { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #7B1FA2">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-AM-03 - GODOY FELIPE DAVID</div>
+        <div class="xl-sub">Moto · 2026-12-21 · FLANDES · 27 órdenes · Deuda: $30.664.914</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="04_MOTO-AM-03_GODOY_FELIPE_DAVID.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="04_MOTO-AM-03_GODOY_FELIPE_DAVID_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+  
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (27)</button>
+      
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/27 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-AM-03)</span>
+    <span id="lblVisibleCount">27 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2026-12-21_MOTO-AM-03";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CLL 12 CRA 7 ESQUINA", "cliente": "4222744", "medidor": "8317520", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29037067,-74.813439", "cells": ["CLL 12 CRA 7 ESQUINA", "4222744", "8317520", "5222744", "Corte", "$84.258", "TRIANA", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035401963", "333820524", "Pre-asignado", "666 [25/11] > 411 [20/11] > 460 [19/09] > 411 [17/09]", "SUSPENSIÓN EQUIVOCADA PREVIA (666 - SIN COBRO)", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 48.1 km del centroide de su Ciclo/Grupo", "False", "False", "", "29", "415", "Reconexión anterior realizada ok sin cobro al cliente por suspensión equivocada de la empresa (666). Asignar moto para verificación preventiva y liberar cupo de camioneta.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "4.29037067", "-74.813439", "MSFDU05", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 9 NO 13 85", "cliente": "4079783", "medidor": "8002763", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29083067,-74.815412", "cells": ["KR 9 NO 13 85", "4079783", "8002763", "5079783", "Corte", "$260.524", "SAN LUIS", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402328", "333820518", "Pre-asignado", "418 [20/11] > 424 [20/08] > 424 [21/05]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 48.3 km del centroide de su Ciclo/Grupo", "False", "False", "", "81", "485", "418 Genérico sin tipificación específica. Seguir regla estándar.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "4.29083067", "-74.815412", "MSFDU05", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 11 NO 13 32", "cliente": "4080541", "medidor": "71214395", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29083467,-74.816322", "cells": ["KR 11 NO 13 32", "4080541", "71214395", "5080541", "Corte", "$1.334.696", "SAN LUIS", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402490", "333820512", "Pre-asignado", "418 [20/11] > 418 [18/09] > 418 [20/08] > 418 [17/07]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 48.4 km del centroide de su Ciclo/Grupo", "False", "False", "", "107", "504", "418 Genérico sin tipificación específica. Seguir regla estándar.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "4.29083467", "-74.816322", "MSFDU05", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 4, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR CR 11 N 13 06", "cliente": "4080539", "medidor": "71214480", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29054967,-74.816291", "cells": ["DIR CR 11 N 13 06", "4080539", "71214480", "5080539", "Corte", "$1.260.065", "SAN LUIS", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402507", "333820511", "Pre-asignado", "418 [20/11] > 418 [18/09] > 418 [20/08] > 418 [17/07]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 48.4 km del centroide de su Ciclo/Grupo", "False", "False", "", "99", "503", "418 Genérico sin tipificación específica. Seguir regla estándar.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "4.29054967", "-74.816291", "MSFDU05", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 5, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 13 NO 11 03 LAS ROSAS", "cliente": "4081003", "medidor": "820086", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29044717,-74.816252", "cells": ["CL 13 NO 11 03 LAS ROSAS", "4081003", "820086", "5081003", "Corte", "$1.523.566", "SAN LUIS", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402452", "333820509", "Pre-asignado", "418 [20/11] > 418 [18/09] > 418 [20/08] > 418 [17/07]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 48.4 km del centroide de su Ciclo/Grupo", "False", "False", "", "42", "502", "418 Genérico sin tipificación específica. Seguir regla estándar.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "4.29044717", "-74.816252", "MSFDU05", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 6, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 11 NO 12 11", "cliente": "4080532", "medidor": "71214362", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.290058,-74.816315", "cells": ["KR 11 NO 12 11", "4080532", "71214362", "5080532", "Corte", "$238.754", "SAN LUIS", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402373", "333820519", "Pre-asignado", "418 [20/11] > 428 [18/09] > 418 [20/08] > 418 [17/07]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 48.4 km del centroide de su Ciclo/Grupo", "False", "False", "", "21", "512", "418 Genérico sin tipificación específica. Seguir regla estándar.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "4.290058", "-74.816315", "MSFDU05", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 7, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 12 NO 11 61", "cliente": "4080744", "medidor": "71214399", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29011067,-74.816986", "cells": ["KR 12 NO 11 61", "4080744", "71214399", "5080744", "Corte", "$202.228", "SAN LUIS", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402398", "333820522", "Pre-asignado", "418 [20/11] > 428 [18/09] > 418 [20/08] > 428 [10/06]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 48.5 km del centroide de su Ciclo/Grupo", "False", "False", "", "7", "517", "418 Genérico sin tipificación específica. Seguir regla estándar.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "4.29011067", "-74.816986", "MSFDU05", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR CL 4 N 9 A 40", "cliente": "4069813", "medidor": "70113364", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2836495,-74.815509", "cells": ["DIR CL 4 N 9 A 40", "4069813", "70113364", "5069813", "Corte", "$37.618", "LA CEIBA", "FLANDES", "11", "331", "Ciclo 4 CO-Corte Masivo", "1035402234", "333821419", "Pre-asignado", "418 [24/11]", "418-5: MEDIDOR CON CANDADO/REJA (MOTO O TOP DEUDA)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "12", "262", "418 Tipo 5: Medidor con candado o reja. Camioneta solo si clasifica en Top Deuda.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "4.2836495", "-74.815509", "MSFDU02", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 9, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 4 NO 9 56 B LA CEIBA FLA", "cliente": "4072256", "medidor": "823582", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28362917,-74.816379", "cells": ["CL 4 NO 9 56 B LA CEIBA FLA", "4072256", "823582", "5072256", "Corte", "$3.045.335", "SAN LUIS", "FLANDES", "11", "331", "Ciclo 4 CO-Corte Masivo", "1035402295", "333820507", "Pre-asignado", "443 [24/11] > 443 [10/09] > 443 [20/08] > 418 [17/07]", "NO HAY QUIEN ATIENDA (443)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "122", "461", "No hay quien atienda (443). Seguir regla estándar de visita.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "4.28362917", "-74.816379", "MSFDU05", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "CL 3 NO 9 50 AP 101", "cliente": "300287795", "medidor": "50137", "has_gps": false, "maps_url": "", "cells": ["CL 3 NO 9 50 AP 101", "300287795", "50137", "SIN CUENTA EN MAESTRO", "Corte", "$31.738", "ARBOLEDA REAL", "FLANDES", "11", "331", "Ciclo 4 CO-Corte Masivo", "1035417921", "333845662", "Programable", "418 [03/12] > 418 [20/08]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "366", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "21/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU00", "CENTROIDE GRUPO LECTURA"]}, {"paso": 11, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MPO FLANDES MZ 24 CASA 11 PISO II BARRIO QUINTAS", "cliente": "5120396", "medidor": "94541", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.27643933,-74.81471", "cells": ["MPO FLANDES MZ 24 CASA 11 PISO II BARRIO QUINTAS", "5120396", "94541", "5629410", "Corte", "$132.186", "PUERTO BAHIA", "FLANDES", "10", "335", "Ciclo 5 CO- Recorte Masivo", "1035409640", "333847416", "Programable", "411 [03/12] > 460 [08/08] > 411 [06/08] > 411 [31/07]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "1", "307", "Histórico con 3 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "GODOY FELIPE DAVID", "21/12/2026", "📍 Abrir GPS", "4.27643933", "-74.81471", "MSFDU04", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MPO FLANDES MZ 10 CASA 1 B LAS QUINTAS", "cliente": "190283354", "medidor": "93025", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.27672217,-74.812272", "cells": ["MPO FLANDES MZ 10 CASA 1 B LAS QUINTAS", "190283354", "93025", "6825738", "Corte", "$167.399", "PUERTO BAHIA", "FLANDES", "10", "335", "Ciclo 5 CO- Recorte Masivo", "1035418092", "333847420", "Programable", "411 [03/12] > 462 [03/10] > 411 [30/09]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "1", "539", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "GODOY FELIPE DAVID", "21/12/2026", "📍 Abrir GPS", "4.27672217", "-74.812272", "MSFDU04", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "CL 9 NO 5 LC 2", "cliente": "300327750", "medidor": "202509016593", "has_gps": false, "maps_url": "", "cells": ["CL 9 NO 5 LC 2", "300327750", "202509016593", "SIN CUENTA EN MAESTRO", "Corte", "$9.337.971", "ORQUIDEA REAL II", "FLANDES", "10", "333", "Ciclo 4 CO-Corte Masivo", "1035417645", "333849720", "Programable", "666 [03/12] > 411 [02/12] > 421 [12/11] > 038 [02/10]", "SUSPENSIÓN EQUIVOCADA PREVIA (666 - SIN COBRO)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "2", "941", "Reconexión anterior realizada ok sin cobro al cliente por suspensión equivocada de la empresa (666). Asignar moto para verificación preventiva y liberar cupo de camioneta.", "GODOY FELIPE DAVID", "21/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU03", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 14, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "MP FANDES MZ 37 CS 7 LAS QUINTAS", "cliente": "300354366", "medidor": "202508013840", "has_gps": false, "maps_url": "", "cells": ["MP FANDES MZ 37 CS 7 LAS QUINTAS", "300354366", "202508013840", "SIN CUENTA EN MAESTRO", "Corte", "$171.755", "PUERTO BAHIA", "FLANDES", "10", "335", "Ciclo 4 CO-Corte Masivo", "1035418087", "333843832", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "797", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "GODOY FELIPE DAVID", "21/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU04", "CENTROIDE GRUPO LECTURA"]}, {"paso": 15, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "CL 6 NO 4 A 123 MZ 10 LT 18 LC1", "cliente": "300206700", "medidor": "26996", "has_gps": false, "maps_url": "", "cells": ["CL 6 NO 4 A 123 MZ 10 LT 18 LC1", "300206700", "26996", "SIN CUENTA EN MAESTRO", "Corte", "$58.459", "PUERTO BAHIA", "FLANDES", "10", "335", "Ciclo 5 CO- Recorte Masivo", "1035417740", "333847417", "Programable", "411 [03/12]", "HISTORIAL REGULAR (411)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "2", "522", "Última visita registrada con resultado 411. Seguir criterio estándar de deuda/altura.", "GODOY FELIPE DAVID", "21/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU04", "CENTROIDE GRUPO LECTURA"]}, {"paso": 16, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "MP FLANDES ZONA VERDE COMUNAL FLANDES", "cliente": "300004861", "medidor": "23526283", "has_gps": false, "maps_url": "", "cells": ["MP FLANDES ZONA VERDE COMUNAL FLANDES", "300004861", "23526283", "SIN CUENTA EN MAESTRO", "Corte", "$37.735", "PUERTO BAHIA", "FLANDES", "10", "335", "Ciclo 4 CO-Corte Masivo", "1035417864", "333845657", "Programable", "418 [03/12]", "418-5: MEDIDOR CON CANDADO/REJA (MOTO O TOP DEUDA)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "432", "418 Tipo 5: Medidor con candado o reja. Camioneta solo si clasifica en Top Deuda.", "GODOY FELIPE DAVID", "21/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU04", "CENTROIDE GRUPO LECTURA"]}, {"paso": 17, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "TV 10 B NO 15 49 CA 9", "cliente": "300331199", "medidor": "202508026892", "has_gps": false, "maps_url": "", "cells": ["TV 10 B NO 15 49 CA 9", "300331199", "202508026892", "SIN CUENTA EN MAESTRO", "Corte", "$243.178", "SAN LUIS", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402351", "333821406", "Pre-asignado", "440 [02/10]", "440: CORTE ANULADO MULTICUENTA CONJUNTO", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "3", "778", "Cuenta en conjunto cerrado con corte previo anulado por falta de acceso (440). Asignar a moto.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU05", "CENTROIDE GRUPO LECTURA"]}, {"paso": 18, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "TV 10 B NO 15 49 CA 8", "cliente": "300331198", "medidor": "202508027523", "has_gps": false, "maps_url": "", "cells": ["TV 10 B NO 15 49 CA 8", "300331198", "202508027523", "SIN CUENTA EN MAESTRO", "Corte", "$242.693", "SAN LUIS", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402362", "333821411", "Pre-asignado", "440 [02/10]", "440: CORTE ANULADO MULTICUENTA CONJUNTO", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "3", "777", "Cuenta en conjunto cerrado con corte previo anulado por falta de acceso (440). Asignar a moto.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU05", "CENTROIDE GRUPO LECTURA"]}, {"paso": 19, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "TV 10 B NO 15 49 CA 22", "cliente": "300331206", "medidor": "202508027243", "has_gps": false, "maps_url": "", "cells": ["TV 10 B NO 15 49 CA 22", "300331206", "202508027243", "SIN CUENTA EN MAESTRO", "Corte", "$243.879", "SAN LUIS", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402347", "333821404", "Pre-asignado", "440 [02/10]", "440: CORTE ANULADO MULTICUENTA CONJUNTO", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "3", "771", "Cuenta en conjunto cerrado con corte previo anulado por falta de acceso (440). Asignar a moto.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU05", "CENTROIDE GRUPO LECTURA"]}, {"paso": 20, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "TV 10 B NO 15 49 CA 18", "cliente": "300331196", "medidor": "202508026906", "has_gps": false, "maps_url": "", "cells": ["TV 10 B NO 15 49 CA 18", "300331196", "202508026906", "SIN CUENTA EN MAESTRO", "Corte", "$242.693", "SAN LUIS", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402360", "333821410", "Pre-asignado", "421 [02/10]", "421 Cuenta en Reclamo", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "3", "786", "Visitas recientes con 421 Cuenta en Reclamo. Asignar moto para validación administrativa sin gastar camioneta.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU05", "CENTROIDE GRUPO LECTURA"]}, {"paso": 21, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "TV 10 B NO 15 49 CA 77", "cliente": "300307906", "medidor": "70757", "has_gps": false, "maps_url": "", "cells": ["TV 10 B NO 15 49 CA 77", "300307906", "70757", "SIN CUENTA EN MAESTRO", "Corte", "$120.025", "FLANDES", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402515", "333820523", "Pre-asignado", "418 [05/11] > 418 [20/10] > 440 [02/10]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "5", "726", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU00", "CENTROIDE GRUPO LECTURA"]}, {"paso": 22, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "TV 10 B NO 15 49 CA 14", "cliente": "300331192", "medidor": "202508026901", "has_gps": false, "maps_url": "", "cells": ["TV 10 B NO 15 49 CA 14", "300331192", "202508026901", "SIN CUENTA EN MAESTRO", "Corte", "$242.693", "SAN LUIS", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402358", "333821408", "Pre-asignado", "440 [02/10]", "440: CORTE ANULADO MULTICUENTA CONJUNTO", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "3", "782", "Cuenta en conjunto cerrado con corte previo anulado por falta de acceso (440). Asignar a moto.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU05", "CENTROIDE GRUPO LECTURA"]}, {"paso": 23, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "TV 10 B NO 15 49 CA 19", "cliente": "300331203", "medidor": "202508026907", "has_gps": false, "maps_url": "", "cells": ["TV 10 B NO 15 49 CA 19", "300331203", "202508026907", "SIN CUENTA EN MAESTRO", "Corte", "$243.178", "SAN LUIS", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402352", "333821407", "Pre-asignado", "440 [02/10]", "440: CORTE ANULADO MULTICUENTA CONJUNTO", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "3", "770", "Cuenta en conjunto cerrado con corte previo anulado por falta de acceso (440). Asignar a moto.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU05", "CENTROIDE GRUPO LECTURA"]}, {"paso": 24, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "TV 10 B NO 15 49 CA 21", "cliente": "300331205", "medidor": "202508027242", "has_gps": false, "maps_url": "", "cells": ["TV 10 B NO 15 49 CA 21", "300331205", "202508027242", "SIN CUENTA EN MAESTRO", "Corte", "$243.418", "SAN LUIS", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402349", "333821405", "Pre-asignado", "440 [02/10]", "440: CORTE ANULADO MULTICUENTA CONJUNTO", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "3", "788", "Cuenta en conjunto cerrado con corte previo anulado por falta de acceso (440). Asignar a moto.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU05", "CENTROIDE GRUPO LECTURA"]}, {"paso": 25, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "TV 10 B NO 15 49 CA 20", "cliente": "300331204", "medidor": "202508026910", "has_gps": false, "maps_url": "", "cells": ["TV 10 B NO 15 49 CA 20", "300331204", "202508026910", "SIN CUENTA EN MAESTRO", "Corte", "$242.693", "SAN LUIS", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402356", "333821409", "Pre-asignado", "440 [02/10]", "440: CORTE ANULADO MULTICUENTA CONJUNTO", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "3", "787", "Cuenta en conjunto cerrado con corte previo anulado por falta de acceso (440). Asignar a moto.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU05", "CENTROIDE GRUPO LECTURA"]}, {"paso": 26, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "TV 10 B NO 15 49 CA 75", "cliente": "300307904", "medidor": "70755", "has_gps": false, "maps_url": "", "cells": ["TV 10 B NO 15 49 CA 75", "300307904", "70755", "SIN CUENTA EN MAESTRO", "Corte", "$60.251", "FLANDES", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035402061", "333820525", "Pre-asignado", "418 [20/11] > 440 [02/10]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "5", "725", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GODOY FELIPE DAVID", "18/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU00", "CENTROIDE GRUPO LECTURA"]}, {"paso": 27, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "TV 10 B N 15 - 49", "cliente": "300142478", "medidor": "23914636", "has_gps": false, "maps_url": "", "cells": ["TV 10 B N 15 - 49", "300142478", "23914636", "SIN CUENTA EN MAESTRO", "Corte", "$10.615.926", "SAN LUIS", "FLANDES", "11", "332", "Ciclo 4 CO-Corte Masivo", "1035409735", "333849718", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "2", "469", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "GODOY FELIPE DAVID", "21/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSFDU05", "CENTROIDE GRUPO LECTURA"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'noasig' && !r.no_asignada) return;
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + (r.motivo_no_asignada || '') + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.no_asignada ? 'row-no-asig' : (r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : '')),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      let cellHtml = safeV;
+      if (hLow === 'estado despacho') {
+        cellHtml = r.no_asignada
+          ? `<span class="badge-no-asig">${safeV}</span>`
+          : `<span class="badge-ok-asig">${safeV || '✅ Asignada'}</span>`;
+      }
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${cellHtml}</td>`;
+    }).join('');
+
+    const noAsigPillGps = r.no_asignada ? '<span class="badge-no-asig" style="margin-right:4px" title="Orden NO ASIGNADA: Posible motivo anulada o ya ejecutada">🚫 No Asignada</span>' : '';
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${noAsigPillGps}${r.is_nueva
+        ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>

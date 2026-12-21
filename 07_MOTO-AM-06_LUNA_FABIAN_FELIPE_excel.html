@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-AM-06 · LUNA FABIAN FELIPE · 2026-12-21</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .chip.chip-danger { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .chip.chip-danger.active { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .xl-noasig-banner { background: #fef2f2; border-bottom: 2px solid #dc2626; color: #991b1b; padding: 7px 12px; font-size: 11.5px; line-height: 1.35; flex-shrink: 0; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-no-asig { background: #fef2f2 !important; color: #7f1d1d; }
+  table.xl-grid tbody tr.row-no-asig td.col-fix0, table.xl-grid tbody tr.row-no-asig td.col-fix1 { background: #fecaca !important; color: #991b1b; }
+  .badge-no-asig { display: inline-block; background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+  .badge-ok-asig { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #C2185B">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-AM-06 - LUNA FABIAN FELIPE</div>
+        <div class="xl-sub">Moto · 2026-12-21 · TOCAIMA · 23 órdenes · Deuda: $13.934.084</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="07_MOTO-AM-06_LUNA_FABIAN_FELIPE.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="07_MOTO-AM-06_LUNA_FABIAN_FELIPE_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+  
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (23)</button>
+      
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/23 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-AM-06)</span>
+    <span id="lblVisibleCount">23 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2026-12-21_MOTO-AM-06";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "FCA LA PRIMAVERA LT 1B VDA VASQU", "cliente": "4653564", "medidor": "36943", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.5004095,-74.653828", "cells": ["FCA LA PRIMAVERA LT 1B VDA VASQU", "4653564", "36943", "5331522", "Corte", "$360.131", "VDA. ARMENIA", "TOCAIMA", "19", "311", "Ciclo 4 CO-Corte Masivo", "1035402250", "333823082", "Pre-asignado", "418 [24/11] > 418 [10/11] > 418 [19/10] > 418 [07/10]", "418-5: MEDIDOR CON CANDADO/REJA (MOTO O TOP DEUDA)", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 32.5 km del centroide de su Ciclo/Grupo", "False", "False", "", "23", "34", "418 Tipo 5: Medidor con candado o reja. Camioneta solo si clasifica en Top Deuda.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.27904", "-74.818152", "MSTCV07", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 19 Grupo 301 (dista 15.6 km vs radio 1.9 km; cae cerca del Grupo 311 (4.1 km)) (ir por dirección física)", "direccion": "MP TOCAIMA VD TRIGO COPO CA 20", "cliente": "283598754", "medidor": "SIN MEDIDOR", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MP+TOCAIMA+VD+TRIGO+COPO+CA+20%2C+TOCAIMA%2C+Colombia", "cells": ["MP TOCAIMA VD TRIGO COPO CA 20", "283598754", "0", "SIN CUENTA EN MAESTRO", "Corte", "$1.569.356", "TOCAIMA", "TOCAIMA", "19", "301", "Ciclo 4 CO-Corte Masivo", "1035247422", "333668282", "Pre-asignado", "434 [01/12] > 418 [10/11] > 439 [31/10] > 434 [19/10]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 19 Grupo 301 (dista 15.6 km vs radio 1.9 km; cae cerca del Grupo 311 (4.1 km)) (ir por dirección física)", "False", "False", "", "29", "66", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "LUNA FABIAN FELIPE", "04/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "VD LA UNION PARCELA 46", "cliente": "300200949", "medidor": "33195", "has_gps": false, "maps_url": "", "cells": ["VD LA UNION PARCELA 46", "300200949", "33195", "SIN CUENTA EN MAESTRO", "Corte", "$95.736", "TOCAIMA", "TOCAIMA", "19", "308", "Ciclo 4 CO-Corte Masivo", "1035401928", "333826492", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "14", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSTCV00", "CENTROIDE BARRIO"]}, {"paso": 4, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MP TOCAIMA VASQUEZ", "cliente": "204874315", "medidor": "202508006306", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.453289,-74.647768", "cells": ["MP TOCAIMA VASQUEZ", "204874315", "202508006306", "7066720", "Corte", "$1.033.964", "VDA. VASQUEZ", "TOCAIMA", "19", "311", "Ciclo 4 CO-Corte Masivo", "1035402551", "333826479", "Pre-asignado", "418 [24/11]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "75", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.453289", "-74.647768", "MSTCV10", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 5, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:UBICADA_EN_TOCAIMA(0.7km)_NO_JERUSALEN (descartada en Maestro DELTEC; ir por dirección)", "direccion": "VD CHIMBILA PARCELA NO 2", "cliente": "233858683", "medidor": "20134453", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=VD+CHIMBILA+PARCELA+NO+2%2C+TOCAIMA%2C+Colombia", "cells": ["VD CHIMBILA PARCELA NO 2", "233858683", "20134453", "7501607", "Corte", "$710.985", "TOCAIMA", "TOCAIMA", "19", "306", "Ciclo 4 CO-Corte Masivo", "1035401994", "333826480", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:UBICADA_EN_TOCAIMA(0.7km)_NO_JERUSALEN (descartada en Maestro DELTEC; ir por dirección)", "False", "False", "", "1", "30", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 6, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:COORDENADA_GENERICA (descartada en Maestro DELTEC; ir por dirección)", "direccion": "VRDA EL COPO FINCA LA FLORIDA MPIO DE TOCAIMA", "cliente": "254995214", "medidor": "21383760", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=VRDA+EL+COPO+FINCA+LA+FLORIDA+MPIO+DE+TOCAIMA%2C+TOCAIMA%2C+Colombia", "cells": ["VRDA EL COPO FINCA LA FLORIDA MPIO DE TOCAIMA", "254995214", "21383760", "7698476", "Corte", "$1.126.176", "TOCAIMA", "TOCAIMA", "19", "302", "Ciclo 4 CO-Corte Masivo", "1035247603", "333668288", "Pre-asignado", "434 [01/12] > 418 [10/11] > 439 [31/10] > 418 [07/10]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "COORD. NO FIABLE: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:COORDENADA_GENERICA (descartada en Maestro DELTEC; ir por dirección)", "False", "False", "", "15", "22", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "LUNA FABIAN FELIPE", "04/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 7, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "ACUATA KM 3 VIA TOCAIMA JERUSALEN POCITOS - AZUFRADOS", "cliente": "4123385", "medidor": "50001017", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4830245,-74.646704", "cells": ["ACUATA KM 3 VIA TOCAIMA JERUSALEN POCITOS - AZUFRADOS", "4123385", "50001017", "5123385", "Corte", "$130.167", "TOCAIMA", "TOCAIMA", "19", "306", "Ciclo 4 CO-Corte Masivo", "1035402497", "333826489", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "16", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.463203", "-74.643167", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "FCA EL PORVENIR VDA SANTA ROSA", "cliente": "4475635", "medidor": "22258151", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.482603,-74.666225", "cells": ["FCA EL PORVENIR VDA SANTA ROSA", "4475635", "22258151", "5303368", "Corte", "$60.447", "TOCAIMA", "TOCAIMA", "19", "310", "Ciclo 4 CO-Corte Masivo", "1035402058", "333826500", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "19", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.482537", "-74.66626", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 9, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "FC IGUASAL VD SOLETO", "cliente": "4245355", "medidor": "2974659", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4777063,-74.676848", "cells": ["FC IGUASAL VD SOLETO", "4245355", "2974659", "5245355", "Corte", "$134.875", "VDA. SOLETO", "TOCAIMA", "19", "304", "Ciclo 4 CO-Corte Masivo", "1035402489", "333826488", "Pre-asignado", "434 [22/08]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "26", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.477763", "-74.676893", "MSTCV09", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VD SOLETO FC LA FLORIDA", "cliente": "4124644", "medidor": "8876158", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4789282,-74.680185", "cells": ["VD SOLETO FC LA FLORIDA", "4124644", "8876158", "5124644", "Corte", "$58.083", "TOCAIMA", "TOCAIMA", "19", "304", "Ciclo 4 CO-Corte Masivo", "1035402078", "333826501", "Pre-asignado", "nan [15/10] > 750 [07/10] > 750 [28/09] > CIERRE JORNADA LABORAL [10/09]", "HISTORIAL REGULAR ()", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "30", "Última visita registrada con resultado . Seguir criterio estándar de deuda/altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.478898", "-74.68016", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 11, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VD CAPOTES", "cliente": "4123820", "medidor": "86574", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4950238,-74.691193", "cells": ["VD CAPOTES", "4123820", "86574", "5123820", "Corte", "$101.567", "TOCAIMA", "TOCAIMA", "19", "309", "Ciclo 4 CO-Corte Masivo", "1035402556", "333826491", "Pre-asignado", "434 [22/08]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "63", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.494968", "-74.691338", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VD CAPOTES FC TOPACIO", "cliente": "4235472", "medidor": "86406", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4983572,-74.68699", "cells": ["VD CAPOTES FC TOPACIO", "4235472", "86406", "5235472", "Corte", "$91.493", "VDA. CAPOTES", "TOCAIMA", "19", "309", "Ciclo 4 CO-Corte Masivo", "1035401945", "333826494", "Pre-asignado", "434 [22/08]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "59", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.498398", "-74.686957", "MSTCV08", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VD SANTA ROSA", "cliente": "4123612", "medidor": "1677", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4935997,-74.662747", "cells": ["VD SANTA ROSA", "4123612", "1677", "5123612", "Corte", "$157.799", "TOCAIMA", "TOCAIMA", "19", "310", "Ciclo 4 CO-Corte Masivo", "1035402440", "333826486", "Pre-asignado", "434 [22/08]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "25", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.493647", "-74.662607", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 14, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VD CHIMBILA LOTE 10", "cliente": "4148819", "medidor": "60401231", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4972898,-74.647214", "cells": ["VD CHIMBILA LOTE 10", "4148819", "60401231", "5148819", "Corte", "$141.454", "TOCAIMA", "TOCAIMA", "19", "306", "Ciclo 4 CO-Corte Masivo", "1035402479", "333826487", "Pre-asignado", "434 [27/08] > 434 [22/08]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "54", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.497283", "-74.647217", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 15, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VD VASQUEZ CASA LATA", "cliente": "4139131", "medidor": "40507971", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.5165078,-74.646307", "cells": ["VD VASQUEZ CASA LATA", "4139131", "40507971", "5139131", "Corte", "$178.404", "TOCAIMA", "TOCAIMA", "19", "311", "Ciclo 4 CO-Corte Masivo", "1035402420", "333823083", "Pre-asignado", "434 [11/12] > 418 [24/11] > 434 [22/08]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "3", "52", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.516525", "-74.646302", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 16, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VD VASQUEZ LINEA TRANS ACUATA", "cliente": "4123411", "medidor": "36953798", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.517054,-74.645874", "cells": ["VD VASQUEZ LINEA TRANS ACUATA", "4123411", "36953798", "5123411", "Corte", "$627.545", "TOCAIMA", "TOCAIMA", "19", "311", "Ciclo 4 CO-Corte Masivo", "1035402035", "333826481", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "74", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.516965", "-74.645892", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 17, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE (Origen Excel: CENTROIDE GRUPO LECTURA): Solo centroide aproximado, confirmar dirección física", "direccion": "MP TOCAIMA VD COPO FC LA PALMAS", "cliente": "285000683", "medidor": "20062410", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MP+TOCAIMA+VD+COPO+FC+LA+PALMAS%2C+TOCAIMA%2C+Colombia", "cells": ["MP TOCAIMA VD COPO FC LA PALMAS", "285000683", "20062410", "SIN CUENTA EN MAESTRO", "Corte", "$5.969.586", "TOCAIMA", "TOCAIMA", "19", "301", "Ciclo 4 CO-Corte Masivo", "1035315411", "333737499", "Pre-asignado", "439 [26/11] > 434 [27/08] > 434 [24/08]", "HISTORIAL REGULAR (439)", "DEUDA PENDIENTE", "COORD. NO FIABLE (Origen Excel: CENTROIDE GRUPO LECTURA): Solo centroide aproximado, confirmar dirección física", "False", "False", "", "3", "68", "Última visita registrada con resultado 439. Seguir criterio estándar de deuda/altura.", "LUNA FABIAN FELIPE", "11/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSTCV00", "CENTROIDE GRUPO LECTURA"]}, {"paso": 18, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: Dista 1.9 km de su Transformador E11091TR1 (radio 0.3 km) (ir por dirección física)", "direccion": "VD VASQUEZ", "cliente": "4122484", "medidor": "6762474", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=VD+VASQUEZ%2C+TOCAIMA%2C+Colombia", "cells": ["VD VASQUEZ", "4122484", "6762474", "5122484", "Corte", "$41.120", "TOCAIMA", "TOCAIMA", "19", "311", "Ciclo 4 CO-Corte Masivo", "1035402194", "333826507", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: Dista 1.9 km de su Transformador E11091TR1 (radio 0.3 km) (ir por dirección física)", "False", "False", "", "1", "68", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 19, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MPO TOCAIMA VDA COPO FCA CONCHE SECTOR UMBACAL", "cliente": "211533812", "medidor": "18253294", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.57172167,-74.623218", "cells": ["MPO TOCAIMA VDA COPO FCA CONCHE SECTOR UMBACAL", "211533812", "18253294", "7164954", "Corte", "$70.424", "TOCAIMA", "TOCAIMA", "19", "302", "Ciclo 4 CO-Corte Masivo", "1035401998", "333826497", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "32", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.57172167", "-74.623218", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 20, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA COPO MI CABA�ITA", "cliente": "4244183", "medidor": "206005", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.5834637,-74.61732", "cells": ["VDA COPO MI CABA�ITA", "4244183", "206005", "5244183", "Corte", "$1.041.044", "TOCAIMA", "TOCAIMA", "19", "301", "Ciclo 4 CO-Corte Masivo", "1035402545", "333826478", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "46", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.583378", "-74.617622", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 21, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VD COPO", "cliente": "4125230", "medidor": "432486", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.5836632,-74.618185", "cells": ["VD COPO", "4125230", "432486", "5125230", "Corte", "$78.137", "TOCAIMA", "TOCAIMA", "19", "301", "Ciclo 4 CO-Corte Masivo", "1035401977", "333826495", "Pre-asignado", "434 [22/08]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "52", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.583723", "-74.618262", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 22, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "LT 1 VDA COPO MP TOCAIMA", "cliente": "4589024", "medidor": "23533631", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.5887233,-74.616342", "cells": ["LT 1 VDA COPO MP TOCAIMA", "4589024", "23533631", "5321098", "Corte", "$61.680", "TOCAIMA", "TOCAIMA", "19", "301", "Ciclo 4 CO-Corte Masivo", "1035402042", "333826499", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "40", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.588742", "-74.616337", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 23, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VD COPO", "cliente": "4124244", "medidor": "19770662", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.5945922,-74.605443", "cells": ["VD COPO", "4124244", "19770662", "5124244", "Corte", "$93.911", "TOCAIMA", "TOCAIMA", "19", "301", "Ciclo 4 CO-Corte Masivo", "1035401935", "333823087", "Pre-asignado", "439 [26/11]", "HISTORIAL REGULAR (439)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "3", "22", "Última visita registrada con resultado 439. Seguir criterio estándar de deuda/altura.", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.594728", "-74.605448", "MSTCV00", "MAESTRO COORDENADAS UNIFICADO"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'noasig' && !r.no_asignada) return;
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + (r.motivo_no_asignada || '') + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.no_asignada ? 'row-no-asig' : (r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : '')),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      let cellHtml = safeV;
+      if (hLow === 'estado despacho') {
+        cellHtml = r.no_asignada
+          ? `<span class="badge-no-asig">${safeV}</span>`
+          : `<span class="badge-ok-asig">${safeV || '✅ Asignada'}</span>`;
+      }
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${cellHtml}</td>`;
+    }).join('');
+
+    const noAsigPillGps = r.no_asignada ? '<span class="badge-no-asig" style="margin-right:4px" title="Orden NO ASIGNADA: Posible motivo anulada o ya ejecutada">🚫 No Asignada</span>' : '';
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${noAsigPillGps}${r.is_nueva
+        ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>

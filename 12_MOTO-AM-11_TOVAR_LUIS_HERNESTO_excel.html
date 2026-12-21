@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-AM-11 · TOVAR LUIS HERNESTO · 2026-12-21</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .chip.chip-danger { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .chip.chip-danger.active { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .xl-noasig-banner { background: #fef2f2; border-bottom: 2px solid #dc2626; color: #991b1b; padding: 7px 12px; font-size: 11.5px; line-height: 1.35; flex-shrink: 0; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-no-asig { background: #fef2f2 !important; color: #7f1d1d; }
+  table.xl-grid tbody tr.row-no-asig td.col-fix0, table.xl-grid tbody tr.row-no-asig td.col-fix1 { background: #fecaca !important; color: #991b1b; }
+  .badge-no-asig { display: inline-block; background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+  .badge-ok-asig { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #E64A19">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-AM-11 - TOVAR LUIS HERNESTO</div>
+        <div class="xl-sub">Moto · 2026-12-21 · RICAURTE · 28 órdenes · Deuda: $45.000.134</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="12_MOTO-AM-11_TOVAR_LUIS_HERNESTO.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="12_MOTO-AM-11_TOVAR_LUIS_HERNESTO_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+  
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (28)</button>
+      
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/28 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-AM-11)</span>
+    <span id="lblVisibleCount">28 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2026-12-21_MOTO-AM-11";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:COORDENADA_GENERICA (descartada en Maestro DELTEC; ir por dirección)", "direccion": "KR 15 NO 7 - 209 TO9 AP 1104", "cliente": "240694279", "medidor": "20325454", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=KR+15+NO+7+-+209+TO9+AP+1104%2C+RICAURTE%2C+Colombia", "cells": ["KR 15 NO 7 - 209 TO9 AP 1104", "240694279", "20325454", "7566466", "Corte", "$390.268", "ALTO MAGDALENA", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035417851", "333846478", "Programable", "433 [21/08]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "COORD. NO FIABLE: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:COORDENADA_GENERICA (descartada en Maestro DELTEC; ir por dirección)", "False", "False", "", "1", "546", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSRTU00", "GPS REAL DE SCAR"]}, {"paso": 2, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 15 9-81 CS 15", "cliente": "300094769", "medidor": "7990", "has_gps": false, "maps_url": "", "cells": ["KR 15 9-81 CS 15", "300094769", "7990", "SIN CUENTA EN MAESTRO", "Corte", "$5.721.836", "PARQUES DE SANTA ANA", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035402088", "333821415", "Pre-asignado", "418 [07/12] > 418 [09/11] > 421 [16/09] > 433 [19/06]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "9", "710", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "TOVAR LUIS HERNESTO", "18/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSRTU06", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 15 NO 9 81 LC 3", "cliente": "300332483", "medidor": "202509001847", "has_gps": false, "maps_url": "", "cells": ["KR 15 NO 9 81 LC 3", "300332483", "202509001847", "SIN CUENTA EN MAESTRO", "Corte", "$688.896", "BARLOVENTO", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035417710", "333847430", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "727", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSRTU00", "CENTROIDE GRUPO LECTURA"]}, {"paso": 4, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 15 NO 7 209 TO 8 AP 1102", "cliente": "300089310", "medidor": "23915213", "has_gps": false, "maps_url": "", "cells": ["KR 15 NO 7 209 TO 8 AP 1102", "300089310", "23915213", "SIN CUENTA EN MAESTRO", "Corte", "$160.045", "BARLOVENTO", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035418102", "333847985", "Programable", "433 [19/06]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "402", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSRTU00", "CENTROIDE GRUPO LECTURA"]}, {"paso": 5, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE (Origen Excel: CENTROIDE GRUPO LECTURA): Solo centroide aproximado, confirmar dirección física", "direccion": "KR 15 NO 7 - 209 TO4 AP 1104", "cliente": "245737559", "medidor": "21320364", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=KR+15+NO+7+-+209+TO4+AP+1104%2C+RICAURTE%2C+Colombia", "cells": ["KR 15 NO 7 - 209 TO4 AP 1104", "245737559", "21320364", "7621021", "Corte", "$178.811", "ALTO MAGDALENA", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035418083", "333847980", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "COORD. NO FIABLE (Origen Excel: CENTROIDE GRUPO LECTURA): Solo centroide aproximado, confirmar dirección física", "False", "False", "", "1", "354", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSRTU00", "CENTROIDE GRUPO LECTURA"]}, {"paso": 6, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE (Origen Excel: CENTROIDE GRUPO LECTURA): Solo centroide aproximado, confirmar dirección física", "direccion": "KR 15 NO 7 - 209 TO 4 AP 405", "cliente": "245738230", "medidor": "21320329", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=KR+15+NO+7+-+209+TO+4+AP+405%2C+RICAURTE%2C+Colombia", "cells": ["KR 15 NO 7 - 209 TO 4 AP 405", "245738230", "21320329", "7621157", "Corte", "$164.694", "ALTO MAGDALENA", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035418094", "333847982", "Programable", "460 [18/07] > 411 [17/07]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "COORD. NO FIABLE (Origen Excel: CENTROIDE GRUPO LECTURA): Solo centroide aproximado, confirmar dirección física", "False", "False", "", "1", "365", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSRTU00", "CENTROIDE GRUPO LECTURA"]}, {"paso": 7, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DG 7 NO 14 - 19 TO10 AP 1203", "cliente": "211409225", "medidor": "17994815", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28237683,-74.769306", "cells": ["DG 7 NO 14 - 19 TO10 AP 1203", "211409225", "17994815", "7163537", "Corte", "$140.857", "BARLOVENTO", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035409610", "333847990", "Programable", "460 [30/11] > 411 [25/11] > 433 [21/08]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "662", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.28237683", "-74.769306", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DG 7 NO 14 - 19 TO 3 AP 702", "cliente": "211410470", "medidor": "18000386", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2817875,-74.769886", "cells": ["DG 7 NO 14 - 19 TO 3 AP 702", "211410470", "18000386", "7163762", "Corte", "$258.528", "BARLOVENTO", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035417977", "333847968", "Programable", "433 [25/11] > 461 [20/10] > 411 [20/10] > 433 [17/09]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "209", "Cliente con 3 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.2817875", "-74.769886", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 9, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 15 NO 7 - 209 TO9 AP 503", "cliente": "239347561", "medidor": "20325304", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28177994,-74.76979676", "cells": ["KR 15 NO 7 - 209 TO9 AP 503", "239347561", "20325304", "7558481", "Corte", "$159.475", "ALTO MAGDALENA", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035409569", "333847984", "Programable", "422 [17/07] > 433 [19/06] > 460 [27/05] > 411 [21/05]", "PAGO TARDÍO HABITUAL (422)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "541", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.28177994", "-74.76979676", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DG 7 NO 14 - 19 TO2 AP 801", "cliente": "211409760", "medidor": "17995241", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28183983,-74.76946", "cells": ["DG 7 NO 14 - 19 TO2 AP 801", "211409760", "17995241", "7163644", "Corte", "$125.797", "BARLOVENTO", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035409662", "333847995", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "106", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.28183983", "-74.76946", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 11, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DG 7 NO 14 - 19 TO1 AP 1103", "cliente": "211521976", "medidor": "20323255", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2812765,-74.768744", "cells": ["DG 7 NO 14 - 19 TO1 AP 1103", "211521976", "20323255", "7164748", "Corte", "$240.698", "BARLOVENTO", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035418001", "333847973", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "10", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.2812765", "-74.768744", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "HD DE RICAURTE CT 18 NO 8 02 - MZ B CASA B1", "cliente": "4130284", "medidor": "11043536", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.27701683,-74.767821", "cells": ["HD DE RICAURTE CT 18 NO 8 02 - MZ B CASA B1", "4130284", "11043536", "5130284", "Corte", "$153.532", "VILLA DIANA CAROLINA", "RICAURTE", "01", "335", "Ciclo 4 CO-Corte Masivo", "1035409577", "333847986", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "661", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.27701683", "-74.767821", "MSRTU10", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MNZ C CASA 2 LA HACIENDA", "cliente": "4130304", "medidor": "6016113", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.27696117,-74.767103", "cells": ["MNZ C CASA 2 LA HACIENDA", "4130304", "6016113", "5130304", "Corte", "$75.280", "VILLA DIANA CAROLINA", "RICAURTE", "01", "335", "Ciclo 4 CO-Corte Masivo", "1035401983", "333825940", "Pre-asignado", "460 [24/08] > 411 [21/08] > 460 [03/08] > 411 [21/07]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "586", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "TOVAR LUIS HERNESTO", "18/12/2026", "📍 Abrir GPS", "4.27696117", "-74.767103", "MSRTU10", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 14, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 15 NO 269 - 07", "cliente": "212502989", "medidor": "10014169", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.27661,-74.7676", "cells": ["KR 15 NO 269 - 07", "212502989", "10014169", "7171819", "Corte", "$18.780.398", "ALTO MAGDALENA", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035418076", "333845666", "Programable", "422 [20/11] > 433 [20/10] > 418 [17/09]", "PAGO TARDÍO HABITUAL (422)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "1", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.27661", "-74.7676", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 15, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 18 NO 8 - 02 MZ E CA 3", "cliente": "4130456", "medidor": "12804", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.27612233,-74.76755", "cells": ["KR 18 NO 8 - 02 MZ E CA 3", "4130456", "12804", "5130456", "Corte", "$438.804", "VILLA DIANA CAROLINA", "RICAURTE", "01", "335", "Ciclo 4 CO-Corte Masivo", "1035417815", "333846474", "Programable", "422 [20/10] > 422 [17/09] > 433 [21/08] > 422 [19/06]", "PAGO TARDÍO HABITUAL (422)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "617", "Cliente con 5 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.27612233", "-74.76755", "MSRTU10", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 16, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CLL 8A NO 108 MZ 17 LT 1 CONJ MIRARRIOS", "cliente": "4249608", "medidor": "111835", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.27496317,-74.766396", "cells": ["CLL 8A NO 108 MZ 17 LT 1 CONJ MIRARRIOS", "4249608", "111835", "5249608", "Corte", "$227.871", "CONJ.  MIRARRIOS", "RICAURTE", "01", "335", "Ciclo 4 CO-Corte Masivo", "1035418030", "333847974", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "757", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.27496317", "-74.766396", "MSRTU02", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 17, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MNZ 17 CASA 2 MIRARRIOS", "cliente": "4225360", "medidor": "7038349", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.27494917,-74.766282", "cells": ["MNZ 17 CASA 2 MIRARRIOS", "4225360", "7038349", "5225360", "Corte", "$104.401", "CONJ.  MIRARRIOS", "RICAURTE", "01", "335", "Ciclo 4 CO-Corte Masivo", "1035409741", "333848000", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "762", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.27494917", "-74.766282", "MSRTU03", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 18, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 2 NO 18 - 209 UN 1 AP 208", "cliente": "4609972", "medidor": "14128533", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.27184933,-74.766754", "cells": ["CL 2 NO 18 - 209 UN 1 AP 208", "4609972", "14128533", "5324636", "Corte", "$129.805", "BARLOVENTO", "RICAURTE", "01", "335", "Ciclo 4 CO-Corte Masivo", "1035409647", "333847994", "Programable", "460 [30/10] > 411 [20/10] > 418 [17/09] > 462 [31/08]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "313", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.27184933", "-74.766754", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 19, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 5 NO 18 - 00", "cliente": "4481193", "medidor": "50153627", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.26984067,-74.768376", "cells": ["CL 5 NO 18 - 00", "4481193", "50153627", "5304262", "Corte", "$7.949.284", "BARLOVENTO", "RICAURTE", "01", "335", "Ciclo 4 CO-Corte Masivo", "1035417675", "333845667", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "16", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.26984067", "-74.768376", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 20, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CJ GUAYACAN CASA 13", "cliente": "4130918", "medidor": "19960612", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.27616067,-74.768694", "cells": ["CJ GUAYACAN CASA 13", "4130918", "19960612", "5130918", "Corte", "$213.959", "CENTRO", "RICAURTE", "01", "335", "Ciclo 4 CO-Corte Masivo", "1035418044", "333847976", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "565", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.27616067", "-74.768694", "MSRTU01", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 21, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 18 NO 2 310 TO4 AP706", "cliente": "300181721", "medidor": "6466", "has_gps": false, "maps_url": "", "cells": ["KR 18 NO 2 310 TO4 AP706", "300181721", "6466", "SIN CUENTA EN MAESTRO", "Corte", "$195.751", "CENTRO", "RICAURTE", "01", "335", "Ciclo 4 CO-Corte Masivo", "1035418064", "333847978", "Programable", "422 [20/10] > 422 [17/09] > 422 [17/07] > 433 [19/06]", "PAGO TARDÍO HABITUAL (422)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "428", "Cliente con 4 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSRTU01", "CENTROIDE GRUPO LECTURA"]}, {"paso": 22, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 18 NO 2 - 310 TO3 AP601", "cliente": "300192240", "medidor": "10975", "has_gps": false, "maps_url": "", "cells": ["KR 18 NO 2 - 310 TO3 AP601", "300192240", "10975", "SIN CUENTA EN MAESTRO", "Corte", "$115.571", "BARLOVENTO", "RICAURTE", "01", "335", "Ciclo 4 CO-Corte Masivo", "1035409706", "333847998", "Programable", "422 [19/06] > 460 [21/05] > 411 [21/05]", "PAGO TARDÍO HABITUAL (422)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "455", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSRTSP0", "CENTROIDE GRUPO LECTURA"]}, {"paso": 23, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 18 NO 2 310 ET2A CA43", "cliente": "300191297", "medidor": "10971", "has_gps": false, "maps_url": "", "cells": ["KR 18 NO 2 310 ET2A CA43", "300191297", "10971", "SIN CUENTA EN MAESTRO", "Corte", "$194.606", "CENTRO", "RICAURTE", "01", "335", "Ciclo 4 CO-Corte Masivo", "1035418068", "333847979", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "381", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSRTU01", "CENTROIDE GRUPO LECTURA"]}, {"paso": 24, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DG 7 NO 14 - 19 TO2 AP 403", "cliente": "211410525", "medidor": "17995075", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28090967,-74.769743", "cells": ["DG 7 NO 14 - 19 TO2 AP 403", "211410525", "17995075", "7163773", "Corte", "$256.363", "BARLOVENTO", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035417981", "333847971", "Programable", "460 [24/10] > 420 [16/09] > 411 [21/08] > 460 [30/06]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "244", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.28090967", "-74.769743", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 25, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "AP 505 P 5 T 3 CONJ RES PUERTO AZU", "cliente": "211408910", "medidor": "17994715", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28120867,-74.769808", "cells": ["AP 505 P 5 T 3 CONJ RES PUERTO AZU", "211408910", "17994715", "7163474", "Corte", "$141.645", "BARLOVENTO", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035409603", "333847989", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "272", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.28120867", "-74.769808", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 26, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DG 7 NO 14 - 19 TO2 AP 1004", "cliente": "211410595", "medidor": "17997237", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28119717,-74.769848", "cells": ["DG 7 NO 14 - 19 TO2 AP 1004", "211410595", "17997237", "7163787", "Corte", "$118.517", "BARLOVENTO", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035409683", "333847996", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "258", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "4.28119717", "-74.769848", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 27, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 18 NO 2 - 31 CA18", "cliente": "300150451", "medidor": "26981350", "has_gps": false, "maps_url": "", "cells": ["KR 18 NO 2 - 31 CA18", "300150451", "26981350", "SIN CUENTA EN MAESTRO", "Corte", "$304.919", "CENTRO", "RICAURTE", "01", "335", "Ciclo 4 CO-Corte Masivo", "1035417937", "333843596", "Programable", "422 [21/05]", "PAGO TARDÍO HABITUAL (422)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "359", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSRTU01", "GPS REAL DE SCAR"]}, {"paso": 28, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "DG 7 NO 14 - 19 EL PORVENIR ZC", "cliente": "300175991", "medidor": "37282425281", "has_gps": false, "maps_url": "", "cells": ["DG 7 NO 14 - 19 EL PORVENIR ZC", "300175991", "37282425281", "SIN CUENTA EN MAESTRO", "Corte", "$7.369.523", "ALTO MAGDALENA", "RICAURTE", "01", "334", "Ciclo 4 CO-Corte Masivo", "1035417691", "333847429", "Programable", "422 [20/11] > 418 [17/09]", "PAGO TARDÍO HABITUAL (422)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "2", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "TOVAR LUIS HERNESTO", "21/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSRTU00", "MAESTRO COORDENADAS UNIFICADO"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'noasig' && !r.no_asignada) return;
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + (r.motivo_no_asignada || '') + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.no_asignada ? 'row-no-asig' : (r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : '')),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      let cellHtml = safeV;
+      if (hLow === 'estado despacho') {
+        cellHtml = r.no_asignada
+          ? `<span class="badge-no-asig">${safeV}</span>`
+          : `<span class="badge-ok-asig">${safeV || '✅ Asignada'}</span>`;
+      }
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${cellHtml}</td>`;
+    }).join('');
+
+    const noAsigPillGps = r.no_asignada ? '<span class="badge-no-asig" style="margin-right:4px" title="Orden NO ASIGNADA: Posible motivo anulada o ya ejecutada">🚫 No Asignada</span>' : '';
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${noAsigPillGps}${r.is_nueva
+        ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>
