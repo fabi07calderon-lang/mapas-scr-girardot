@@ -24,7 +24,10 @@
   .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
   .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
   .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .chip.chip-danger { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .chip.chip-danger.active { background: #dc2626; color: #fff; border-color: #dc2626; }
   .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .xl-noasig-banner { background: #fef2f2; border-bottom: 2px solid #dc2626; color: #991b1b; padding: 7px 12px; font-size: 11.5px; line-height: 1.35; flex-shrink: 0; }
 
   .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
   .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
@@ -44,6 +47,10 @@
   table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
   table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
   table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-no-asig { background: #fef2f2 !important; color: #7f1d1d; }
+  table.xl-grid tbody tr.row-no-asig td.col-fix0, table.xl-grid tbody tr.row-no-asig td.col-fix1 { background: #fecaca !important; color: #991b1b; }
+  .badge-no-asig { display: inline-block; background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+  .badge-ok-asig { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
   table.xl-grid tbody tr.row-done { opacity: 0.65; }
   table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
   table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
@@ -80,11 +87,13 @@
       </div>
     </div>
   </header>
+  
 
   <div class="xl-toolbar">
     <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
     <div class="xl-chips">
       <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (4)</button>
+      
       <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
       <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
       <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
@@ -123,7 +132,7 @@
 <script>
 const STORAGE_KEY = "deltec_done_2026-12-19_MOTO-AM-06";
 const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
-const ROWS = [{"paso": 1, "is_recox": true, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR CR 8 N 22 16", "cliente": "4103281", "medidor": "40520841", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.37474517,-74.676348", "cells": ["DIR CR 8 N 22 16", "4103281", "40520841", "5103281", "Reconexión", "$0", "SAN VICENTE", "AGUA DE DIOS", "28", "303", "Ciclo 2 CO-Reconexion Masiva", "1035397360", "333837510", "A Reprogramar", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "0", "32", "Reconexión ANS 24h: Sin corte previo registrado (Verificar suministro en predio)", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.37474517", "-74.676348", "MSADU05351", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "is_recox": true, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR CR 11 N 9 138", "cliente": "4103696", "medidor": "88561", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.37660883,-74.665851", "cells": ["DIR CR 11 N 9 138", "4103696", "88561", "5103696", "Reconexión", "$0", "PATIO BONITO", "AGUA DE DIOS", "28", "310", "Ciclo 2 CO-Reconexion Masiva", "1035397337", "333837337", "A Reprogramar", "411 [30/11]", "HISTORIAL REGULAR (411)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "0", "147", "Reconexión Efectiva (Corte previo 411 411 - SUSPENSIÒN EFECTIVA)", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.37660883", "-74.665851", "MSADU04648", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "is_recox": true, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR CR 13 N 7 B 00", "cliente": "4104707", "medidor": "317936", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.37789533,-74.662912", "cells": ["DIR CR 13 N 7 B 00", "4104707", "317936", "5104707", "Reconexión", "$0", "GRANJAS", "AGUA DE DIOS", "27", "309", "Ciclo 2 CO-Reconexion Masiva", "1035394376", "333837126", "A Reprogramar", "433 [27/08]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "0", "173", "Reconexión ANS 24h: Última causal previa (433 433 FACTURA CANCELADA AL MOMENTO DE LA SUSPENSIÓN) - Verificar suministro en predio", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.37789533", "-74.662912", "MSADU03145", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 4, "is_recox": true, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: Municipio difiere (Excel AGUA DE DIOS vs Maestro TOCAIMA) (ir por dirección física)", "direccion": "V LAS MERCEDES", "cliente": "780540", "medidor": "1103792", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=V+LAS+MERCEDES%2C+AGUA+DE+DIOS%2C+Colombia", "cells": ["V LAS MERCEDES", "780540", "1103792", "780540", "Reconexión", "$0", "AGUA DE DIOS", "AGUA DE DIOS", "25", "303", "Ciclo 2 CO-Reconexion Masiva", "1035392215", "333835812", "A Reprogramar", "411 [15/12] > 418 [25/11] > 434 [17/11] > 434 [09/11]", "HISTORIAL REGULAR (411)", "DEUDA PENDIENTE", "COORD. NO FIABLE: Municipio difiere (Excel AGUA DE DIOS vs Maestro TOCAIMA) (ir por dirección física)", "False", "False", "", "0", "36", "Reconexión Efectiva (Corte previo 411 411 - SUSPENSIÒN EFECTIVA)", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSADV45302", "MAESTRO COORDENADAS UNIFICADO"]}];
+const ROWS = [{"paso": 1, "no_asignada": false, "motivo_no_asignada": "", "is_recox": true, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR CR 8 N 22 16", "cliente": "4103281", "medidor": "40520841", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.37474517,-74.676348", "cells": ["DIR CR 8 N 22 16", "4103281", "40520841", "5103281", "Reconexión", "$0", "SAN VICENTE", "AGUA DE DIOS", "28", "303", "Ciclo 2 CO-Reconexion Masiva", "1035397360", "333837510", "A Reprogramar", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "0", "32", "Reconexión ANS 24h: Sin corte previo registrado (Verificar suministro en predio)", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.37474517", "-74.676348", "MSADU05351", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "no_asignada": false, "motivo_no_asignada": "", "is_recox": true, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR CR 11 N 9 138", "cliente": "4103696", "medidor": "88561", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.37660883,-74.665851", "cells": ["DIR CR 11 N 9 138", "4103696", "88561", "5103696", "Reconexión", "$0", "PATIO BONITO", "AGUA DE DIOS", "28", "310", "Ciclo 2 CO-Reconexion Masiva", "1035397337", "333837337", "A Reprogramar", "411 [30/11]", "HISTORIAL REGULAR (411)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "0", "147", "Reconexión Efectiva (Corte previo 411 411 - SUSPENSIÒN EFECTIVA)", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.37660883", "-74.665851", "MSADU04648", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "no_asignada": false, "motivo_no_asignada": "", "is_recox": true, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR CR 13 N 7 B 00", "cliente": "4104707", "medidor": "317936", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.37789533,-74.662912", "cells": ["DIR CR 13 N 7 B 00", "4104707", "317936", "5104707", "Reconexión", "$0", "GRANJAS", "AGUA DE DIOS", "27", "309", "Ciclo 2 CO-Reconexion Masiva", "1035394376", "333837126", "A Reprogramar", "433 [27/08]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "0", "173", "Reconexión ANS 24h: Última causal previa (433 433 FACTURA CANCELADA AL MOMENTO DE LA SUSPENSIÓN) - Verificar suministro en predio", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "4.37789533", "-74.662912", "MSADU03145", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 4, "no_asignada": false, "motivo_no_asignada": "", "is_recox": true, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: Municipio difiere (Excel AGUA DE DIOS vs Maestro TOCAIMA) (ir por dirección física)", "direccion": "V LAS MERCEDES", "cliente": "780540", "medidor": "1103792", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=V+LAS+MERCEDES%2C+AGUA+DE+DIOS%2C+Colombia", "cells": ["V LAS MERCEDES", "780540", "1103792", "780540", "Reconexión", "$0", "AGUA DE DIOS", "AGUA DE DIOS", "25", "303", "Ciclo 2 CO-Reconexion Masiva", "1035392215", "333835812", "A Reprogramar", "411 [15/12] > 418 [25/11] > 434 [17/11] > 434 [09/11]", "HISTORIAL REGULAR (411)", "DEUDA PENDIENTE", "COORD. NO FIABLE: Municipio difiere (Excel AGUA DE DIOS vs Maestro TOCAIMA) (ir por dirección física)", "False", "False", "", "0", "36", "Reconexión Efectiva (Corte previo 411 411 - SUSPENSIÒN EFECTIVA)", "LUNA FABIAN FELIPE", "18/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSADV45302", "MAESTRO COORDENADAS UNIFICADO"]}];
 let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
 let curFilter = 'all';
 let selectedRowIdx = -1;
@@ -195,17 +204,18 @@ function renderRows() {
   let vis = 0;
   ROWS.forEach((r, rIdx) => {
     const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'noasig' && !r.no_asignada) return;
     if (curFilter === 'cortes' && r.is_recox) return;
     if (curFilter === 'recox' && !r.is_recox) return;
     if (curFilter === 'pend' && isDone) return;
     if (curFilter === 'done' && !isDone) return;
     if (q) {
-      const hay = normStr(r.paso + ' ' + r.cells.join(' '));
+      const hay = normStr(r.paso + ' ' + (r.motivo_no_asignada || '') + ' ' + r.cells.join(' '));
       if (!hay.includes(q)) return;
     }
     vis++;
     const cls = [
-      r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : ''),
+      r.no_asignada ? 'row-no-asig' : (r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : '')),
       isDone ? 'row-done' : '',
       selectedRowIdx === rIdx ? 'row-selected' : ''
     ].filter(Boolean).join(' ');
@@ -217,14 +227,21 @@ function renderRows() {
       else if (hLow.includes('direccion')) tdCls = 'td-dir';
       else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
       const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${safeV}</td>`;
+      let cellHtml = safeV;
+      if (hLow === 'estado despacho') {
+        cellHtml = r.no_asignada
+          ? `<span class="badge-no-asig">${safeV}</span>`
+          : `<span class="badge-ok-asig">${safeV || '✅ Asignada'}</span>`;
+      }
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${cellHtml}</td>`;
     }).join('');
 
+    const noAsigPillGps = r.no_asignada ? '<span class="badge-no-asig" style="margin-right:4px" title="Orden NO ASIGNADA: Posible motivo anulada o ya ejecutada">🚫 No Asignada</span>' : '';
     html.push(`<tr class="${cls}" data-ridx="${rIdx}">
       <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
       <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
       ${tds}
-      <td class="td-center">${r.is_nueva
+      <td class="td-center">${noAsigPillGps}${r.is_nueva
         ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
         : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
     </tr>`);
