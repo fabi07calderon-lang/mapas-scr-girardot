@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-AM-09 · HERNANDEZ LUIS EDWIN · 2026-12-22</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .chip.chip-danger { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .chip.chip-danger.active { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .xl-noasig-banner { background: #fef2f2; border-bottom: 2px solid #dc2626; color: #991b1b; padding: 7px 12px; font-size: 11.5px; line-height: 1.35; flex-shrink: 0; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-no-asig { background: #fef2f2 !important; color: #7f1d1d; }
+  table.xl-grid tbody tr.row-no-asig td.col-fix0, table.xl-grid tbody tr.row-no-asig td.col-fix1 { background: #fecaca !important; color: #991b1b; }
+  .badge-no-asig { display: inline-block; background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+  .badge-ok-asig { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #0097A7">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-AM-09 - HERNANDEZ LUIS EDWIN</div>
+        <div class="xl-sub">Moto · 2026-12-22 · GIRARDOT · 27 órdenes · Deuda: $38.932.338</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="08_MOTO-AM-09_HERNANDEZ_LUIS_EDWIN.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="08_MOTO-AM-09_HERNANDEZ_LUIS_EDWIN_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+  
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (27)</button>
+      
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/27 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-AM-09)</span>
+    <span id="lblVisibleCount">27 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2026-12-22_MOTO-AM-09";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 14 NO 19 - 60", "cliente": "4030002", "medidor": "14367786226", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3010995,-74.806745", "cells": ["KR 14 NO 19 - 60", "4030002", "14367786226", "5030002", "Corte", "$183.969", "ESTACION", "GIRARDOT", "12", "335", "Ciclo 4 CO-Corte Masivo", "1035418081", "333843829", "Programable", "418 [07/12] > 462 [07/11] > 443 [05/11] > 411 [20/10]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "372", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.3010995", "-74.806745", "MSGIU12", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 21 NO 14 - 44", "cliente": "4035552", "medidor": "18234408", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.30105867,-74.807213", "cells": ["CL 21 NO 14 - 44", "4035552", "18234408", "5035552", "Corte", "$51.822", "SUCRE", "GIRARDOT", "12", "335", "Ciclo 4 CO-Corte Masivo", "1035417773", "333845643", "Programable", "418 [07/12] > 433 [05/11] > 460 [17/09] > 411 [21/08]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "209", "Histórico con 2 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.30105867", "-74.807213", "MSGIU26", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 20 NO 14 - 40", "cliente": "4035540", "medidor": "14543023650", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.30028867,-74.807662", "cells": ["CL 20 NO 14 - 40", "4035540", "14543023650", "5035540", "Corte", "$336.219", "SUCRE", "GIRARDOT", "12", "335", "Ciclo 4 CO-Corte Masivo", "1035417894", "333843588", "Programable", "418 [07/12] > 418 [04/09] > 460 [06/06] > 411 [06/06]", "418-5: MEDIDOR CON CANDADO/REJA (MOTO O TOP DEUDA)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "178", "418 Tipo 5: Medidor con candado o reja. Camioneta solo si clasifica en Top Deuda.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.30028867", "-74.807662", "MSGIU26", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 4, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 21 NO 18 - 43 AP 39", "cliente": "4082325", "medidor": "675", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.302394,-74.811333", "cells": ["KR 21 NO 18 - 43 AP 39", "4082325", "675", "5082325", "Corte", "$117.873", "ESTACION", "GIRARDOT", "12", "332", "Ciclo 4 CO-Corte Masivo", "1035409686", "333843854", "Programable", "418 [09/12]", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "552", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO). Camioneta no sería efectiva por afectación a terceros o acceso cerrado. Asignar moto.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.302394", "-74.811333", "MSGIU12", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 5, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 21 NO 18 - 55 IN 18", "cliente": "4082715", "medidor": "32303", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.302633,-74.811425", "cells": ["KR 21 NO 18 - 55 IN 18", "4082715", "32303", "5082715", "Corte", "$141.448", "ESTACION", "GIRARDOT", "12", "332", "Ciclo 4 CO-Corte Masivo", "1035409607", "333843842", "Programable", "418 [09/12]", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "557", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO). Camioneta no sería efectiva por afectación a terceros o acceso cerrado. Asignar moto.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.302633", "-74.811425", "MSGIU12", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 6, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 11 NO 18 B - 16 AP 102", "cliente": "4019206", "medidor": "6737858", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2999295,-74.81483", "cells": ["CL 11 NO 18 B - 16 AP 102", "4019206", "6737858", "5019206", "Corte", "$148.629", "CENTENARIO", "GIRARDOT", "12", "333", "Ciclo 4 CO-Corte Masivo", "1035409592", "333843841", "Programable", "418 [07/12]", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "536", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO). Camioneta no sería efectiva por afectación a terceros o acceso cerrado. Asignar moto.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.2999295", "-74.81483", "MSGIU04", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 7, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "AP 203 CJ COLINA REAL", "cliente": "4020926", "medidor": "102015136", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29883533,-74.817649", "cells": ["AP 203 CJ COLINA REAL", "4020926", "102015136", "5020926", "Corte", "$730.019", "LA COLINA REAL", "GIRARDOT", "12", "334", "Ciclo 4 CO-Corte Masivo", "1035417693", "333843353", "Programable", "418 [07/12]", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "413", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO). Camioneta no sería efectiva por afectación a terceros o acceso cerrado. Asignar moto.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.29883533", "-74.817649", "MSGIU14", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DG 9 NO 22 - 12", "cliente": "4229735", "medidor": "202509018346", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2982715,-74.817168", "cells": ["DG 9 NO 22 - 12", "4229735", "202509018346", "5229735", "Corte", "$15.056.905", "LA COLINA", "GIRARDOT", "12", "334", "Ciclo 4 CO-Corte Masivo", "1035409587", "333849715", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "2", "468", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.2982715", "-74.817168", "MSGIU14", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 9, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ E CA 14 CAMBULOS", "cliente": "4020134", "medidor": "70112235", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29741583,-74.815781", "cells": ["MZ E CA 14 CAMBULOS", "4020134", "70112235", "5020134", "Corte", "$85.879", "CAMBULOS", "GIRARDOT", "12", "334", "Ciclo 4 CO-Corte Masivo", "1035417653", "333844860", "Programable", "418 [09/12] > 443 [05/11] > 418 [04/09] > 418 [06/06]", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "673", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO). Camioneta no sería efectiva por afectación a terceros o acceso cerrado. Asignar moto.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.29741583", "-74.815781", "MSGIU04", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ J C 2 CAMBULOS", "cliente": "4019751", "medidor": "8317358", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29689033,-74.814699", "cells": ["MZ J C 2 CAMBULOS", "4019751", "8317358", "5019751", "Corte", "$98.508", "BUENOS AIRES", "GIRARDOT", "12", "333", "Ciclo 4 CO-Corte Masivo", "1035417631", "333843872", "Programable", "418 [07/12] > 418 [20/10] > 418 [04/08] > 418 [06/05]", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "49", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO). Camioneta no sería efectiva por afectación a terceros o acceso cerrado. Asignar moto.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.29689033", "-74.814699", "MSGIU04", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 11, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ 1 C 17 CAMBULOS", "cliente": "4019589", "medidor": "40407549", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29694467,-74.813998", "cells": ["MZ 1 C 17 CAMBULOS", "4019589", "40407549", "5019589", "Corte", "$175.093", "BUENOS AIRES", "GIRARDOT", "12", "333", "Ciclo 4 CO-Corte Masivo", "1035418084", "333843830", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "238", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.29694467", "-74.813998", "MSGIU04", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 18 NO 11 - 25 AP 202", "cliente": "4228116", "medidor": "12126954", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2990345,-74.814652", "cells": ["KR 18 NO 11 - 25 AP 202", "4228116", "12126954", "5228116", "Corte", "$99.350", "CENTENARIO", "GIRARDOT", "12", "333", "Ciclo 4 CO-Corte Masivo", "1035417629", "333843870", "Programable", "418 [07/12]", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "615", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO). Camioneta no sería efectiva por afectación a terceros o acceso cerrado. Asignar moto.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.2990345", "-74.814652", "MSGIU04", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 13 NO 18 B - 60", "cliente": "4040400", "medidor": "74159", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29995933,-74.813962", "cells": ["CL 13 NO 18 B - 60", "4040400", "74159", "5040400", "Corte", "$386.282", "CENTENARIO", "GIRARDOT", "12", "331", "Ciclo 4 CO-Corte Masivo", "1035417855", "333843365", "Programable", "418 [09/12] > 460 [06/11] > 411 [05/11] > 411 [16/10]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "114", "Histórico con 3 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.29995933", "-74.813962", "MSGIU04", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 14, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 18 A NO 14 - 04 A", "cliente": "4083552", "medidor": "71219644", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29938233,-74.813106", "cells": ["KR 18 A NO 14 - 04 A", "4083552", "71219644", "5083552", "Corte", "$46.196", "GOLGOTA", "GIRARDOT", "12", "331", "Ciclo 4 CO-Corte Masivo", "1035417800", "333845646", "Programable", "418 [09/12] > 418 [20/10] > 422 [07/09] > 462 [05/06]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "38", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.29938233", "-74.813106", "MSGIU13", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 15, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 12 NO 19 - 45 LC 06", "cliente": "4487364", "medidor": "292247", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29875167,-74.806548", "cells": ["KR 12 NO 19 - 45 LC 06", "4487364", "292247", "5305296", "Corte", "$96.081", "SUCRE", "GIRARDOT", "12", "335", "Ciclo 4 CO-Corte Masivo", "1035417637", "333843876", "Programable", "418 [07/12] > 461 [07/09] > 488 [05/09] > 411 [04/09]", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "387", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO). Camioneta no sería efectiva por afectación a terceros o acceso cerrado. Asignar moto.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.29875167", "-74.806548", "MSGIU26", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 16, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 19KR 11 HELADOS TOPI", "cliente": "4035485", "medidor": "19674043", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29773283,-74.806192", "cells": ["CL 19KR 11 HELADOS TOPI", "4035485", "19674043", "5035485", "Corte", "$48.389", "SUCRE", "GIRARDOT", "12", "335", "Ciclo 4 CO-Corte Masivo", "1035417787", "333845644", "Programable", "418 [07/12] > 433 [10/09] > 418 [12/08] > 418 [10/07]", "418-5: MEDIDOR CON CANDADO/REJA (MOTO O TOP DEUDA)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "2", "543", "418 Tipo 5: Medidor con candado o reja. Camioneta solo si clasifica en Top Deuda.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.29773283", "-74.806192", "MSGIU26", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 17, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 11 NO 17 - 60 AP 401", "cliente": "300183210", "medidor": "20223", "has_gps": false, "maps_url": "", "cells": ["KR 11 NO 17 - 60 AP 401", "300183210", "20223", "SIN CUENTA EN MAESTRO", "Corte", "$112.035", "CENTRO", "GIRARDOT", "12", "335", "Ciclo 4 CO-Corte Masivo", "1035409720", "333843862", "Programable", "418 [07/12] > 460 [11/11] > 411 [05/11]", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "669", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO). Camioneta no sería efectiva por afectación a terceros o acceso cerrado. Asignar moto.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSGIU04", "CENTROIDE GRUPO LECTURA"]}, {"paso": 18, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 6 NO 7 - 22 - 28", "cliente": "4028938", "medidor": "111309", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28812733,-74.807583", "cells": ["KR 6 NO 7 - 22 - 28", "4028938", "111309", "5028938", "Corte", "$58.895", "PUERTO MONTERO", "GIRARDOT", "09", "335", "Ciclo 4 CO-Corte Masivo", "1035417739", "333845639", "Programable", "428 [04/11]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Alerta Histórica: Zona de Orden Público (428)", "1", "603", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.28812733", "-74.807583", "MSGIU22", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 19, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 8 A NO 3 - 116", "cliente": "4223027", "medidor": "372802", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.287164,-74.805535", "cells": ["CL 8 A NO 3 - 116", "4223027", "372802", "5223027", "Corte", "$2.324.445", "PUERTO CABRERA", "GIRARDOT", "09", "335", "Ciclo 4 CO-Corte Masivo", "1035418022", "333843325", "Programable", "418 [09/12] > 418 [14/11] > 418 [27/10] > 418 [07/10]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "102", "308", "418 Genérico sin tipificación específica. Seguir regla estándar.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.287164", "-74.805535", "MSGIU22", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 20, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 3 NO 8 - 120", "cliente": "4029467", "medidor": "31207742", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.287264,-74.804614", "cells": ["KR 3 NO 8 - 120", "4029467", "31207742", "5029467", "Corte", "$219.717", "PUERTO CABRERA", "GIRARDOT", "09", "335", "Ciclo 4 CO-Corte Masivo", "1035418036", "333843822", "Programable", "428 [04/11] > 418 [07/10] > 428 [29/09] > 428 [30/07]", "ORDEN PÚBLICO (428)", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "1", "298", "Orden público reportado en visitas anteriores. Asignar siempre a moto y marcar zona peligrosa.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.287264", "-74.804614", "MSGIU22", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 21, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 8 A NO 2 - 42", "cliente": "4035769", "medidor": "7231", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.287557,-74.804272", "cells": ["CL 8 A NO 2 - 42", "4035769", "7231", "5035769", "Corte", "$943.602", "PUERTO CABRERA", "GIRARDOT", "09", "335", "Ciclo 4 CO-Corte Masivo", "1035417643", "333843349", "Programable", "418 [09/12] > 418 [14/11] > 418 [27/10] > 418 [07/10]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "31", "336", "418 Genérico sin tipificación específica. Seguir regla estándar.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.287557", "-74.804272", "MSGIU22", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 22, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 1 NO 9 - 24", "cliente": "4143479", "medidor": "40523091", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.286587,-74.804201", "cells": ["KR 1 NO 9 - 24", "4143479", "40523091", "5143479", "Corte", "$3.478.382", "10 DE MAYO", "GIRARDOT", "09", "335", "Ciclo 4 CO-Corte Masivo", "1035417886", "333843313", "Programable", "418 [09/12] > 418 [14/11] > 418 [27/10] > 418 [07/10]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "81", "353", "418 Genérico sin tipificación específica. Seguir regla estándar.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.286587", "-74.804201", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 23, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 1 A NO 9 - 26", "cliente": "4143483", "medidor": "40523089", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28655517,-74.804154", "cells": ["KR 1 A NO 9 - 26", "4143483", "40523089", "5143483", "Corte", "$2.476.007", "10 DE MAYO", "GIRARDOT", "09", "335", "Ciclo 4 CO-Corte Masivo", "1035417989", "333843322", "Programable", "418 [09/12] > 418 [14/11] > 418 [27/10] > 418 [07/10]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "33", "352", "418 Genérico sin tipificación específica. Seguir regla estándar.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.28655517", "-74.804154", "MSGIU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 24, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 8 A NO 2 - 01", "cliente": "4035761", "medidor": "71201121", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28639267,-74.80444", "cells": ["CL 8 A NO 2 - 01", "4035761", "71201121", "5035761", "Corte", "$1.530.251", "PUERTO CABRERA", "GIRARDOT", "09", "335", "Ciclo 4 CO-Corte Masivo", "1035409582", "333843336", "Programable", "418 [09/12] > 418 [14/11] > 418 [27/10] > 418 [07/10]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "34", "356", "418 Genérico sin tipificación específica. Seguir regla estándar.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.28639267", "-74.80444", "MSGIU22", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 25, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 8 NO 1 - 07", "cliente": "4143482", "medidor": "40523090", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2864,-74.804461", "cells": ["CL 8 NO 1 - 07", "4143482", "40523090", "5143482", "Corte", "$2.986.651", "PUERTO CABRERA", "GIRARDOT", "09", "335", "Ciclo 4 CO-Corte Masivo", "1035417945", "333843317", "Programable", "418 [09/12] > 418 [14/11] > 418 [27/10] > 418 [07/10]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "61", "357", "418 Genérico sin tipificación específica. Seguir regla estándar.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.2864", "-74.804461", "MSGIU22", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 26, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 8 A NO 2 - 02", "cliente": "4035762", "medidor": "71201125", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2864195,-74.804472", "cells": ["CL 8 A NO 2 - 02", "4035762", "71201125", "5035762", "Corte", "$2.806.098", "PUERTO CABRERA", "GIRARDOT", "09", "335", "Ciclo 4 CO-Corte Masivo", "1035417961", "333843319", "Programable", "418 [09/12] > 418 [14/11] > 418 [27/10] > 418 [07/10]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "60", "358", "418 Genérico sin tipificación específica. Seguir regla estándar.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.2864195", "-74.804472", "MSGIU22", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 27, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 1 NO 8 - 11", "cliente": "4028103", "medidor": "71208457", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28619817,-74.805076", "cells": ["KR 1 NO 8 - 11", "4028103", "71208457", "5028103", "Corte", "$4.193.593", "PUERTO CABRERA", "GIRARDOT", "09", "335", "Ciclo 4 CO-Corte Masivo", "1035417837", "333843310", "Programable", "418 [09/12] > 418 [14/11] > 418 [27/10] > 418 [08/10]", "418: NO HAY ACCESO", "DEUDA PENDIENTE", "CORRECTO", "False", "True", "Sector Conflictivo - Precaución Extrema", "43", "363", "418 Genérico sin tipificación específica. Seguir regla estándar.", "HERNANDEZ LUIS EDWIN", "21/12/2026", "📍 Abrir GPS", "4.28619817", "-74.805076", "MSGIU22", "MAESTRO COORDENADAS UNIFICADO"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'noasig' && !r.no_asignada) return;
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + (r.motivo_no_asignada || '') + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.no_asignada ? 'row-no-asig' : (r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : '')),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      let cellHtml = safeV;
+      if (hLow === 'estado despacho') {
+        cellHtml = r.no_asignada
+          ? `<span class="badge-no-asig">${safeV}</span>`
+          : `<span class="badge-ok-asig">${safeV || '✅ Asignada'}</span>`;
+      }
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${cellHtml}</td>`;
+    }).join('');
+
+    const noAsigPillGps = r.no_asignada ? '<span class="badge-no-asig" style="margin-right:4px" title="Orden NO ASIGNADA: Posible motivo anulada o ya ejecutada">🚫 No Asignada</span>' : '';
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${noAsigPillGps}${r.is_nueva
+        ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-AM-01 · DURANGO OMAR FERNANDO · 2026-12-22</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .chip.chip-danger { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .chip.chip-danger.active { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .xl-noasig-banner { background: #fef2f2; border-bottom: 2px solid #dc2626; color: #991b1b; padding: 7px 12px; font-size: 11.5px; line-height: 1.35; flex-shrink: 0; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-no-asig { background: #fef2f2 !important; color: #7f1d1d; }
+  table.xl-grid tbody tr.row-no-asig td.col-fix0, table.xl-grid tbody tr.row-no-asig td.col-fix1 { background: #fecaca !important; color: #991b1b; }
+  .badge-no-asig { display: inline-block; background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+  .badge-ok-asig { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #D32F2F">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-AM-01 - DURANGO OMAR FERNANDO</div>
+        <div class="xl-sub">Moto · 2026-12-22 · TOCAIMA · 30 órdenes · Deuda: $21.316.014</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="01_MOTO-AM-01_DURANGO_OMAR_FERNANDO.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="01_MOTO-AM-01_DURANGO_OMAR_FERNANDO_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+  
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (30)</button>
+      
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/30 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-AM-01)</span>
+    <span id="lblVisibleCount">30 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2026-12-22_MOTO-AM-01";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "TV 7 NO 02 A - 06 TOF IN 2 AP 208", "cliente": "5042306", "medidor": "413408", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4650143,-74.630637", "cells": ["TV 7 NO 02 A - 06 TOF IN 2 AP 208", "5042306", "413408", "5610151", "Corte", "$130.876", "TOCAIMA", "TOCAIMA", "25", "310", "Ciclo 5 CO- Recorte Masivo", "1035433695", "333868426", "Programable", "411 [26/11] > 418 [28/10] > 460 [28/09] > 418 [23/05]", "HISTORIAL REGULAR (411)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "DESENRUTADA: GPS dista 26.3 km del centroide de su Ciclo/Grupo", "False", "False", "", "2", "370", "Última visita registrada con resultado 411. Seguir criterio estándar de deuda/altura.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.29742", "-74.805", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "TV 7 NO 02 A - 06 TOF IN 2 AP 108", "cliente": "5042286", "medidor": "413404", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4650527,-74.630649", "cells": ["TV 7 NO 02 A - 06 TOF IN 2 AP 108", "5042286", "413404", "5610147", "Corte", "$78.064", "TOCAIMA", "TOCAIMA", "25", "310", "Ciclo 4 CO-Corte Masivo", "1035433456", "333868455", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 26.3 km del centroide de su Ciclo/Grupo", "False", "False", "", "1", "363", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.29742", "-74.805", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:LEJOS_DE_TOCAIMA(23.8km) (descartada en Maestro DELTEC; ir por dirección)", "direccion": "DG 2 B NO 06 45 CA 174", "cliente": "4488011", "medidor": "78025", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=DG+2+B+NO+06+45+CA+174%2C+TOCAIMA%2C+Colombia", "cells": ["DG 2 B NO 06 45 CA 174", "4488011", "78025", "5305395", "Corte", "$240.997", "SAN JACINTO", "TOCAIMA", "25", "307", "Ciclo 5 CO- Recorte Masivo", "1035433628", "333868400", "Programable", "411 [30/11] > 750 [29/10] > 460 [19/09] > 420 [18/09]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "COORD. NO FIABLE: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:LEJOS_DE_TOCAIMA(23.8km) (descartada en Maestro DELTEC; ir por dirección)", "False", "False", "", "3", "369", "Histórico con 2 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MXTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 4, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:LEJOS_DE_TOCAIMA(23.8km) (descartada en Maestro DELTEC; ir por dirección)", "direccion": "DG 2 B NO 06 - 75", "cliente": "4487941", "medidor": "76342", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=DG+2+B+NO+06+-+75%2C+TOCAIMA%2C+Colombia", "cells": ["DG 2 B NO 06 - 75", "4487941", "76342", "5305385", "Corte", "$35.846", "SAN JACINTO", "TOCAIMA", "25", "307", "Ciclo 4 CO-Corte Masivo", "1035433587", "333869126", "Programable", "443 [30/11] > 433 [21/08]", "NO HAY QUIEN ATIENDA (443)", "DEUDA PENDIENTE", "COORD. NO FIABLE: NO_COINCIDE_ELIMINADA:MAESTRO_CLIENTES:LEJOS_DE_TOCAIMA(23.8km) (descartada en Maestro DELTEC; ir por dirección)", "False", "False", "", "1", "364", "No hay quien atienda (443). Seguir regla estándar de visita.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MXTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 5, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "TV 7 NO 02 A - 06 TOF IN 2 AP 308", "cliente": "5042326", "medidor": "413412", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4650517,-74.630647", "cells": ["TV 7 NO 02 A - 06 TOF IN 2 AP 308", "5042326", "413412", "5610155", "Corte", "$188.437", "TOCAIMA", "TOCAIMA", "25", "310", "Ciclo 5 CO- Recorte Masivo", "1035433648", "333868407", "Programable", "411 [26/11] > 462 [05/11] > 418 [28/10] > 750 [10/10]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "DESENRUTADA: GPS dista 12.8 km del centroide de su Ciclo/Grupo", "False", "False", "", "2", "376", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.35", "-74.5944", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 6, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 2 4 64", "cliente": "4191780", "medidor": "19726366", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.45946733,-74.626493", "cells": ["KR 2 4 64", "4191780", "19726366", "5191780", "Corte", "$37.597", "TOCAIMA", "TOCAIMA", "25", "309", "Ciclo 4 CO-Corte Masivo", "1035433579", "333869125", "Programable", "460 [21/09] > 411 [18/09] > 460 [22/08] > 411 [21/08]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "42", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.45946733", "-74.626493", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 7, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 2 NO 4 - 54", "cliente": "4191781", "medidor": "199124", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.45948217,-74.626502", "cells": ["KR 2 NO 4 - 54", "4191781", "199124", "5191781", "Corte", "$317.910", "TOCAIMA", "TOCAIMA", "25", "309", "Ciclo 4 CO-Corte Masivo", "1035433604", "333867786", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "41", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.45948217", "-74.626502", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 3 NO 02 - 58 PI 3", "cliente": "4953718", "medidor": "407913", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.45956133,-74.627154", "cells": ["CL 3 NO 02 - 58 PI 3", "4953718", "407913", "5581931", "Corte", "$121.741", "TOCAIMA", "TOCAIMA", "25", "309", "Ciclo 4 CO-Corte Masivo", "1035433712", "333868432", "Programable", "421 [26/11] > 433 [28/10] > 460 [29/07] > 411 [22/07]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "2", "197", "Histórico con 2 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.45956133", "-74.627154", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 9, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 2 NO 2 18", "cliente": "4194743", "medidor": "79911", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.460417,-74.626821", "cells": ["KR 2 NO 2 18", "4194743", "79911", "5194743", "Corte", "$82.404", "TOCAIMA", "TOCAIMA", "25", "309", "Ciclo 4 CO-Corte Masivo", "1035433454", "333868453", "Programable", "433 [26/11] > 433 [22/07] > 418 [23/05]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "182", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.460417", "-74.626821", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 2 NO 3 -46", "cliente": "4191795", "medidor": "40522670", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.460942,-74.626701", "cells": ["CL 2 NO 3 -46", "4191795", "40522670", "5191795", "Corte", "$64.378", "TOCAIMA", "TOCAIMA", "25", "309", "Ciclo 4 CO-Corte Masivo", "1035433488", "333868463", "Programable", "418 [18/09] > 433 [23/05]", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "174", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO). Camioneta no sería efectiva por afectación a terceros o acceso cerrado. Asignar moto.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.460942", "-74.626701", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 11, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR CR 3 N 01 10", "cliente": "4191799", "medidor": "31024463", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4610095,-74.626875", "cells": ["DIR CR 3 N 01 10", "4191799", "31024463", "5191799", "Corte", "$176.871", "TOCAIMA", "TOCAIMA", "25", "309", "Ciclo 5 CO- Recorte Masivo", "1035433652", "333868409", "Programable", "411 [17/11] > 411 [28/10] > 461 [02/09] > 411 [27/08]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "2", "185", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.4610095", "-74.626875", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 1 NO 3 - 11 LT 30 Y 31", "cliente": "4192837", "medidor": "19085518", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.46184467,-74.627091", "cells": ["CL 1 NO 3 - 11 LT 30 Y 31", "4192837", "19085518", "5192837", "Corte", "$400.277", "TOCAIMA", "TOCAIMA", "25", "309", "Ciclo 5 CO- Recorte Masivo", "1035433567", "333867779", "Programable", "411 [30/11] > 462 [05/11] > 411 [28/10] > 411 [10/10]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "1", "168", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.46184467", "-74.627091", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DG 2 C NO 06 09 CA 236", "cliente": "4494863", "medidor": "6573", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.464555,-74.62992", "cells": ["DG 2 C NO 06 09 CA 236", "4494863", "6573", "5306537", "Corte", "$73.168", "SAN JACINTO", "TOCAIMA", "25", "307", "Ciclo 4 CO-Corte Masivo", "1035433471", "333868457", "Programable", "418 [30/11] > 418 [21/08] > 418 [21/07]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "432", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.464555", "-74.62992", "MXTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 14, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 7 A NO 1 25 TORRE 3 304", "cliente": "300061510", "medidor": "23610054", "has_gps": false, "maps_url": "", "cells": ["KR 7 A NO 1 25 TORRE 3 304", "300061510", "23610054", "SIN CUENTA EN MAESTRO", "Corte", "$60.290", "TOCAIMA", "TOCAIMA", "25", "307", "Ciclo 4 CO-Corte Masivo", "1035433499", "333868466", "Programable", "462 [26/09] > 411 [18/09] > 440 [19/08] > 418 [22/07]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "86", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MXTCU00", "CENTROIDE GRUPO LECTURA"]}, {"paso": 15, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 7 A NO 1 25 TORRE 1 401", "cliente": "300061463", "medidor": "23609959", "has_gps": false, "maps_url": "", "cells": ["KR 7 A NO 1 25 TORRE 1 401", "300061463", "23609959", "SIN CUENTA EN MAESTRO", "Corte", "$458.800", "TOCAIMA", "TOCAIMA", "25", "307", "Ciclo 4 CO-Corte Masivo", "1035433551", "333867775", "Programable", "422 [29/10] > 440 [22/05]", "440: CORTE ANULADO MULTICUENTA CONJUNTO", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "2", "12", "Cuenta en conjunto cerrado con corte previo anulado por falta de acceso (440). Asignar a moto.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MXTCU00", "CENTROIDE GRUPO LECTURA"]}, {"paso": 16, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 7 A NO 1 25 TORRE 6 501", "cliente": "300061587", "medidor": "23560163", "has_gps": false, "maps_url": "", "cells": ["KR 7 A NO 1 25 TORRE 6 501", "300061587", "23560163", "SIN CUENTA EN MAESTRO", "Corte", "$38.668", "TOCAIMA", "TOCAIMA", "25", "307", "Ciclo 4 CO-Corte Masivo", "1035433575", "333869123", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "24", "144", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MXTCU00", "CENTROIDE GRUPO LECTURA"]}, {"paso": 17, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 6 1 26", "cliente": "4192966", "medidor": "61201135", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4605015,-74.631349", "cells": ["KR 6 1 26", "4192966", "61201135", "5192966", "Corte", "$61.288", "TOCAIMA", "TOCAIMA", "25", "310", "Ciclo 4 CO-Corte Masivo", "1035433491", "333868464", "Programable", "462 [18/09] > 411 [18/09]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "295", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.4605015", "-74.631349", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 18, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 7 NO 1 77 AP 201", "cliente": "300119354", "medidor": "15735", "has_gps": false, "maps_url": "", "cells": ["KR 7 NO 1 77 AP 201", "300119354", "15735", "SIN CUENTA EN MAESTRO", "Corte", "$359.245", "TOCAIMA", "TOCAIMA", "25", "310", "Ciclo 4 CO-Corte Masivo", "1035433585", "333867783", "Programable", "462 [10/11] > 411 [28/10] > 462 [21/09] > 411 [18/09]", "CLIENTE AUTORECONECTADO (462 - FRAUDE) (3x)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "500", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSTCU00", "CENTROIDE GRUPO LECTURA"]}, {"paso": 19, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 7 A NO 1 25 TORRE 1 202", "cliente": "300061456", "medidor": "23560452", "has_gps": false, "maps_url": "", "cells": ["KR 7 A NO 1 25 TORRE 1 202", "300061456", "23560452", "SIN CUENTA EN MAESTRO", "Corte", "$609.560", "TOCAIMA", "TOCAIMA", "25", "307", "Ciclo 4 CO-Corte Masivo", "1035433495", "333867769", "Programable", "418 [11/12] > 418 [26/11] > 440 [29/10] > 439 [10/10]", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "20", "189", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO). Camioneta no sería efectiva por afectación a terceros o acceso cerrado. Asignar moto.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MXTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 20, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 7 A NO 1 25 TORRE 2 503", "cliente": "300061493", "medidor": "23610097", "has_gps": false, "maps_url": "", "cells": ["KR 7 A NO 1 25 TORRE 2 503", "300061493", "23610097", "SIN CUENTA EN MAESTRO", "Corte", "$2.298.508", "TOCAIMA", "TOCAIMA", "25", "307", "Ciclo 5 CO- Recorte Masivo", "1035433634", "333867755", "Programable", "440 [29/10] > 411 [07/10] > 440 [11/09] > 440 [19/08]", "440: CORTE ANULADO MULTICUENTA CONJUNTO", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "30", "76", "Cuenta en conjunto cerrado con corte previo anulado por falta de acceso (440). Asignar a moto.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MXTCURR", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 21, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 4 NO 7 - 92", "cliente": "4192931", "medidor": "71214088", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.459124,-74.632349", "cells": ["CL 4 NO 7 - 92", "4192931", "71214088", "5192931", "Corte", "$720.958", "TOCAIMA", "TOCAIMA", "25", "310", "Ciclo 4 CO-Corte Masivo", "1035433475", "333867767", "Programable", "462 [17/11] > 411 [10/11] > 439 [31/10] > 462 [11/09]", "CLIENTE AUTORECONECTADO (462 - FRAUDE) (2x)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "102", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.459124", "-74.632349", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 22, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 4 NO 7 - 86", "cliente": "4192932", "medidor": "71213705", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.459124,-74.632349", "cells": ["CL 4 NO 7 - 86", "4192932", "71213705", "5192932", "Corte", "$304.477", "TOCAIMA", "TOCAIMA", "25", "310", "Ciclo 4 CO-Corte Masivo", "1035433612", "333868395", "Programable", "422 [22/10] > 422 [28/07]", "PAGO TARDÍO HABITUAL (422)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "104", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.459124", "-74.632349", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 23, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 7 NO 3 - 13", "cliente": "4193367", "medidor": "8001520", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.45899583,-74.632176", "cells": ["KR 7 NO 3 - 13", "4193367", "8001520", "5193367", "Corte", "$92.490", "TOCAIMA", "TOCAIMA", "25", "310", "Ciclo 4 CO-Corte Masivo", "1035433441", "333868448", "Programable", "433 [18/09]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "264", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.45899583", "-74.632176", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 24, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 7 NO 2 - 59", "cliente": "4148845", "medidor": "51128126", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.45940167,-74.632249", "cells": ["KR 7 NO 2 - 59", "4148845", "51128126", "5148845", "Corte", "$31.983", "TOCAIMA", "TOCAIMA", "25", "310", "Ciclo 4 CO-Corte Masivo", "1035433602", "333869130", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "247", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.45940167", "-74.632249", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 25, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 2 6 14", "cliente": "4191505", "medidor": "10261579", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.45985917,-74.631451", "cells": ["CL 2 6 14", "4191505", "10261579", "5191505", "Corte", "$11.933.952", "TOCAIMA", "TOCAIMA", "25", "310", "Ciclo 5 CO- Recorte Masivo", "1035433718", "333867738", "Programable", "411 [17/11] > 420 [27/10]", "HISTORIAL REGULAR (411)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "54", "223", "Última visita registrada con resultado 411. Seguir criterio estándar de deuda/altura.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.45985917", "-74.631451", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 26, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 7 A NO 1 25 TORRE 8 402", "cliente": "300061632", "medidor": "23610116", "has_gps": false, "maps_url": "", "cells": ["KR 7 A NO 1 25 TORRE 8 402", "300061632", "23610116", "SIN CUENTA EN MAESTRO", "Corte", "$47.220", "TOCAIMA", "TOCAIMA", "25", "307", "Ciclo 4 CO-Corte Masivo", "1035433543", "333869118", "Programable", "433 [26/11] > 750 [29/10] > 422 [22/06]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "179", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MXTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 27, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 7 NO 02 A - 06 TOD AP 405", "cliente": "5042562", "medidor": "413704", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4649388,-74.630819", "cells": ["KR 7 NO 02 A - 06 TOD AP 405", "5042562", "413704", "5610201", "Corte", "$140.780", "TOCAIMA", "TOCAIMA", "25", "310", "Ciclo 5 CO- Recorte Masivo", "1035433685", "333868421", "Programable", "411 [26/11] > 460 [09/10] > 420 [18/09] > 411 [21/08]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "DESENRUTADA: GPS dista 31.8 km del centroide de su Ciclo/Grupo", "False", "False", "", "2", "328", "Histórico con 2 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.2720008", "-74.414461", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 28, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 7 NO 02 A - 06 TOD AP 106", "cliente": "5042507", "medidor": "413643", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4649523,-74.630838", "cells": ["KR 7 NO 02 A - 06 TOD AP 106", "5042507", "413643", "5610190", "Corte", "$60.357", "TOCAIMA", "TOCAIMA", "25", "310", "Ciclo 4 CO-Corte Masivo", "1035433497", "333868465", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 27.9 km del centroide de su Ciclo/Grupo", "False", "False", "", "2", "314", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.400957", "-74.386851", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 29, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "TV 7 NO 02 A - 06 TOE IN 1 AP 407", "cliente": "5042671", "medidor": "412759", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4650615,-74.630561", "cells": ["TV 7 NO 02 A - 06 TOE IN 1 AP 407", "5042671", "412759", "5610222", "Corte", "$175.001", "TOCAIMA", "TOCAIMA", "25", "310", "Ciclo 4 CO-Corte Masivo", "1035433656", "333868411", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "DESENRUTADA: GPS dista 28.2 km del centroide de su Ciclo/Grupo", "False", "False", "", "2", "361", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "4.40258", "-74.3838", "MSTCU00", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 30, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "KR 7 A NO 1 25 SC SC", "cliente": "300061643", "medidor": "10149916", "has_gps": false, "maps_url": "", "cells": ["KR 7 A NO 1 25 SC SC", "300061643", "10149916", "SIN CUENTA EN MAESTRO", "Corte", "$1.973.871", "TOCAIMA", "TOCAIMA", "25", "307", "Ciclo 4 CO-Corte Masivo", "1035433644", "333867757", "Programable", "433 [26/11]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "1", "46", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "DURANGO OMAR FERNANDO", "22/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MXTCU00", "MAESTRO COORDENADAS UNIFICADO"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'noasig' && !r.no_asignada) return;
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + (r.motivo_no_asignada || '') + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.no_asignada ? 'row-no-asig' : (r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : '')),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      let cellHtml = safeV;
+      if (hLow === 'estado despacho') {
+        cellHtml = r.no_asignada
+          ? `<span class="badge-no-asig">${safeV}</span>`
+          : `<span class="badge-ok-asig">${safeV || '✅ Asignada'}</span>`;
+      }
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${cellHtml}</td>`;
+    }).join('');
+
+    const noAsigPillGps = r.no_asignada ? '<span class="badge-no-asig" style="margin-right:4px" title="Orden NO ASIGNADA: Posible motivo anulada o ya ejecutada">🚫 No Asignada</span>' : '';
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${noAsigPillGps}${r.is_nueva
+        ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>
